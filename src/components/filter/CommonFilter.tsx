@@ -1,0 +1,175 @@
+import { FaPlus } from "react-icons/fa";
+import Button from "../custom/Custombutton";
+import { LuUpload } from "react-icons/lu";
+import PermissionWrapper from "../../layout/PermissionWrapper";
+
+interface CommonFilterProps {
+  buttonName?: string;
+  extraButtonName?: string;
+  searchPlaceHolder: string;
+  onAddBtnClick?: () => void;
+  showExtraButton?: boolean;
+  showButton?: boolean;
+  showRadioButton?: boolean;
+  onExtraButtonCLick?: () => void;
+  onSearchChange?: (val: string) => void;
+  searchValue?: string;
+  showSearch?: boolean;
+  permissions?: string[];
+  showExportButton?: boolean;
+  onExportButton?: () => void;
+}
+
+const CommonFilter: React.FC<CommonFilterProps> = ({
+  buttonName,
+  showExtraButton = false,
+  searchPlaceHolder,
+  showRadioButton,
+  onAddBtnClick,
+  showButton = false,
+  extraButtonName,
+  onExtraButtonCLick,
+  onSearchChange,
+  searchValue,
+  showSearch,
+  permissions,
+  showExportButton,
+  onExportButton,
+}) => {
+  return (
+    <div className="w-full overflow-x-auto bg-tableColor rounded-t-xl">
+      <div className=" px-5 py-5 flex md:justify-between gap-10 ">
+        <div className="flex  space-x-5">
+          {showExportButton && (
+            <Button
+              title=""
+              component={<LuUpload className="text-2xl text-secondaryText" />}
+              type="button"
+              styles="border border-[#bfc2c8] px-3 py-2 rounded-xl bg-white"
+              onClick={(e) => {
+                e.stopPropagation();
+                onExportButton?.();
+              }}
+            />
+          )}
+          {/* <Button
+            title=""
+            component={<FaFilter className="text-2xl text-secondaryText" />}
+            type="button"
+            styles="border px-3 py-2 rounded-xl border-[#bfc2c8] bg-white"
+          /> */}
+          {/* <label className="text-sm lg:min-w-96 mx-9 flex items-center border shadow px-3 py-0 rounded-xl bg-white">
+            <CiSearch className="text-2xl text-[#868fa0] " />
+            <input
+              type="text"
+              placeholder={searchPlaceHolder}
+              className="bg-transparent md:w-full p-2 rounded-md outline-none placeholder-text-black placeholder:text-md  md:h-auto text-md w-[300px]"
+            />
+          </label> */}
+          {showSearch && (
+            <form className="lg:pr-3" action="#" method="GET">
+              <label htmlFor="users-search" className="sr-only">
+                Search
+              </label>
+              <div className="relative mt-1 lg:w-64 xl:w-96">
+                <input
+                  type="text"
+                  name="email"
+                  id="users-search"
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5  form-input"
+                  placeholder={searchPlaceHolder}
+                  value={searchValue}
+                  onChange={(e) => {
+                    if (onSearchChange) {
+                      onSearchChange(e.target.value);
+                    }
+                  }}
+                />
+              </div>
+            </form>
+          )}
+        </div>
+        <div className="flex gap-5">
+          {showExtraButton && (
+            <Button
+              title={extraButtonName!}
+              onClick={(e) => {
+                e.stopPropagation();
+                onExtraButtonCLick?.();
+              }}
+              type="button"
+              styles="bg-primary text-white px-2 py-0 rounded-xl flex items-center gap-2 text-sm"
+            />
+          )}
+          <PermissionWrapper permissions={permissions || []}>
+            {showButton && (
+              <Button
+                title={buttonName!}
+                component={<FaPlus className="" />}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onAddBtnClick?.();
+                }}
+                type="button"
+                styles="bg-primary text-white px-2 py-0 rounded-xl flex items-center gap-2 text-sm"
+              />
+            )}
+          </PermissionWrapper>
+        </div>
+
+        {showRadioButton && (
+          <div className="flex gap-5 items-center">
+            <label className="flex ">
+              <input
+                type="radio"
+                name="options"
+                value="option1"
+                className=""
+                /* checked={selectedOption === 'option1'}
+          onChange={handleOptionChange} */
+              />
+              <span className="text-sm pl-1">All</span>
+            </label>
+            <br />
+            <label className="flex">
+              <input
+                type="radio"
+                name="options"
+                value="option2"
+                className="text-sm px-5"
+                /*   checked={selectedOption === 'option2'}
+          onChange={handleOptionChange} */
+              />
+              <span className="text-sm pl-1">Present</span>
+            </label>
+            <br />
+            <label className="flex">
+              <input
+                type="radio"
+                name="options"
+                value="option3"
+                className="text-sm px-5"
+                /*  checked={selectedOption === 'option3'}
+          onChange={handleOptionChange} */
+              />
+              <span className="text-sm pl-1">Half Day</span>
+            </label>
+            <label className="flex">
+              <input
+                type="radio"
+                name="options"
+                value="option3"
+                className="text-sm px-5"
+                /*  checked={selectedOption === 'option3'}
+          onChange={handleOptionChange} */
+              />
+              <span className="text-sm pl-1">Absent</span>
+            </label>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default CommonFilter;

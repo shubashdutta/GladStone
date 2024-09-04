@@ -1,0 +1,244 @@
+import { useEffect, useState } from "react";
+import SideBar from "../components/commons/Sidebar/Sidebar";
+import Navbar from "../components/commons/navbar/Navbar";
+import Main from "./Main";
+import { Route, Routes } from "react-router-dom";
+import PATH from "../constants/path";
+import AttendanceCalendar from "../components/attendence/AttendanceCalendar";
+import Company from "../pages/company/Company";
+import Client from "../pages/company/Client";
+import Vendor from "../pages/company/Vendor";
+import Dashboard from "../pages/dashboard/Dashboard";
+import Settings from "../pages/settings/Settings";
+import EmployeeDetails from "../components/employees/detials/EmployeeDetails";
+import Jobs from "../pages/resources/Jobs";
+import Tasks from "../pages/task/Tasks";
+import Others from "../pages/others/Others";
+import PayRoll from "../pages/payroll/PayRoll";
+import Departments from "../pages/resources/Departments";
+import Shifts from "../pages/shifts/Shifts";
+import EmployeeAttendance from "../pages/attendence/Attendencepage";
+import Tawjeeh from "../pages/resources/Tawjeeh";
+import WorkStation from "../pages/company/workstation";
+import Employee from "../pages/employees/Employees";
+import AddEmployee from "../pages/employees/AddEmployee";
+import MedicalApproval from "../pages/legalprocess/MedicalApproval";
+import MedicalInsurance from "../pages/legalprocess/MedicalInsurance";
+import WorkPermit from "../pages/legalprocess/WorkPermit";
+import EditEmployee from "../pages/employees/EditEmployee";
+import Visa from "../pages/legalprocess/Visa";
+import Branch from "../pages/company/CompanyBranch";
+import ClientBranch from "../pages/company/ClinetBranch";
+import Role from "../pages/roles/Role";
+import Staff from "../pages/staff/Staff";
+import CompanyDetails from "../pages/company/details/CompanyDetails";
+import JobDetails from "../pages/company/details/JobDetails";
+import VendorDetails from "../pages/company/details/VendorDetails";
+import ClientDetails from "../pages/company/details/ClientDetails";
+import MedicalInsuranceDetails from "../pages/legalprocess/details/MedicalInsuranceDetails";
+import MedicalApprovalDetails from "../pages/legalprocess/details/MedicalApprovalDetails";
+import WorkPermitDetails from "../pages/legalprocess/details/WorkPermitDetails";
+import VisaDetails from "../pages/legalprocess/details/VisaDetails";
+import TaskDetails from "../pages/task/TaskDetails";
+import LeaveRequest from "../pages/leave/LeaveRequest";
+import LeaveHistory from "../pages/leave/LeaveHistory";
+import ManageLeave from "../pages/leave/ManageLeave";
+import Income from "../pages/finance/Income";
+import Expenses from "../pages/finance/Expenses";
+import Vat from "../pages/finance/Vat";
+import ProfitLoss from "../pages/finance/ProfitLoss";
+import AdvanceSalaryRequest from "../pages/payroll/AdvanceSalaryRequest";
+import AccountSettings from "../pages/settings/AccountSettings";
+import AddRoles from "../pages/roles/AddRoles";
+import UpdateRoles from "../pages/roles/UpdateRoles";
+import { useGetAllProfile } from "../hooks/user.hook";
+import { checkIfEmpty } from "../utils/validation";
+import { useAuthContext } from "../hooks/contextConsumer.hook";
+import { getValue } from "../utils/object";
+import IncomeDetails from "../pages/finance/Details/IncomeDetails";
+import ExpensesDetails from "../pages/finance/Details/ExpensesDetails";
+import PayrollDetails from "../pages/payroll/PayrollDetails";
+import LeaveRequestDetails from "../pages/leave/LeaveRequestDetails";
+import ApprovedAndRejectedSalaryRequest from "../pages/payroll/ApprovedRejectedSalary";
+import CompanyBranchDetails from "../pages/company/details/CompanyBranchDetails";
+import ClientBranchDetails from "../pages/company/details/ClientBranchDetails";
+import ChangePassword from "../pages/settings/ChangePassword";
+// import ManualSalary from "../pages/payroll/AddManualSalary";
+
+const Layout = () => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { data: profileDetails } = useGetAllProfile();
+  const { setUserProfile } = useAuthContext();
+
+  useEffect(() => {
+    if (!checkIfEmpty(profileDetails)) {
+      setUserProfile(getValue(profileDetails, "user"));
+    }
+  }, [profileDetails, setUserProfile]);
+
+  return (
+    <>
+      <div className="">
+        <div className="flex min-h-[100dvh] max-h-screen overflow-hidden font-inter">
+          <SideBar setSidebarOpen={setSidebarOpen} sidebarOpen={sidebarOpen} />
+          <div className="overflow-y-scroll overflow-hidden w-full ">
+            <Navbar setSidebarOpen={setSidebarOpen} sidebarOpen={sidebarOpen} />
+
+            <Main>
+              <Routes>
+                <Route
+                  path={PATH.attendancecalendar}
+                  element={<AttendanceCalendar />}
+                />
+                <Route path={PATH.company} element={<Company />} />
+                <Route
+                  path={`${PATH.companydetails}/:id`}
+                  element={<CompanyDetails />}
+                />
+                <Route
+                  path={`${PATH.companyBranchDetails}/:id`}
+                  element={<CompanyBranchDetails />}
+                />
+
+                <Route
+                  path={`${PATH.clientdetails}/:id`}
+                  element={<ClientDetails />}
+                />
+                <Route
+                  path={`${PATH.clientBranchDetails}/:id`}
+                  element={<ClientBranchDetails />}
+                />
+
+                <Route
+                  path={`${PATH.vendordetails}/:id`}
+                  element={<VendorDetails />}
+                />
+                <Route
+                  path={`${PATH.jobdetails}/:id`}
+                  element={<JobDetails />}
+                />
+
+                <Route
+                  path={`${PATH.visaDetails}/:id`}
+                  element={<VisaDetails />}
+                />
+                <Route
+                  path={`${PATH.workPermitDetails}/:id`}
+                  element={<WorkPermitDetails />}
+                />
+                <Route
+                  path={`${PATH.medicalApprovalDetails}/:id`}
+                  element={<MedicalApprovalDetails />}
+                />
+                <Route
+                  path={`${PATH.medicalInsuranceDetails}/:id`}
+                  element={<MedicalInsuranceDetails />}
+                />
+
+                <Route path={PATH.companyBranch} element={<Branch />} />
+                <Route path={PATH.client} element={<Client />} />
+                <Route path={PATH.clientBranch} element={<ClientBranch />} />
+                <Route path={PATH.vendor} element={<Vendor />} />
+                <Route path={PATH.dashboard} element={<Dashboard />} />
+                <Route path={PATH.settings} element={<Settings />} />
+                <Route path={PATH.employees} element={<Employee />} />
+                <Route
+                  path={`${PATH.employeedetail}/:id`}
+                  element={<EmployeeDetails />}
+                />
+                <Route
+                  path={PATH.attendence}
+                  element={<EmployeeAttendance />}
+                />
+                <Route path={PATH.tawjeeh} element={<Tawjeeh />} />
+                <Route path={PATH.joblist} element={<Jobs />} />
+                <Route path={PATH.tasks} element={<Tasks />} />
+                <Route
+                  path={`${PATH.tasksDetails}/:id`}
+                  element={<TaskDetails />}
+                />
+
+                <Route path={PATH.addEmployee} element={<AddEmployee />} />
+                <Route
+                  path={`${PATH.updateEmployee}/:id`}
+                  element={<EditEmployee />}
+                />
+                <Route path={PATH.workstation} element={<WorkStation />} />
+
+                <Route path={PATH.role} element={<Role />} />
+                <Route path={`${PATH.addRoles}`} element={<AddRoles />} />
+                <Route
+                  path={`${PATH.updateRoles}/:id`}
+                  element={<UpdateRoles />}
+                />
+
+                <Route path={PATH.staff} element={<Staff />} />
+                <Route path={PATH.others} element={<Others />} />
+                <Route path={PATH.visa} element={<Visa />} />
+                <Route
+                  path={PATH.medicalApproval}
+                  element={<MedicalApproval />}
+                />
+                <Route
+                  path={PATH.medicalInsurance}
+                  element={<MedicalInsurance />}
+                />
+                <Route path={PATH.workPermit} element={<WorkPermit />} />
+
+                <Route path={PATH.payroll} element={<PayRoll />} />
+                <Route
+                  path={`${PATH.payrollDetails}/:id`}
+                  element={<PayrollDetails />}
+                />
+                <Route
+                  path={PATH.advanceSalaryRequest}
+                  element={<AdvanceSalaryRequest />}
+                />
+                <Route
+                  path={PATH.approvedRejectedSalaryRequest}
+                  element={<ApprovedAndRejectedSalaryRequest />}
+                />
+                {/* <Route path={PATH.manualSalary} element={<ManualSalary />} /> */}
+
+                <Route path={PATH.department} element={<Departments />} />
+                <Route path={PATH.shift} element={<Shifts />} />
+
+                <Route path={PATH.leaveRequest} element={<LeaveRequest />} />
+                <Route path={PATH.leaveHistory} element={<LeaveHistory />} />
+                <Route path={PATH.manageLeave} element={<ManageLeave />} />
+                <Route
+                  path={`${PATH.leaverequestdetails}/:id`}
+                  element={<LeaveRequestDetails />}
+                />
+
+                <Route path={PATH.income} element={<Income />} />
+                <Route
+                  path={`${PATH.incomeDetails}/:id`}
+                  element={<IncomeDetails />}
+                />
+                <Route
+                  path={`${PATH.expenseDetails}/:id`}
+                  element={<ExpensesDetails />}
+                />
+                <Route path={PATH.expenses} element={<Expenses />} />
+                <Route path={PATH.profitloss} element={<ProfitLoss />} />
+                <Route path={PATH.vat} element={<Vat />} />
+
+                <Route
+                  path={PATH.accountSettings}
+                  element={<AccountSettings />}
+                />
+                <Route
+                  path={PATH.changePassword}
+                  element={<ChangePassword />}
+                />
+              </Routes>
+            </Main>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Layout;

@@ -1,0 +1,81 @@
+const PATH = {
+  attendence: "/attendence",
+  employees: "/employees",
+  company: "/company",
+  companydetails: "/company/details",
+  companyBranchDetails: "/companyBranchDetails",
+  clientdetails: "/client/details",
+  clientBranchDetails: "/clientBranchDetails",
+  vendordetails: "/vendor/details",
+  jobdetails: "/job/details",
+  client: "/Client",
+  clientBranch: "/clientBranch",
+  vendor: "/vendor",
+  tawjeeh: "/tawjeeh",
+  tasks: "/tasks",
+  tasksDetails: "/tasks/details",
+  shift: "/shifts",
+  changeShift: "/ChangeShifts",
+  attendancecalendar: "/attendancecalendar",
+
+  resetPassword: "/forgot-password-rest",
+  confirmPasswordReset: "/reset-password",
+  dashboard: "/dashboard",
+  login: "/login",
+
+  staff: "/staff",
+  income: "/income",
+  incomeDetails: "/incomedetails",
+  expenses: "/expenses",
+  expenseDetails: "/expensedetails",
+  profitloss: "/profit-loss",
+  vat: "/vat",
+
+  legalprocess: "/legalprocess",
+  visa: "/Visa",
+  workPermit: "/workPermit",
+  medicalApproval: "/medicalApproval",
+  medicalInsurance: "/medicalInsurance",
+
+  visaDetails: "/visa/details",
+  workPermitDetails: "/workPermit/details",
+  medicalApprovalDetails: "/medicalApproval/details",
+  medicalInsuranceDetails: "/medicalInsurance/details",
+
+  payroll: "/payroll",
+  payrollDetails: "/payrolldetails",
+  manualSalary: "/manualSalary",
+  advanceSalaryRequest: "/advanceSalaryRequest",
+  approvedRejectedSalaryRequest: "/approvedRejectedRequest",
+
+  shiftrequest: "/shiftrequest",
+  leave: "/leave",
+  leaverequestdetails: "/leavedetails",
+  reports: "/reports",
+  settings: "/settings",
+  accountSettings: "/accountSettings",
+  changePassword: "/changePassword",
+  others: "/others",
+
+  role: "/role",
+  roles: "/roles",
+  addRoles: "/addRoles",
+  updateRoles: "/updateRoles",
+
+  //leave
+  leaveHistory: "/leaveHistory",
+  leaveRequest: "/leaveRequest",
+  manageLeave: "/manageLeave",
+
+  dashboardtables: "/dashboard/tabledetails",
+  employeedetail: "/employee/details",
+  addEmployee: "/addEmployee",
+  updateEmployee: "/updateEmployee",
+  joblist: "/joblist",
+
+  department: "/department",
+  workstation: "/workstation",
+
+  companyBranch: "/companyBranch",
+};
+export default PATH;

@@ -1,0 +1,438 @@
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import {
+  useGetSingleEmployeeDetails,
+  useUpdateEmployeeDetails,
+} from "../../hooks/employee.hook";
+import { useGetAllCompany } from "../../hooks/company.hook";
+import CustomTabs from "../../components/custom/tab/CustomTabs";
+import TabContent1 from "../../components/employees/data/TabContent1";
+import TabContent2 from "../../components/employees/data/TabContent2";
+import TabContent3 from "../../components/employees/data/TabContent3";
+import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
+import { getValue } from "../../utils/object";
+import PATH from "../../constants/path";
+import { checkIfEmpty } from "../../utils/validation";
+import { getYearMonthDay } from "../../utils/date";
+
+type FormDataValue = string | number | boolean;
+
+type Allowance = { _id?: string; title: string; amount: string };
+type Equipment = { _id?: string; data: string };
+
+type DateType = {
+  year: number;
+  month: number;
+  day: number;
+};
+
+type DateDetails = {
+  issueDate: string;
+  expiryDate: string;
+};
+
+type EmployeeDetails = {
+  company: string;
+  companyBranch: string;
+  job: string;
+  workStation: string;
+  shift: string;
+  name: string;
+  email: string;
+  contact: string;
+  nationality: string;
+  gender: string;
+  visaId: string;
+  basicSalary: number;
+  workingHours: number;
+  workingDays: number;
+  workType: string;
+  passportId: string;
+  emiratesId: string;
+  allowance: Allowance[];
+  equipments: Equipment[];
+  passport: DateDetails;
+  emirateIdDetails: DateDetails;
+  passportNumber: string;
+};
+
+const EditEmployee: React.FC = () => {
+  const [passportFiles, setPassportFiles] = useState<File[]>([]);
+  const [emiratesFiles, setEmiratesFiles] = useState<File[]>([]);
+
+  const [passportIssueDate, setPassportIssueDate] = useState<DateType>({
+    year: 2024,
+    month: 7,
+    day: 29,
+  });
+
+  const [emiratesIssueDate, setEmiratesIssueDate] = useState<DateType>({
+    year: 2024,
+    month: 7,
+    day: 29,
+  });
+
+  const [passportExpiryDate, setPassportExpiryDate] = useState<DateType>({
+    year: 2024,
+    month: 7,
+    day: 29,
+  });
+
+  const [emiratesExpiryDate, setEmiratesExpiryDate] = useState<DateType>({
+    year: 2024,
+    month: 7,
+    day: 29,
+  });
+
+  const [employeeFormData, setEmployeeFormData] = useState<EmployeeDetails>({
+    company: "",
+    companyBranch: "",
+    job: "",
+    workStation: "",
+    shift: "",
+    name: "",
+    email: "",
+    contact: "",
+    nationality: "",
+    gender: "",
+    passportId: "",
+    emiratesId: "",
+    visaId: "",
+    basicSalary: 0,
+    workingHours: 0,
+    workingDays: 0,
+    workType: "",
+    passportNumber: "",
+    allowance: [],
+    equipments: [],
+    passport: {
+      issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
+      expiryDate: `${passportExpiryDate.year}-${passportExpiryDate.month}-${passportExpiryDate.day}`,
+    },
+    emirateIdDetails: {
+      issueDate: `${emiratesIssueDate.year}-${emiratesIssueDate.month}-${emiratesIssueDate.day}`,
+      expiryDate: `${emiratesExpiryDate.year}-${emiratesExpiryDate.month}-${emiratesExpiryDate.day}`,
+    },
+  });
+
+  const handlePassportIssueDateChange = (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => {
+    setPassportIssueDate(date);
+  };
+
+  const handlePassportExpiryDateChange = (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => {
+    setPassportExpiryDate(date);
+  };
+
+  const handleEmiratesIssueDateChange = (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => {
+    setEmiratesIssueDate(date);
+  };
+
+  const handleEmiratesExpiryDateChange = (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => {
+    setEmiratesExpiryDate(date);
+  };
+
+  const [highlights, setHighlights] = useState<Equipment[]>([]);
+  const [allowances, setAllowances] = useState<Allowance[]>([]);
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const tabs = [{ label: "1" }, { label: "2" }, { label: "3" }];
+  const [currentTabIndex, setCurrentTabIndex] = useState(0);
+  const navigate = useNavigate();
+  const { id } = useParams<{ id: string }>();
+
+  const { mutateAsync: updateEmployee, isPending } = useUpdateEmployeeDetails();
+  const { data: singleEmployeeDetails, isLoading } =
+    useGetSingleEmployeeDetails(id!);
+  const { data: allCompanyData } = useGetAllCompany({ page: 1, limit: 100 });
+
+  const storeCompany: { label: string; value: string }[] = [];
+  allCompanyData &&
+    allCompanyData.companies.results.map((item: any) => {
+      const formatTourType = { label: item.companyName, value: item._id };
+      storeCompany.push(formatTourType);
+    });
+
+  const handlePreview = () => {
+    console.log("Previewing...");
+  };
+
+  const handleSubmit = async () => {
+    if (currentTabIndex === tabs.length - 1) {
+      try {
+        const formData = new FormData();
+        formData.append("company", employeeFormData.company);
+        formData.append("companyBranch", employeeFormData.companyBranch);
+        formData.append("job", employeeFormData.job);
+        formData.append("workStation", employeeFormData.workStation);
+        formData.append("shift", employeeFormData.shift);
+        formData.append("name", employeeFormData.name);
+        formData.append("email", employeeFormData.email);
+        formData.append("contact", employeeFormData.contact);
+        formData.append("nationality", employeeFormData.nationality);
+        formData.append("gender", employeeFormData.gender);
+        formData.append("visaId", employeeFormData.visaId);
+        formData.append(
+          "basicSalary",
+          Number(employeeFormData.basicSalary).toString()
+        );
+        formData.append(
+          "workingHours",
+          Number(employeeFormData.workingHours).toString()
+        );
+        formData.append(
+          "workingDays",
+          Number(employeeFormData.workingDays).toString()
+        );
+        formData.append("workType", employeeFormData.workType);
+
+        const passportData = {
+          ...employeeFormData.passport,
+          idNumber: employeeFormData.passportNumber,
+          documents: passportFiles,
+        };
+        formData.append("passport", JSON.stringify(passportData));
+
+        const emirateData = {
+          ...employeeFormData.emirateIdDetails,
+          idNumber: employeeFormData.passportNumber,
+          documents: emiratesFiles,
+        };
+
+        formData.append("emirateId", JSON.stringify(emirateData));
+
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const cleanedAllowances = allowances.map(({ _id, ...rest }) => rest);
+        cleanedAllowances.forEach((allowance) => {
+          formData.append("allowance[]", JSON.stringify(allowance));
+        });
+
+        highlights.forEach((equipment) => {
+          formData.append("equipments[]", JSON.stringify(equipment));
+        });
+
+        if (!id) {
+          return;
+        }
+        const response = await updateEmployee({ id: id, body: formData });
+        showSuccessMessage(getValue(response, "message"));
+        navigate(`${PATH.employees}`);
+      } catch (err) {
+        showErrorMessage(getValue(err, "message"));
+      }
+    } else {
+      console.log("");
+    }
+  };
+
+  const handleChange = (name: string, value: FormDataValue) => {
+    setEmployeeFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+  useEffect(() => {
+    if (!isLoading && singleEmployeeDetails) {
+      const {
+        year: passportIssueYear,
+        month: passportIssueMonth,
+        day: passportIssueDay,
+      } = getYearMonthDay(
+        getValue(singleEmployeeDetails, "profile.passport.issueDate")
+      );
+
+      setPassportIssueDate({
+        year: passportIssueYear,
+        month: passportIssueMonth,
+        day: passportIssueDay,
+      });
+
+      const {
+        year: passportExpiryYear,
+        month: passportExpiryMonth,
+        day: passportExpiryDay,
+      } = getYearMonthDay(
+        getValue(singleEmployeeDetails, "profile.passport.expiryDate")
+      );
+
+      setPassportExpiryDate({
+        year: passportExpiryYear,
+        month: passportExpiryMonth,
+        day: passportExpiryDay,
+      });
+
+      const {
+        year: emiratesIssueYear,
+        month: emiratesIssueMonth,
+        day: emiratesIssueDay,
+      } = getYearMonthDay(
+        getValue(singleEmployeeDetails, "profile.emirateId.issueDate")
+      );
+      setEmiratesIssueDate({
+        year: emiratesIssueYear,
+        month: emiratesIssueMonth,
+        day: emiratesIssueDay,
+      });
+
+      const {
+        year: emiratesExpiryYear,
+        month: emiratesExpiryMonth,
+        day: emiratesExpiryDay,
+      } = getYearMonthDay(
+        getValue(singleEmployeeDetails, "profile.emirateId.expiryDate")
+      );
+
+      setEmiratesExpiryDate({
+        year: emiratesExpiryYear,
+        month: emiratesExpiryMonth,
+        day: emiratesExpiryDay,
+      });
+
+      setEmployeeFormData((prevData) => ({
+        ...prevData,
+        company: getValue(singleEmployeeDetails, "profile.company._id"),
+        companyBranch: getValue(singleEmployeeDetails, "profile.companyBranch"),
+        job: getValue(singleEmployeeDetails, "profile.job._id"),
+        workStation: getValue(singleEmployeeDetails, "profile.workStation._id"),
+        shift: getValue(singleEmployeeDetails, "profile.shift._id"),
+        name: singleEmployeeDetails.profile.name || "",
+        email: singleEmployeeDetails.profile.email || "",
+        contact: singleEmployeeDetails.profile.contact || "",
+        nationality: singleEmployeeDetails.profile.nationality || "",
+        gender: singleEmployeeDetails.profile.gender || "",
+        passportId: singleEmployeeDetails.profile.passportNumber || "",
+        emiratesId: singleEmployeeDetails.profile.emirateId.idNumber || "",
+        visaId: singleEmployeeDetails.profile.visaId || "",
+        basicSalary: singleEmployeeDetails.profile.basicSalary || 0,
+        workingHours: singleEmployeeDetails.profile.workingHours || 0,
+        workingDays: singleEmployeeDetails.profile.workingDays || 0,
+        workType: getValue(singleEmployeeDetails, "profile.workType"),
+        allowance: singleEmployeeDetails.profile.allowance || [],
+        equipments: singleEmployeeDetails.profile.equipments || [],
+        passport: {
+          issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
+          expiryDate: `${passportExpiryDate.year}-${passportExpiryDate.month}-${passportExpiryDate.day}`,
+        },
+        emirateIdDetails: {
+          issueDate: `${emiratesIssueDate.year}-${emiratesIssueDate.month}-${emiratesIssueDate.day}`,
+          expiryDate: `${emiratesExpiryDate.year}-${emiratesExpiryDate.month}-${emiratesExpiryDate.day}`,
+        },
+        passportNumber: getValue(
+          singleEmployeeDetails,
+          "profile.passport.idNumber"
+        ),
+      }));
+      setHighlights(singleEmployeeDetails.profile.equipments);
+      setAllowances(singleEmployeeDetails.profile.allowance);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [singleEmployeeDetails, isLoading]);
+
+  useEffect(() => {
+    if (!checkIfEmpty(getValue(singleEmployeeDetails, "profile.profile"))) {
+      setSelectedImage(getValue(singleEmployeeDetails, "profile.profile"));
+    }
+    if (
+      !checkIfEmpty(
+        getValue(singleEmployeeDetails, "profile.passport.documents", [])
+      )
+    ) {
+      setPassportFiles(
+        getValue(singleEmployeeDetails, "profile.passport.documents", [])
+      );
+    }
+    if (
+      !checkIfEmpty(
+        getValue(singleEmployeeDetails, "profile.emirateId.documents", [])
+      )
+    ) {
+      setEmiratesFiles(
+        getValue(singleEmployeeDetails, "profile.emirateId.documents", [])
+      );
+    }
+  }, [singleEmployeeDetails]);
+
+  // Update employeeFormData when date states change
+  useEffect(() => {
+    setEmployeeFormData((prevData) => ({
+      ...prevData,
+      passport: {
+        ...prevData.passport,
+        issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
+        expiryDate: `${passportExpiryDate.year}-${passportExpiryDate.month}-${passportExpiryDate.day}`,
+      },
+      emirateIdDetails: {
+        ...prevData.emirateIdDetails,
+        issueDate: `${emiratesIssueDate.year}-${emiratesIssueDate.month}-${emiratesIssueDate.day}`,
+        expiryDate: `${emiratesExpiryDate.year}-${emiratesExpiryDate.month}-${emiratesExpiryDate.day}`,
+      },
+    }));
+  }, [
+    passportIssueDate,
+    passportExpiryDate,
+    emiratesIssueDate,
+    emiratesExpiryDate,
+  ]);
+
+  return (
+    <div>
+      <h1 className="pl-8 pt-5 font-bold">Update Employee</h1>
+      <CustomTabs
+        tabs={tabs}
+        handlePreview={handlePreview}
+        handleSubmit={handleSubmit}
+        setCurrentIndex={setCurrentTabIndex}
+        isPending={isPending}
+      >
+        <TabContent1
+          setSelectedImage={setSelectedImage}
+          selectedImage={selectedImage}
+          handleChange={handleChange}
+          employeeFormData={employeeFormData}
+          storeCompany={storeCompany}
+          selectedFiles={passportFiles}
+          setSelectedFiles={setPassportFiles}
+          setEmiratesFiles={setEmiratesFiles}
+          emiratesFiles={emiratesFiles}
+          onPassportIssueDateChange={handlePassportIssueDateChange}
+          onPassportExpiryDateChange={handlePassportExpiryDateChange}
+          onEmiratesIssueDateChange={handleEmiratesIssueDateChange}
+          onEmiratesExpiryDateChange={handleEmiratesExpiryDateChange}
+          passportIssuedDate={passportIssueDate}
+          passportExpiredDate={passportExpiryDate}
+          emiratesIssuedDate={emiratesIssueDate}
+          emiratesExpiredDate={emiratesExpiryDate}
+        />
+        <TabContent2
+          handleChange={handleChange}
+          employeeFormData={employeeFormData}
+        />
+        <TabContent3
+          handleChange={handleChange}
+          employeeFormData={employeeFormData}
+          highlights={highlights}
+          setHighlights={setHighlights}
+          allowances={allowances}
+          setAllowances={setAllowances}
+        />
+      </CustomTabs>
+    </div>
+  );
+};
+
+export default EditEmployee;
