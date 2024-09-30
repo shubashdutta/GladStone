@@ -1,24 +1,17 @@
-FROM node:20-alpine3.19 AS build
-
-WORKDIR /admin-panel
-
-RUN apk --no-cache add curl
-
-COPY package.json .
-COPY env.staging .env
-
-RUN npm install
+# Stage Build  
+FROM node:lts as builder
+WORKDIR /app
+COPY package*.json ./
+RUN yarn 
 COPY . .
-RUN npm run build
+COPY env.staging .env
+RUN yarn build
 
-# Start with a new image, this time using NGINX stable version on Alpine Linux
-FROM nginx:stable-alpine
+# Stage Run Nginx
+FROM nginx:latest
+COPY --from=builder /app/dist /usr/share/nginx/html
+COPY --from=builder /app/node_modules /usr/share/nginx/html
+COPY ./nginx/default.conf /etc/nginx/conf.d/default.conf
 
-# Copy the build artifacts from the previous build stage to NGINX's HTML directory
-COPY --from=build /admin-panel/dist /usr/share/nginx/html
-
-# Copy nginx configuration file to the appropriate directory
-COPY nginx.conf /etc/nginx/nginx.conf
-
-# Start NGINX
+EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
