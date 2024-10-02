@@ -176,7 +176,6 @@ const EditEmployee: React.FC = () => {
       try {
         const formData = new FormData();
         formData.append("company", employeeFormData.company);
-        formData.append("companyBranch", employeeFormData.companyBranch);
         formData.append("job", employeeFormData.job);
         formData.append("workStation", employeeFormData.workStation);
         formData.append("shift", employeeFormData.shift);
@@ -199,6 +198,10 @@ const EditEmployee: React.FC = () => {
           Number(employeeFormData.workingDays).toString()
         );
         formData.append("workType", employeeFormData.workType);
+
+        if (employeeFormData.companyBranch) {
+          formData.append("companyBranch", employeeFormData.companyBranch);
+        }
 
         const passportData = {
           ...employeeFormData.passport,

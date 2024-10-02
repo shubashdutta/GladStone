@@ -55,7 +55,7 @@ const Dashboard = () => {
             <CustomDashBoardCard
               title="Employees"
               titleCount={getValue(dashboardDetails, "dashboard.employeeCount")}
-              show
+              show={false}
             />
             <CustomDashBoardCard
               title="Total Income"
