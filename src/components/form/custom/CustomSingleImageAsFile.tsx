@@ -6,14 +6,23 @@ interface Props {
   required?: boolean;
   selectedImage: File | null; // Allow selectedImage to be a File or string
   setSelectedImage: Dispatch<SetStateAction<File | null>>;
+  style?: string;
+  iconSize?: number;
+  preStyle?: string;
 }
 
 const UploadImageAsFile: React.FC<Props> = ({
   selectedImage,
   setSelectedImage,
   required = false,
+  style,
+  iconSize,
+  preStyle,
 }) => {
-  const { register, formState: { errors } } = useFormContext();
+  const {
+    register,
+    formState: { errors },
+  } = useFormContext();
   const fileInputRefs = useRef<HTMLInputElement>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
@@ -70,13 +79,17 @@ const UploadImageAsFile: React.FC<Props> = ({
         <div className="flex gap-5">
           <button
             type="button"
-            className="flex justify-center items-center text-xs text-white rounded-xl p-10 border border-dotted border-gray-600 h-[150px] w-[150px]"
+            className={`flex ${style} justify-center items-center text-xs text-white rounded-xl p-10   border border-dotted border-gray-600 h-[150px] w-[150px] `}
             onClick={(e) => {
               e.stopPropagation();
               triggerFileInput();
             }}
           >
-            <FaPlus className="text-black" color="gray" size={22} />
+            <FaPlus
+              className="text-black "
+              color="gray"
+              size={iconSize ? iconSize : 22}
+            />
           </button>
 
           {previewUrl && (
@@ -84,7 +97,7 @@ const UploadImageAsFile: React.FC<Props> = ({
               <img
                 src={previewUrl}
                 alt="image"
-                className="h-[150px] w-[150px] rounded-xl object-cover"
+                className={`h-[150px] w-[150px] rounded-xl object-cover ${preStyle}`}
               />
             </div>
           )}

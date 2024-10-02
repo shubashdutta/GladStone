@@ -87,8 +87,13 @@ const LeaveRequest = () => {
   const methods = useForm();
 
   const Header: TableHeader[] = [
+    { title: "NAME" },
     { title: "LEAVE TYPE" },
     { title: "DURATION" },
+    { title: "START DATE" },
+    { title: "END DATE" },
+    { title: "REASON" },
+
     // { title: "IS PAID LEAVE" },
     { title: "STATUS" },
   ];

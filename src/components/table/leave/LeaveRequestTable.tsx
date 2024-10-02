@@ -1,3 +1,4 @@
+import { formatDate } from "../../../utils/date";
 import { getValue } from "../../../utils/object";
 import { FaEye } from "react-icons/fa6";
 interface Props {
@@ -41,10 +42,14 @@ const LeaveRequestTable: React.FC<Props> = ({
               </td>
             )}
             <td className="text-sm text-start p-5">{index + 1}</td>
+            <td className="p-5">{getValue(item, "employee.name")}</td>
             <td className="p-5">{getValue(item, "leaveType.type")}</td>
             <td className="text-sm text-start p-5">
               {getValue(item, "duration")}
             </td>
+            <td className="p-5">{formatDate(getValue(item, "startDate"))}</td>
+            <td className="p-5">{formatDate(getValue(item, "endDate"))}</td>
+            <td className="p-5">{getValue(item, "reason")}</td>
 
             {/* <td className="text-sm text-start p-5">
               {getValue(item, "isPaidLeave") ? "Yes" : "No"}

@@ -63,6 +63,8 @@ import ApprovedAndRejectedSalaryRequest from "../pages/payroll/ApprovedRejectedS
 import CompanyBranchDetails from "../pages/company/details/CompanyBranchDetails";
 import ClientBranchDetails from "../pages/company/details/ClientBranchDetails";
 import ChangePassword from "../pages/settings/ChangePassword";
+import ChangePasswordAccount from "../pages/settings/ChangePasswordAccount";
+import PasswordBank from "../pages/passwordBank/PasswordBank";
 // import ManualSalary from "../pages/payroll/AddManualSalary";
 
 const Layout = () => {
@@ -223,6 +225,7 @@ const Layout = () => {
                 <Route path={PATH.expenses} element={<Expenses />} />
                 <Route path={PATH.profitloss} element={<ProfitLoss />} />
                 <Route path={PATH.vat} element={<Vat />} />
+                <Route path={PATH.passwordBank} element={<PasswordBank />} />
 
                 <Route
                   path={PATH.accountSettings}
@@ -231,6 +234,10 @@ const Layout = () => {
                 <Route
                   path={PATH.changePassword}
                   element={<ChangePassword />}
+                />
+                <Route
+                  path={PATH.changePasswordAccount}
+                  element={<ChangePasswordAccount />}
                 />
               </Routes>
             </Main>

@@ -45,6 +45,16 @@ const ExpensesTable: React.FC<ExpensesProps> = ({
             )}
             <td className="text-start text-sm p-5">{index + 1}</td>
             <td className="text-start text-sm font-medium p-5">
+              {item?.items?.map((cat: any) => (
+                <>{getValue(cat, "category")}</>
+              ))}
+            </td>
+            <td className="text-start text-sm font-medium p-5">
+              {item?.items?.map((cat: any) => (
+                <>{getValue(cat, "description")}</>
+              ))}
+            </td>
+            <td className="text-start text-sm font-medium p-5">
               {getValue(item, "vendor.name")}
             </td>
             <td className="text-start text-sm font-medium p-5">
@@ -53,9 +63,15 @@ const ExpensesTable: React.FC<ExpensesProps> = ({
             <td className="text-sm text-start p-5">
               {formatDate(getValue(item, "expenseDate"))}
             </td>
-
             <td className="text-sm text-start p-5">
               {getValue(item, "totalAmount")}
+            </td>
+            <td className="text-sm text-start p-5">
+              {getValue(item, "vatAmount")}
+            </td>
+            <td className="text-sm text-start p-5">
+              {Number(getValue(item, "totalAmount")) +
+                Number(getValue(item, "vatAmount"))}
             </td>
 
             {showAction && (

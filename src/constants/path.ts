@@ -55,6 +55,7 @@ const PATH = {
   settings: "/settings",
   accountSettings: "/accountSettings",
   changePassword: "/changePassword",
+  changePasswordAccount: "/changePasswordAccount",
   others: "/others",
 
   role: "/role",
@@ -72,10 +73,9 @@ const PATH = {
   addEmployee: "/addEmployee",
   updateEmployee: "/updateEmployee",
   joblist: "/joblist",
-
   department: "/department",
   workstation: "/workstation",
-
+  passwordBank: "/passwordBank",
   companyBranch: "/companyBranch",
 };
 export default PATH;

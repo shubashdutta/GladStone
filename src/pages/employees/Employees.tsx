@@ -77,6 +77,7 @@ const Employee = () => {
     { title: "NAME" },
     { title: "CONTACT" },
     { title: "JOB TITLE" },
+    { title: "WORK STATION" },
     { title: "PASSPORT NO" },
     { title: "VISA ID" },
     { title: "EMIRATE ID" },

@@ -54,6 +54,9 @@ const EmployeeTable: React.FC<EmployeeProps> = ({
               {getValue(item, "passport.idNumber")}
             </td>
             <td className="text-sm text-start p-5">
+              {getValue(item, "workStation.name")}
+            </td>
+            <td className="text-sm text-start p-5">
               {getValue(item, "visaId")}
             </td>
             <td className="text-sm text-start p-5">

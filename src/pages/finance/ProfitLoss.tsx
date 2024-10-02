@@ -7,6 +7,9 @@ import { formatDate } from "../../utils/date";
 import CustomDatePicker from "../../components/custom/datepicker/SelectStartDate";
 import moment from "moment";
 import { getValue } from "../../utils/object";
+import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
+import { Outlet } from "react-router-dom";
+import PATH from "../../constants/path";
 
 const ProfitLoss = () => {
   const currentMonth = moment().format("YYYY-MM-DD");
@@ -19,9 +22,16 @@ const ProfitLoss = () => {
   };
 
   const { data: allProfitLossData } = useGetAllProfitLoss(filter);
-
+  const pages = [
+    { name: "Income", path: `${PATH.income}` },
+    { name: "Expenses", path: `${PATH.expenses}` },
+    { name: "Profit/Loss", path: `${PATH.profitloss}` },
+    { name: "VAT", path: `${PATH.vat}` },
+  ];
   return (
     <>
+      <CustomPaginationTab pages={pages} />
+      <Outlet />
       <div className="px-8">
         <div className="flex justify-between items-end pb-5">
           <Heading heading={"Profit & Loss"} />

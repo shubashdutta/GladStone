@@ -80,9 +80,13 @@ const Expenses = () => {
   const methods = useForm();
 
   const Header: TableHeader[] = [
+    { title: "CATEGORY" },
+    { title: "DESCRIPTION" },
     { title: "VENDOR" },
     { title: "INVOICE NUMBER" },
     { title: "EXPENSES DATE" },
+    { title: "AMOUNT" },
+    { title: "VAT AMOUNT" },
     { title: "TOTAL AMOUNT" },
   ];
 
