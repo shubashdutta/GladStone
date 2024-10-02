@@ -18,6 +18,7 @@ import AddWorkstationModal from "../../components/modal/resource/workstation/Add
 import UpdateWorkstationModal from "../../components/modal/resource/workstation/UpdateWorkstationModal";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import { PERMISSION } from "../../config/permissions.config";
 
 const WorkStation = () => {
   const [id, setId] = useState<string>("");
@@ -141,6 +142,7 @@ const WorkStation = () => {
           showButton={true}
           buttonName="Add WorkStation"
           onSearchChange={onSearchChange}
+          permissions={[PERMISSION.MANAGE_VENDOR, PERMISSION.CREATE_VENDOR]}
         />
         <BaseTable
           showCheckBox={true}
