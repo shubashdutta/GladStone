@@ -9,7 +9,7 @@ env:
   WEBAPP_NAME: gladstone-fe
 
 jobs:
-  deploy:
+  build_and_push:
     name: 🎉 Deploy with Docker Build
     runs-on: ubuntu-latest
 
@@ -29,6 +29,12 @@ jobs:
       - name: 🚢 Push Docker Image to DockerHub
         run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/$WEBAPP_NAME:latest
 
+  ssh_deploy:
+    name: 📂 SSH Deploy to Server
+    runs-on: ubuntu-latest
+    needs: build_and_push  # This ensures this job runs after the Docker build_and_push job
+
+    steps:
       - name: 📂 Deploy to server via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
