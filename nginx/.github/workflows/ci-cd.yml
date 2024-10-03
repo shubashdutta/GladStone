@@ -19,7 +19,7 @@ jobs:
 
       # Docker login to DockerHub
       - name: 🔑 Log in to DockerHub
-        run: echo "${{ secrets.DOCKERHUB_PASSWORD }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+        run: echo "${{ secrets.DOCKERHUB_ACCESS_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
 
       # Build the Docker image
       - name: 🛠️ Build Docker Image
