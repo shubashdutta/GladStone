@@ -49,5 +49,9 @@ jobs:
           port: ${{ secrets.PORT }}
           script: |
             cd /home/ubuntu/gladstone/glad-fe
+            echo "Current docker-compose.yml:"
+            cat docker-compose.yml        
             sed -i "s/COMMIT_SHA/${{ env.COMMIT_SHA }}/g" docker-compose.yml
+            echo "Updated docker-compose.yml:"
+            cat docker-compose.yml 
             docker-compose up -d
