@@ -1,0 +1,30 @@
+name: 🚀 Deploy with Docker Build
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  WEBAPP_NAME: gladstone-fe
+
+jobs:
+  deploy:
+    name: 🎉 Deploy with Docker Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 🚚 Checkout code
+        uses: actions/checkout@v3
+
+      # Docker login to DockerHub
+      - name: 🔑 Log in to DockerHub
+        run: echo "${{ secrets.DOCKERHUB_PASSWORD }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+
+      # Build the Docker image
+      - name: 🛠️ Build Docker Image
+        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/$WEBAPP_NAME:latest .
+
+      # Push the Docker image to DockerHub
+      - name: 🚢 Push Docker Image to DockerHub
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/$WEBAPP_NAME:latest
