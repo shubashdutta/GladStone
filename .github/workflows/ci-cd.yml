@@ -28,3 +28,16 @@ jobs:
       # Push the Docker image to DockerHub
       - name: 🚢 Push Docker Image to DockerHub
         run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/$WEBAPP_NAME:latest
+
+    name: SSH to server
+    steps:
+      - name: 📂 Deploy to server via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.KEY_PRIVATE }}
+          port: ${{ secrets.PORT }}
+          script: |
+            cd /home/ubuntu/gladstone/Gladstone-FE-Panel
+            ls
