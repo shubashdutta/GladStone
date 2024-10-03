@@ -43,5 +43,5 @@ jobs:
           key: ${{ secrets.KEY_PRIVATE }}
           port: ${{ secrets.PORT }}
           script: |
-            cd /home/ubuntu/gladstone/Gladstone-FE-Panel
+            cd /home/ubuntu/gladstone/glad-fe
             ls
