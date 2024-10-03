@@ -17,17 +17,22 @@ jobs:
       - name: 🚚 Checkout code
         uses: actions/checkout@v3
 
+      # Get the commit SHA and set it as an environment variable
+      - name: Get commit SHA
+        id: vars
+        run: echo "COMMIT_SHA=$(echo $GITHUB_SHA | cut -c1-8)" >> $GITHUB_ENV
+
       # Docker login to DockerHub
       - name: 🔑 Log in to DockerHub
         run: echo "${{ secrets.DOCKERHUB_ACCESS_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
 
       # Build the Docker image
       - name: 🛠️ Build Docker Image
-        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/$WEBAPP_NAME:latest .
+        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/$WEBAPP_NAME:${{ env.COMMIT_SHA }} .
 
       # Push the Docker image to DockerHub
       - name: 🚢 Push Docker Image to DockerHub
-        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/$WEBAPP_NAME:latest
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/$WEBAPP_NAME:${{ env.COMMIT_SHA }}
 
   ssh_deploy:
     name: 📂 SSH Deploy to Server
@@ -44,5 +49,5 @@ jobs:
           port: ${{ secrets.PORT }}
           script: |
             cd /home/ubuntu/gladstone/glad-fe
-            docker-compose pull
+            sed -i "s/COMMIT_SHA/${{ env.COMMIT_SHA }}/g" docker-compose.yml
             docker-compose up -d
