@@ -3,7 +3,7 @@ name: 🚀 Deploy with Docker Build
 on:
   push:
     branches:
-      - main
+      # - main
 
 env:
   WEBAPP_NAME: gladstone-fe
@@ -55,4 +55,4 @@ jobs:
             echo "Updated docker-compose.yml:"
             cat docker-compose.yml 
             docker-compose up -d
-            
+
