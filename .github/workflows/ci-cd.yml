@@ -44,4 +44,4 @@ jobs:
           port: ${{ secrets.PORT }}
           script: |
             cd /home/ubuntu/gladstone/glad-fe
-            ls
+            docker-compose up -d gladstone-fe
