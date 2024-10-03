@@ -28,3 +28,4 @@ jobs:
       # Push the Docker image to DockerHub
       - name: 🚢 Push Docker Image to DockerHub
         run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/$WEBAPP_NAME:latest
+        
