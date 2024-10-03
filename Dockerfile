@@ -4,6 +4,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN yarn 
 COPY . .
+
 COPY env.staging .env
 RUN yarn build
 
