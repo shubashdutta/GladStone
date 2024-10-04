@@ -45,5 +45,6 @@ jobs:
           script: |
             cd /home/ubuntu/gladstone/glad-fe
             docker rm -f gladstone-fe
+            sleep 3
             docker-compose up -d gladstone-fe
 
