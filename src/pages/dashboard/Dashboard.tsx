@@ -15,7 +15,7 @@ const Dashboard = () => {
   const { data: dashboardDetails } = useGetDashboardDetails();
   const { data: reminderDetails } = useGetReminderDetails();
 
-  console.log({reminderDetails});
+  console.log({ reminderDetails });
 
   const storeChartsData: any = [];
 
@@ -53,12 +53,12 @@ const Dashboard = () => {
         <div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 w-full  gap-5 pb-5 h-fit">
             <CustomDashBoardCard
-              title="Employees"
+              title="Total Employees"
               titleCount={getValue(dashboardDetails, "dashboard.employeeCount")}
               show={false}
             />
             <CustomDashBoardCard
-              title="Total Income"
+              title="Active EMployees"
               titleCount={
                 "AED" +
                 " " +

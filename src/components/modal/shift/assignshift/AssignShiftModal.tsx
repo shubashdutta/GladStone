@@ -54,7 +54,7 @@ const AssignShiftsModal: React.FC<AssignShiftsModalProps> = ({
   const { mutateAsync: addAssignShifts } = useAddAssignShift();
 
   const { data: allEmployee } = useGetAllEmployee({
-    limit: 100,
+    limit: 1000,
     page: 1,
   });
 

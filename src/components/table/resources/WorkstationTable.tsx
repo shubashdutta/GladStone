@@ -23,6 +23,7 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
   onEdit,
   checkedBoxes,
 }) => {
+  console.log({ work: data });
   return (
     <>
       {data &&
@@ -41,15 +42,20 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
             )}
             <td className="text-sm text-start p-5">{index + 1}</td>
 
-            <td className="text-sm text-start p-5">{getValue(item, "name")}</td>
+            <td className="text-sm text-start p-5">
+              {getValue(item, "workStationDetails.name")}
+            </td>
+            <td className="text-sm text-center p-5">
+              {getValue(item, "totalEmployees")}
+            </td>
 
             <td className="text-sm text-start p-5 text-blue-500 ">
               <a
-                href={`${getValue(item, "location")}`}
+                href={`${getValue(item, "workStationDetails.location")}`}
                 target="_blank"
                 className=""
               >
-                {getValue(item, "name")}
+                {getValue(item, "workStationDetails.name")}
               </a>
             </td>
 

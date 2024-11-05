@@ -70,6 +70,7 @@ const Navbar: React.FC<NavbarProps> = ({ sidebarOpen, setSidebarOpen }) => {
           img={AvatarImage}
           name={`${getValue(userProfile, "name")}`}
           email={`${getValue(userProfile, "email")}`}
+          userProfile={userProfile}
         />
       </div>
     </div>

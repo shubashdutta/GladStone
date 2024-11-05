@@ -11,7 +11,7 @@ import Pagination from "../../components/pagination/CustomPagination";
 
 import {
   useDeleteWorkstation,
-  useGetAllWorkstation,
+  useGetAllWorkstationWithEmployee,
 } from "../../hooks/workstation.hook";
 import WorkstationTable from "../../components/table/resources/WorkstationTable";
 import AddWorkstationModal from "../../components/modal/resource/workstation/AddWorkstationModal";
@@ -32,7 +32,7 @@ const WorkStation = () => {
   const [refetchData, setRefetchData] = useState(false);
 
   const { data: allWorkStationData, isLoading: workStationLoading } =
-    useGetAllWorkstation({
+    useGetAllWorkstationWithEmployee({
       limit: 10,
       page: currentPage,
       refetchData,
@@ -78,14 +78,18 @@ const WorkStation = () => {
 
   const methods = useForm();
 
-  const Header: TableHeader[] = [{ title: "NAME" }, { title: "LOCATION" }];
+  const Header: TableHeader[] = [
+    { title: "NAME" },
+    { title: "EMPLOYEES" },
+    { title: "LOCATION" },
+  ];
 
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
 
   const onExport = async () => {
-    const data = await get({ url: `api/v1/workstation` });
-    exportToCSV(getValue(data, "workstations.results"), "Workstations Data");
+    const data = await get({ url: `api/v1/workstation/employee-data` });
+    exportToCSV(getValue(data, "workstations"), "Workstations Data");
   };
 
   const onCloseClick = () => {
@@ -129,6 +133,7 @@ const WorkStation = () => {
     setCurrentPage(currentPage);
   };
 
+  console.log({ workStationData: workStationData });
   return (
     <>
       <div className="px-8">
@@ -152,10 +157,10 @@ const WorkStation = () => {
           checkedBoxes={checkedBoxes}
           setMasterChecked={setMasterChecked}
           setCheckedBoxes={setCheckedBoxes}
-          tableCheckedData={getValue(workStationData, "results", [])}
+          tableCheckedData={workStationData}
           tableData={
             <WorkstationTable
-              data={getValue(workStationData, "results", [])}
+              data={workStationData}
               checkedBoxes={checkedBoxes}
               masterChecked={masterChecked}
               onDelete={onDeleteClick}

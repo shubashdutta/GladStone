@@ -9,12 +9,19 @@ import CommonFilter from "../filter/CommonFilter";
 import Pagination from "../pagination/CustomPagination";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import PopupAttendance from "./PopupAttendance";
 
 const WorkPlan = () => {
   const [checkedBoxes, setCheckedBoxes] = useState<number[]>([]);
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [totalPage, setTotalPage] = useState<number>(1);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [clickedEmployeeInLeave, setClickedEmployeeInLeave] =
+    useState<boolean>(false);
+  const [selectedempid, setSelectedempid] = useState<string | null>(null);
+  const [selectedday, setSelectedDay] = useState<string | null>(null);
+  const [selectedWorkplan, setSelectedWorkplan] = useState<number | null>(null);
 
   const { data: allWorkPlansData } = useGetAllWorkPlan({
     limit: 10,
@@ -74,11 +81,11 @@ const WorkPlan = () => {
       const allCheckboxIds = allWorkPlansData?.workPlans?.results?.map(
         (data: any) => data._id
       );
-      // console.log(allWorkPlansData && allWorkPlansData.workPlans.results);
 
       setCheckedBoxes(allCheckboxIds);
     }
   };
+  console.log({ allWorkPlansData: allWorkPlansData });
   function generateWorkPlan(apiResponse: any) {
     const totalDays = 30;
     const month = "07";
@@ -109,8 +116,21 @@ const WorkPlan = () => {
 
     return workPlan;
   }
+
+  const showPopover = (e: any) => {
+    e.preventDefault();
+    setIsPopupOpen(true);
+  };
   return (
     <>
+      <PopupAttendance
+        isOpen={isPopupOpen}
+        setIsOpen={setIsPopupOpen}
+        selectedWorkplan={selectedWorkplan}
+        selectedDay={selectedday}
+        selectedEmpid={selectedempid}
+        isinLeave={clickedEmployeeInLeave}
+      />
       <div className="w-full">
         <div className="w-full flex gap-2">
           <CommonFilter
@@ -221,6 +241,17 @@ const WorkPlan = () => {
                                     {day.workplan && day.workplan.workplan}
                                   </div>
                                   <button
+                                    onClick={(e) => {
+                                      day.workplan && day.status === "leave"
+                                        ? setSelectedWorkplan(day?.workplan)
+                                        : setSelectedWorkplan(null);
+                                      setSelectedDay(day.date.getDate());
+                                      setSelectedempid(employee._id);
+                                      setClickedEmployeeInLeave(
+                                        day.status === "leave"
+                                      );
+                                      setTimeout(() => showPopover(e), 100);
+                                    }}
                                     className={
                                       "inline-block h-10 w-10  rounded-md" +
                                       " " +

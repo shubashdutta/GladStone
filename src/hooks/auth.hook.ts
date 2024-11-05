@@ -32,7 +32,7 @@ export const useForgotPasswordChange = () =>
 export const useChangePassword = () =>
   useMutation({
     mutationFn: (body: object) =>
-      postAuth({
+      postWithToken({
         url: "api/v1/user/change-password",
         body,
       }),

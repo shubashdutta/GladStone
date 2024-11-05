@@ -1,12 +1,16 @@
-import { useQuery } from "@tanstack/react-query";
-import { get } from "../../api/client";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { get, postWithToken } from "../../api/client";
 import { getValue } from "../../utils/object";
 
 const ATTENDANCE_QUERY = {
   attendance: "attendance",
 };
 
-export const useGetAllAttendance = ({ page = 1, limit = 10, refetchData = false }) =>
+export const useGetAllAttendance = ({
+  page = 1,
+  limit = 10,
+  refetchData = false,
+}) =>
   useQuery({
     queryKey: [ATTENDANCE_QUERY.attendance, limit, page, refetchData],
     queryFn: () =>
@@ -14,7 +18,6 @@ export const useGetAllAttendance = ({ page = 1, limit = 10, refetchData = false 
         url: `api/v1/attendance/?page=${page}&limit=${limit}`,
       }),
   });
-
 
 export const useGetSingleAttendanceDetails = (id: string) =>
   useQuery({
@@ -26,4 +29,13 @@ export const useGetSingleAttendanceDetails = (id: string) =>
     select: (response) => {
       return getValue(response, "job");
     },
+  });
+
+export const useCheckin = () =>
+  useMutation({
+    mutationFn: (body: object) =>
+      postWithToken({
+        url: "/api/v1/attendance/check-in",
+        body,
+      }),
   });
