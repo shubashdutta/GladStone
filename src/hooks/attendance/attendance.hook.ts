@@ -4,6 +4,7 @@ import { getValue } from "../../utils/object";
 
 const ATTENDANCE_QUERY = {
   attendance: "attendance",
+  employee: "employee",
 };
 
 export const useGetAllAttendance = ({
@@ -37,5 +38,34 @@ export const useCheckin = () =>
       postWithToken({
         url: "/api/v1/attendance/check-in",
         body,
+      }),
+  });
+
+export const usePresentEmployee = () =>
+  useMutation({
+    mutationFn: (body: object) =>
+      postWithToken({
+        url: "api/v1/attendance/mark-employee-present",
+        body,
+      }),
+  });
+export const useAbsentEmployee = () =>
+  useMutation({
+    mutationFn: (body: object) =>
+      postWithToken({
+        url: "api/v1/attendance/mark-employee-absent",
+        body,
+      }),
+  });
+export const useGetAllEmployeeAttendanceCalender = ({
+  page = 1,
+  limit = 10,
+  refetchData = false,
+}) =>
+  useQuery({
+    queryKey: [ATTENDANCE_QUERY.employee, limit, page, refetchData],
+    queryFn: () =>
+      get({
+        url: `api/v1/attendance/calendar/?page=${page}&limit=${limit}`,
       }),
   });
