@@ -10,19 +10,27 @@ import Pagination from "../pagination/CustomPagination";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
 import PopupAttendance from "./PopupAttendance";
+import { useCalendar } from "../../hooks/useCalender";
+import { format } from "date-fns";
+import { useGetAllEmployeeAttendanceCalender } from "../../hooks/attendance/attendance.hook";
 
 const WorkPlan = () => {
+  const { weeks, currentDate, nextMonth, prevMonth } = useCalendar();
+
   const [checkedBoxes, setCheckedBoxes] = useState<number[]>([]);
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [totalPage, setTotalPage] = useState<number>(1);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [clickedEmployeeInLeave, setClickedEmployeeInLeave] =
-    useState<boolean>(false);
+  // const [clickedEmployeeInLeave, setClickedEmployeeInLeave] =
+  //   useState<boolean>(false);
   const [selectedempid, setSelectedempid] = useState<string | null>(null);
   const [selectedday, setSelectedDay] = useState<string | null>(null);
-  const [selectedWorkplan, setSelectedWorkplan] = useState<number | null>(null);
-
+  // const [selectedWorkplan, setSelectedWorkplan] = useState<number | null>(null);
+  const { data: calendar } = useGetAllEmployeeAttendanceCalender({
+    limit: 10,
+    page: totalPage,
+  });
   const { data: allWorkPlansData } = useGetAllWorkPlan({
     limit: 10,
     page: totalPage,
@@ -52,19 +60,19 @@ const WorkPlan = () => {
     setTotalPage(currentPage);
   };
 
-  function getAllDatesOfMonth(year: number, month: number) {
-    const allDates = [];
-    const date = new Date(year, month - 1, 1);
-    while (date.getMonth() === month - 1) {
-      allDates.push(new Date(date));
-      date.setDate(date.getDate() + 1);
-    }
-    return allDates;
-  }
-  const date = getAllDatesOfMonth(
-    new Date().getFullYear(),
-    new Date().getMonth()
-  );
+  // function getAllDatesOfMonth(year: number, month: number) {
+  //   const allDates = [];
+  //   const date = new Date(year, month - 1, 1);
+  //   while (date.getMonth() === month - 1) {
+  //     allDates.push(new Date(date));
+  //     date.setDate(date.getDate() + 1);
+  //   }
+  //   return allDates;
+  // }
+  // const date = getAllDatesOfMonth(
+  //   new Date().getFullYear(),
+  //   new Date().getMonth()
+  // );
 
   const onExport = async () => {
     const data = await get({ url: `api/v1/work-plan` });
@@ -85,52 +93,57 @@ const WorkPlan = () => {
       setCheckedBoxes(allCheckboxIds);
     }
   };
-  console.log({ allWorkPlansData: allWorkPlansData });
-  function generateWorkPlan(apiResponse: any) {
-    const totalDays = 30;
-    const month = "07";
-    const year = "2024";
-    const workPlan = [];
 
-    const leaveDaysAndIds = apiResponse.map((entry: any) => ({
-      leaveDay: entry.leaveDay,
-      _id: entry._id,
-    }));
+  // console.log({ weeks: weeks });
+  // function generateWorkPlan(apiResponse: any) {
+  //   const totalDays = 30;
+  //   const month = "07";
+  //   const year = "2024";
+  //   const workPlan = [];
 
-    for (let day = 1; day <= totalDays; day++) {
-      const formattedDay = String(day).padStart(2, "0");
-      const date = new Date(`${year}-${month}-${formattedDay}`);
-      // const status = leaveDays.has(day) ? "leave" : "working";
-      const status = leaveDaysAndIds.find(
-        (entry: any) => entry.leaveDay === day
-      )?.leaveDay
-        ? "leave"
-        : "working";
+  //   const leaveDaysAndIds = apiResponse.map((entry: any) => ({
+  //     leaveDay: entry.leaveDay,
+  //     _id: entry._id,
+  //   }));
 
-      const apiResponse = leaveDaysAndIds.find(
-        (entry: any) => entry.leaveDay === day
-      );
+  //   for (let day = 1; day <= totalDays; day++) {
+  //     const formattedDay = String(day).padStart(2, "0");
+  //     const date = new Date(`${year}-${month}-${formattedDay}`);
+  //     // const status = leaveDays.has(day) ? "leave" : "working";
+  //     const status = leaveDaysAndIds.find(
+  //       (entry: any) => entry.leaveDay === day
+  //     )?.leaveDay
+  //       ? "leave"
+  //       : "working";
 
-      workPlan.push({ date, status, workplan: apiResponse });
-    }
+  //     const apiResponse = leaveDaysAndIds.find(
+  //       (entry: any) => entry.leaveDay === day
+  //     );
 
-    return workPlan;
-  }
+  //     workPlan.push({ date, status, workplan: apiResponse });
+  //   }
 
-  const showPopover = (e: any) => {
-    e.preventDefault();
+  //   return workPlan;
+  // }
+
+  // const showPopover = (e: any) => {
+  //   e.preventDefault();
+  //   setIsPopupOpen(true);
+  // };
+  // console.log({ weeks: weeks, days: days });
+  // console.log(weeks?.map((week) => week?.map((day) => day?.date)));
+  // const testwek = weeks?.map((week) =>
+  //   week?.map((day) => format(day?.date, "EEE"))
+  // );
+  // console.log({ testwek: testwek });
+  const handlePresentAbsence = (date: any, id: string) => {
+    setSelectedDay(date);
+    setSelectedempid(id);
     setIsPopupOpen(true);
   };
   return (
     <>
-      <PopupAttendance
-        isOpen={isPopupOpen}
-        setIsOpen={setIsPopupOpen}
-        selectedWorkplan={selectedWorkplan}
-        selectedDay={selectedday}
-        selectedEmpid={selectedempid}
-        isinLeave={clickedEmployeeInLeave}
-      />
+      {/* <Calendar setDays={setDays} /> */}
       <div className="w-full">
         <div className="w-full flex gap-2">
           <CommonFilter
@@ -144,7 +157,22 @@ const WorkPlan = () => {
             ]}
           />
         </div>
-        <div className="border h-[28rem] overflow-y-auto no-scrollbar">
+        <div className="flex gap-5 justify-center items-center bg-slate-50 py-3   ">
+          <button
+            className="bg-primary text-white text-center w-32 py-1 rounded-md text-sm"
+            onClick={prevMonth}
+          >
+            Previous
+          </button>
+          <span>{format(currentDate, "MMMM yyyy")}</span>
+          <button
+            className="bg-primary text-white text-center w-32 py-1 rounded-md text-sm"
+            onClick={nextMonth}
+          >
+            Next
+          </button>
+        </div>
+        <div className="border h-[28rem] overflow-y-scroll mt-2">
           <table className="w-full">
             <thead className="top-0 z-20 sticky bg-slate-50 shadow rounded-sm">
               <tr>
@@ -178,61 +206,61 @@ const WorkPlan = () => {
                     </div>
                   </div>
                 </th>
-                {date.map((date, index) => (
-                  <th key={index}>
-                    <div
-                      className={
-                        "flex flex-col text-xs font-normal h-24 items-center justify-center gap-2 mb-6 min-w-10" +
-                        " " +
-                        (date.getDay() === 0
-                          ? "bg-error text-white rounded-md"
-                          : "bg-transparent")
-                      }
-                    >
-                      <span>
-                        {date.toLocaleDateString("en-US", { weekday: "short" })}
-                      </span>
-                      <span>{date.getDate()}</span>
-                    </div>
-                  </th>
-                ))}
+                <th className="w-full flex gap-1">
+                  {weeks[0] &&
+                    weeks?.map((day, index) => (
+                      <th key={index} className="flex gap-1 ">
+                        {day?.map((day, index) => (
+                          <div
+                            key={index}
+                            className={`flex flex-col text-xs font-normal h-24 items-center justify-center gap-2 mb-6 min-w-10 ${
+                              day.date.getDay() === 0
+                                ? "bg-error text-white rounded-md"
+                                : "bg-transparent"
+                            }`}
+                          >
+                            <span>
+                              {day.date.toLocaleDateString("en-US", {
+                                weekday: "short",
+                              })}
+                            </span>
+                            <span>{day.date.getDate()}</span>
+                          </div>
+                        ))}
+                      </th>
+                    ))}
+                </th>
               </tr>
             </thead>
             <tbody>
-              {allWorkPlansData &&
-                getValue(allWorkPlansData, "workPlans.results").map(
-                  (employee: any, index: any) => {
-                    // console.log(employee._id);
-
-                    return (
-                      <tr key={index}>
-                        <td className="left-0 z-10 sticky bg-white px-2 p-5 text-center">
-                          <input
-                            type="checkbox"
-                            id={`${employee._id}`}
-                            className="text-blue-600 transition duration-150 ease-in-out"
-                            onChange={() =>
-                              !checkedBoxes.includes(employee._id)
-                                ? setCheckedBoxes([
-                                    ...checkedBoxes,
-                                    employee._id,
-                                  ])
-                                : setCheckedBoxes(
-                                    checkedBoxes.filter(
-                                      (id) => id !== employee._id
-                                    )
+              {(calendar?.result?.[0]?.data || []).map(
+                (employee: any, index: any) => {
+                  return (
+                    <tr key={index}>
+                      <td className="left-0 z-10 sticky bg-white px-2 p-5 text-center">
+                        <input
+                          type="checkbox"
+                          id={`${employee._id}`}
+                          className="text-blue-600 transition duration-150 ease-in-out"
+                          onChange={() =>
+                            !checkedBoxes.includes(employee._id)
+                              ? setCheckedBoxes([...checkedBoxes, employee._id])
+                              : setCheckedBoxes(
+                                  checkedBoxes.filter(
+                                    (id) => id !== employee._id
                                   )
-                            }
-                            checked={checkedBoxes.includes(employee._id)}
-                          />
-                        </td>
-                        <td className="left-7 z-10 sticky bg-white w-10 text-center text-gray-900 text-sm">
-                          {index + 1}
-                        </td>
-                        <td className="left-16 z-10 sticky bg-white p-2 text-gray-900 text-sm">
-                          {employee.name}
-                        </td>
-                        {generateWorkPlan(employee?.workPlans) &&
+                                )
+                          }
+                          checked={checkedBoxes.includes(employee._id)}
+                        />
+                      </td>
+                      <td className="left-7 z-10 sticky bg-white w-10 text-center text-gray-900 text-sm">
+                        {index + 1}
+                      </td>
+                      <td className="left-16 z-10 sticky bg-white p-2 text-gray-900 text-sm">
+                        {employee.employeeDetails.name}
+                      </td>
+                      {/* {generateWorkPlan(employee?.workPlans) &&
                           generateWorkPlan(employee?.workPlans)?.map(
                             (day: any, index: any) => {
                               return (
@@ -267,11 +295,72 @@ const WorkPlan = () => {
                                 </td>
                               );
                             }
-                          )}
-                      </tr>
-                    );
-                  }
-                )}
+                          )} */}
+                      <td className="w-full flex items-center  py-2 gap-1">
+                        {weeks[0] &&
+                          weeks?.map((week, weekIndex) => (
+                            <td
+                              key={weekIndex}
+                              className="flex items-center justify-center gap-1"
+                            >
+                              {week?.map((day, dayIndex) => (
+                                <div
+                                  key={dayIndex}
+                                  onClick={() =>
+                                    handlePresentAbsence(day.date, employee._id)
+                                  }
+                                  className={`flex flex-col text-xs font-normal h-10  rounded-md items-center justify-center gap-2 min-w-10 border border-red-200 ${
+                                    employee.leaves.some((leave: any) => {
+                                      const leaveDate = new Date(leave.endDate);
+                                      return (
+                                        leaveDate.getDate() ===
+                                          day.date.getDate() &&
+                                        leaveDate.getMonth() ===
+                                          day.date.getMonth() &&
+                                        leaveDate.getFullYear() ===
+                                          day.date.getFullYear()
+                                      );
+                                    })
+                                      ? "bg-red-500 text-white "
+                                      : ""
+                                  }
+                                    ${
+                                      employee.attendances.some(
+                                        (attendance: any) => {
+                                          const attendanceDate = new Date(
+                                            attendance.checkIn
+                                          );
+                                          return (
+                                            attendanceDate.getDate() ===
+                                              day.date.getDate() &&
+                                            attendanceDate.getMonth() ===
+                                              day.date.getMonth() &&
+                                            attendanceDate.getFullYear() ===
+                                              day.date.getFullYear()
+                                          );
+                                        }
+                                      )
+                                        ? "bg-secondary text-white border-none "
+                                        : ""
+                                    }
+                                    `}
+                                >
+                                  {/* Display the weekday and date */}
+                                  {/* <span>
+                                    {day.date.toLocaleDateString("en-US", {
+                                      weekday: "short",
+                                    })}
+                                  </span>
+                                  <span>{day.date.getDate()}</span> */}
+                                </div>
+                              ))}
+                            </td>
+                          ))}
+                      </td>
+                    </tr>
+                  );
+                }
+              )}
             </tbody>
           </table>
         </div>
@@ -283,6 +372,14 @@ const WorkPlan = () => {
           }
         />
       </div>
+      <PopupAttendance
+        isOpen={isPopupOpen}
+        setIsOpen={setIsPopupOpen}
+        // selectedWorkplan={selectedWorkplan}
+        selectedDay={selectedday}
+        selectedEmpid={selectedempid}
+        // isinLeave={clickedEmployeeInLeave}
+      />
     </>
   );
 };

@@ -1,17 +1,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { useForm } from "react-hook-form";
 import { CgClose } from "react-icons/cg";
-import { useAddWorkPlan } from "../../hooks/attendance/workPlan.hook";
 import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
-
+import { format } from "date-fns";
+import {
+  useAbsentEmployee,
+  usePresentEmployee,
+} from "../../hooks/attendance/attendance.hook";
 interface PopupProps {
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  selectedWorkplan: any;
-  selectedDay: any;
-  selectedEmpid: any;
-  isinLeave: boolean;
+  selectedWorkplan?: any;
+  selectedDay?: any;
+  selectedEmpid?: any;
+  isinLeave?: boolean;
 }
 
 const PopupAttendance = ({
@@ -20,31 +22,66 @@ const PopupAttendance = ({
   selectedDay,
   selectedEmpid,
 }: PopupProps) => {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm();
+  // const {
+  //   register,
+  //   handleSubmit,
+  //   formState: { errors },
+  // } = useForm();
 
-  const createWorkPlan = useAddWorkPlan();
+  // const createWorkPlan = useAddWorkPlan();
+  const { mutateAsync: presentEmp } = usePresentEmployee();
+  const { mutateAsync: absentEmp } = useAbsentEmployee();
 
-  const handleCreateWorkPlan = (data: any) => {
-    const requestBody = {
-      employee: selectedEmpid,
-      substitute: data.substitute,
-      leaveDay: selectedDay,
-    };
-    createWorkPlan.mutate(requestBody, {
-      onSuccess: () => {
-        close();
-        showSuccessMessage("WorkPlan updated");
-      },
-      onError: (err) => {
-        close();
-        showErrorMessage(err.message || "Failed to update WorkPlan");
-      },
-    });
+  const handleAbsent = async () => {
+    try {
+      const formatdate = format(selectedDay, "yyyy-MM-dd'T'HH:mm:ss");
+      const res = {
+        leaveType: "66fd10badba081507bf47385",
+        duration: 1,
+        startDate: formatdate,
+        endDate: formatdate,
+        employeeId: selectedEmpid,
+      };
+      await absentEmp(res);
+      showSuccessMessage("Absent");
+      close();
+    } catch (error) {
+      showErrorMessage("Failed to absent");
+    }
   };
+  const handlePresent = async () => {
+    try {
+      const formatdate = format(selectedDay, "yyyy-MM-dd'T'HH:mm:ss");
+      const res = {
+        checkIn: formatdate,
+        checkOut: formatdate,
+        employeeId: selectedEmpid,
+      };
+      await presentEmp(res);
+      showSuccessMessage("Present");
+      close();
+    } catch (error) {
+      showErrorMessage("Failed to present");
+    }
+  };
+
+  // const handleCreateWorkPlan = (data: any) => {
+  //   const requestBody = {
+  //     employee: selectedEmpid,
+  //     substitute: data.substitute,
+  //     leaveDay: selectedDay,
+  //   };
+  //   createWorkPlan.mutate(requestBody, {
+  //     onSuccess: () => {
+  //       close();
+  //       showSuccessMessage("WorkPlan updated");
+  //     },
+  //     onError: (err) => {
+  //       close();
+  //       showErrorMessage(err.message || "Failed to update WorkPlan");
+  //     },
+  //   });
+  // };
 
   const close = () => {
     setIsOpen(false);
@@ -76,10 +113,16 @@ const PopupAttendance = ({
                 {/* )} */}
                 {/* {choosesubstituteOpen ? ( */}
                 <div className="flex flex-col gap-2 w-full items-center justify-center">
-                  <button className="w-52 bg-green-500 text-white rounded-md p-2">
+                  <button
+                    className="w-52 bg-green-500 text-white rounded-md p-2"
+                    onClick={() => handlePresent()}
+                  >
                     Present
                   </button>
-                  <button className="w-52 bg-red-500 text-white rounded-md p-2">
+                  <button
+                    className="w-52 bg-red-500 text-white rounded-md p-2"
+                    onClick={() => handleAbsent()}
+                  >
                     Absent
                   </button>
                 </div>
