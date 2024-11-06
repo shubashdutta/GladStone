@@ -152,7 +152,7 @@ const AssignShiftsModal: React.FC<AssignShiftsModalProps> = ({
           className="bg-white  border border-transparent  overflow-auto max-w-xl w-full max-h-full rounded shadow-lg"
         >
           <div className="relative bg-white rounded-lg shadow ">
-            <div className="flex items-start justify-between p-5 border-b rounded-t ">
+            <div className="flex items-start justify-between px-5 py-3  rounded-t ">
               <h3 className="text-xl font-semibold ">{title}</h3>
               <button
                 type="button"
@@ -165,7 +165,7 @@ const AssignShiftsModal: React.FC<AssignShiftsModalProps> = ({
             </div>
             <FormProvider {...methods}>
               <form onSubmit={methods.handleSubmit(onSubmit)}>
-                <div className="w-full flex flex-col gap-5 p-6">
+                <div className="w-full flex flex-col gap-4 px-6">
                   <div className="flex flex-col gap-5">
                     <div className="flex flex-col   gap-5">
                       <div className="w-full">
@@ -184,27 +184,28 @@ const AssignShiftsModal: React.FC<AssignShiftsModalProps> = ({
                           placeHolder="Select Client"
                         />
                       </div>
-                      <div className="w-full">
-                        <InputTitle title="Date" />
-                        <StartDate />
-                      </div>
+                      <div className="w-full justify-between flex gap-2">
+                        <div className="w-full ">
+                          <InputTitle title="Over Time" />
+                          <CustomSelect
+                            options={overtimeOptions || []}
+                            name="overTime"
+                            placeHolder="Select Duration"
+                          />
+                        </div>
+                        <div className="w-full">
+                          <InputTitle title="Date" />
+                          <StartDate />
+                        </div>
 
-                      <div className="w-full">
-                        <InputTitle title="Over Time" />
-                        <CustomSelect
-                          options={overtimeOptions || []}
-                          name="overTime"
-                          placeHolder="Select Duration"
-                        />
-                      </div>
-
-                      <div className="w-full">
-                        <InputTitle title="Shift" />
-                        <CustomSelect
-                          options={storeShifts || []}
-                          name="shift"
-                          placeHolder="Select Shift"
-                        />
+                        <div className="w-full">
+                          <InputTitle title="Shift" />
+                          <CustomSelect
+                            options={storeShifts || []}
+                            name="shift"
+                            placeHolder="Select Shift"
+                          />
+                        </div>
                       </div>
 
                       <div className="w-full">
@@ -218,10 +219,10 @@ const AssignShiftsModal: React.FC<AssignShiftsModalProps> = ({
                     </div>
                   </div>
                 </div>
-                <div className="items-center p-6 border-t border-gray-200 rounded-b ">
+                <div className="items-center p-6  border-gray-200 rounded-b ">
                   <Button
                     title={title}
-                    styles="bg-indigo-500 hover:bg-indigo-600 w-full text-white"
+                    styles="bg-primary hover:bg-indigo-600 w-full text-white"
                     disabled={isPending}
                   />
                 </div>

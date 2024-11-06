@@ -33,7 +33,7 @@ const Company = () => {
 
   const { data: allCompaniesData, isLoading: companyLoading } =
     useGetAllCompany({
-      limit: 10,
+      limit: 50,
       page: currentPage,
       refetchData,
     });
