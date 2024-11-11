@@ -53,7 +53,7 @@ const PayrollTable: React.FC<ShiftsProps> = ({
             <td className="font-medium text-sm text-start p-5 ">
               {getValue(item, "employee.name")}
             </td>
-            <td className="font-medium text-sm text-start p-5 ">
+            <td className="font-medium text-sm text-start p-5 max-w-md ">
               {getValue(item, "workStation")}
             </td>
             <td className="font-medium text-sm text-start p-5 ">
