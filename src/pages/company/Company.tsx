@@ -80,6 +80,7 @@ const Company = () => {
 
   const Header: TableHeader[] = [
     { title: "COMPANY NAME" },
+    { title: "COMPANY TYPE" },
     { title: "ADDRESS" },
     { title: "TAX NUMBER" },
     { title: "EMPLOYEES" },
