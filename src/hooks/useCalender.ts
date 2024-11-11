@@ -1,7 +1,6 @@
 // useCalendar.ts
 import { useState, useEffect } from "react";
 import {
-  format,
   startOfWeek,
   addDays,
   startOfMonth,

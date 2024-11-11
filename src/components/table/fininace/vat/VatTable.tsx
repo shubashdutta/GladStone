@@ -1,6 +1,5 @@
 interface Props {
   data: any;
-  result: any;
 }
 const VatTable: React.FC<Props> = ({ data }) => {
   console.log({ vatdata: data });
