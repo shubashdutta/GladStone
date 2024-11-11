@@ -43,10 +43,19 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
               </td>
             )}
             <td className="text-sm text-start p-5">{index + 1}</td>
-
-            <td className="text-sm text-start p-5 max-w-lg">
-              {getValue(item, "workStationDetails.name")}
+            <td>
+              <Link
+                to={`/workstationEmployee/${getValue(
+                  item,
+                  "workStationDetails._id"
+                )}`}
+              >
+                <td className="text-sm text-start p-5 max-w-lg">
+                  {getValue(item, "workStationDetails.name")}
+                </td>
+              </Link>
             </td>
+
             <Link
               to={`/workstationEmployee/${getValue(
                 item,

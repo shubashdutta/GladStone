@@ -8,7 +8,6 @@ import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 import { useForm } from "react-hook-form";
 import { debounceApi } from "../../utils/debounce";
 import Pagination from "../../components/pagination/CustomPagination";
-
 import {
   useDeleteWorkstation,
   useGetAllWorkstationWithEmployee,
@@ -18,9 +17,6 @@ import AddWorkstationModal from "../../components/modal/resource/workstation/Add
 import UpdateWorkstationModal from "../../components/modal/resource/workstation/UpdateWorkstationModal";
 import { get } from "../../api/client";
 import { PERMISSION } from "../../config/permissions.config";
-import PATH from "../../constants/path";
-import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
-import { Outlet } from "react-router-dom";
 import { exportToWorkstationCSV } from "../../utils/exportWorkstationCSV";
 
 const WorkStation = () => {
@@ -151,14 +147,9 @@ const WorkStation = () => {
   };
 
   console.log({ workStationData: workStationData });
-  const pages = [
-    { name: "Workstation", path: `${PATH.workstation}` },
-    { name: "EmployeeList", path: `${PATH.workstationEmployee}` },
-  ];
+
   return (
     <>
-      <CustomPaginationTab pages={pages} />
-      <Outlet />
       <div className="px-8">
         <Heading heading={"Workstation"} />
         <CommonFilter
