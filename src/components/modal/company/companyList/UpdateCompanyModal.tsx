@@ -14,6 +14,7 @@ import {
   useGetSingleCompanyDetails,
   useUpdateCompanyDetails,
 } from "../../../../hooks/company.hook";
+import CustomSelect from "../../../custom/CustomInputSelect";
 
 export interface Props {
   role: string;
@@ -45,6 +46,16 @@ const UpdateCompanyModal: React.FC<UpdateCompanyModalProps> = ({
 
   const { mutateAsync: updateCompany } = useUpdateCompanyDetails();
   const { data: details, isPending } = useGetSingleCompanyDetails(id!);
+  const CompanyTypes = [
+    {
+      value: "vendor",
+      label: "Vendor",
+    },
+    {
+      value: "client",
+      label: "Client",
+    },
+  ];
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
@@ -59,6 +70,7 @@ const UpdateCompanyModal: React.FC<UpdateCompanyModalProps> = ({
       formData.append("city", data.city);
       formData.append("street", data.street);
       formData.append("area", data.area);
+      formData.append("type", data.companyType);
       if (selectedImage) {
         formData.append("logo", selectedImage);
       }
@@ -130,6 +142,17 @@ const UpdateCompanyModal: React.FC<UpdateCompanyModalProps> = ({
                         name="companyName"
                         placeHolder="Company Name"
                         defaultValue={getValue(details, "companyName")}
+                      />
+                    </div>
+                    <div className="w-full">
+                      <InputTitle title="Company Type" />
+
+                      <CustomSelect
+                        name="companyType"
+                        placeHolder="Company Type"
+                        options={CompanyTypes}
+                        required={true}
+                        defaultValue={getValue(details, "type")}
                       />
                     </div>
                     <div className="w-full">
