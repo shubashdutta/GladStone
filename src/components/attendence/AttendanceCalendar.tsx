@@ -94,48 +94,6 @@ const WorkPlan = () => {
     }
   };
 
-  // console.log({ weeks: weeks });
-  // function generateWorkPlan(apiResponse: any) {
-  //   const totalDays = 30;
-  //   const month = "07";
-  //   const year = "2024";
-  //   const workPlan = [];
-
-  //   const leaveDaysAndIds = apiResponse.map((entry: any) => ({
-  //     leaveDay: entry.leaveDay,
-  //     _id: entry._id,
-  //   }));
-
-  //   for (let day = 1; day <= totalDays; day++) {
-  //     const formattedDay = String(day).padStart(2, "0");
-  //     const date = new Date(`${year}-${month}-${formattedDay}`);
-  //     // const status = leaveDays.has(day) ? "leave" : "working";
-  //     const status = leaveDaysAndIds.find(
-  //       (entry: any) => entry.leaveDay === day
-  //     )?.leaveDay
-  //       ? "leave"
-  //       : "working";
-
-  //     const apiResponse = leaveDaysAndIds.find(
-  //       (entry: any) => entry.leaveDay === day
-  //     );
-
-  //     workPlan.push({ date, status, workplan: apiResponse });
-  //   }
-
-  //   return workPlan;
-  // }
-
-  // const showPopover = (e: any) => {
-  //   e.preventDefault();
-  //   setIsPopupOpen(true);
-  // };
-  // console.log({ weeks: weeks, days: days });
-  // console.log(weeks?.map((week) => week?.map((day) => day?.date)));
-  // const testwek = weeks?.map((week) =>
-  //   week?.map((day) => format(day?.date, "EEE"))
-  // );
-  // console.log({ testwek: testwek });
   const handlePresentAbsence = (date: any, id: string) => {
     setSelectedDay(date);
     setSelectedempid(id);
