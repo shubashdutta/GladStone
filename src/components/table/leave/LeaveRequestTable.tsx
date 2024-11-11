@@ -59,7 +59,7 @@ const LeaveRequestTable: React.FC<Props> = ({
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  onApprove(getValue(item, "_id"), getValue(item, "status"));
+                  onApprove(getValue(item, "_id"), "approved");
                 }}
                 className="px-4 py-2 rounded-md bg-green-500 text-white hover:bg-green-600 transition duration-300"
               >
@@ -68,7 +68,7 @@ const LeaveRequestTable: React.FC<Props> = ({
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  onReject(getValue(item, "_id"), getValue(item, "status"));
+                  onReject(getValue(item, "_id"), "rejected");
                 }}
                 className="ml-4 px-4 py-2 rounded-md bg-red-500 text-white hover:bg-red-600 transition duration-300"
               >

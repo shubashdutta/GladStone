@@ -5,6 +5,7 @@ import { getValue } from "../utils/object";
 
 const WORKSTATION_QUERY = {
   workstation: "workstation",
+  workstationemployee: "workstationemployee",
 };
 
 export const useGetAllWorkstation = ({
@@ -19,7 +20,28 @@ export const useGetAllWorkstation = ({
         url: `api/v1/workstation/?page=${page}&limit=${limit}`,
       }),
   });
+export const useGetAllWorkstationWithEmployee = ({
+  page = 1,
+  limit = 10,
+  refetchData = false,
+  filter = null as string | null,
+}) =>
+  useQuery({
+    queryKey: [
+      WORKSTATION_QUERY.workstationemployee,
+      limit,
+      page,
+      refetchData,
+      filter,
+    ],
+    queryFn: () => {
+      // Conditionally add the filter to the query if it is provided
+      const filterQuery = filter ? `&filter=${encodeURIComponent(filter)}` : "";
+      const url = `api/v1/workstation/employee-data?limit=${limit}&page=${page}${filterQuery}`;
 
+      return get({ url });
+    },
+  });
 export const useAddWorkstation = () =>
   useMutation({
     mutationFn: (body: object) =>

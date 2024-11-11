@@ -15,6 +15,7 @@ import CustomInput from "../../../form/custom/CustomInput";
 import UploadImageAsFile from "../../../form/custom/CustomSingleImageAsFile";
 import Button from "../../../custom/Custombutton";
 import { useAddCompany } from "../../../../hooks/company.hook";
+import CustomSelect from "../../../form/custom/CustomSelect";
 
 export interface Props {
   role: string;
@@ -40,8 +41,19 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
   useClickOutside(modalContent, visible, setVisible);
   const { mutateAsync: addCompany, isPending } = useAddCompany();
   const methods = useForm();
+  const CompanyTypes = [
+    {
+      value: "vendor",
+      label: "Vender",
+    },
+    {
+      value: "client",
+      label: "Client",
+    },
+  ];
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
+    console.log({ datas: data });
     try {
       const formData = new FormData();
       formData.append("companyName", data.companyName);
@@ -54,6 +66,7 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
       formData.append("city", data.city);
       formData.append("street", data.street);
       formData.append("area", data.area);
+      formData.append("type", data.companyType);
       if (selectedImage) {
         formData.append("logo", selectedImage);
       }
@@ -120,6 +133,16 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
                         name="companyName"
                         placeHolder="Company Name"
                         defaultValue=""
+                      />
+                    </div>
+                    <div className="w-full">
+                      <InputTitle title="Company Type" />
+
+                      <CustomSelect
+                        name="companyType"
+                        placeHolder="Company Type"
+                        options={CompanyTypes}
+                        required={true}
                       />
                     </div>
                     <div className="w-full">

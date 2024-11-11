@@ -54,17 +54,16 @@ const CustomSelect: React.FC<Props> = ({
     }
   };
 
-
   return (
     <div className="w-full flex flex-col gap-2">
       <div
         className={`${
           style ? "w-full" : "w-auto"
-        } flex flex-col h-fit rounded-md  pr-2`}
+        } flex flex-col h-fit rounded-md  `}
       >
         <select
           defaultValue={defaultValue}
-          className={`w-full outline-none py-2 pl-4 rounded-md bg-white   border border-[#CACACA]
+          className={`w-full outline-none py-3 pl-4 rounded-md bg-white   border border-[#CACACA]
            text-sm text-slate-500 `}
           {...register(`${name}`, {
             required: required ? "This field is required" : false,

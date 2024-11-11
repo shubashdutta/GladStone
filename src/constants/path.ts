@@ -75,6 +75,7 @@ const PATH = {
   joblist: "/joblist",
   department: "/department",
   workstation: "/workstation",
+  workstationEmployee: "/workstationemployee",
   passwordBank: "/passwordBank",
   companyBranch: "/companyBranch",
 };

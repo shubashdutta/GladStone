@@ -1,7 +1,9 @@
 interface Props {
   data: any;
+  result: any;
 }
-const VatTable: React.FC<Props> = () => {
+const VatTable: React.FC<Props> = ({ data }) => {
+  console.log({ vatdata: data });
   return (
     <>
       <table className="w-full border  text-lg whitespace-nowrap">
@@ -25,13 +27,20 @@ const VatTable: React.FC<Props> = () => {
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td className="border py-2 px-8">12/July/2024</td>
-            <td className="border py-2 px-8">29387980985523</td>
-            <td className="border py-2 px-8">AED 500</td>
-            <td className=" border py-2 px-8"></td>
-            <td className="border py-2 px-8">AED 500</td>
-          </tr>
+          {/* {data?.vatReceivable?.map((receive: any, index: number) => (
+            <> */}
+          {data?.vatPayable?.map((payable: any, index: number) => (
+            <tr key={index}>
+              <td className="border py-2 px-8">{payable?.createdAt} </td>
+              <td className="border py-2 px-8">{payable?.invoice}</td>
+              <td className="border py-2 px-8">{payable?.vatAmount}</td>
+              <td className=" border py-2 px-8"></td>
+              <td className="border py-2 px-8">{payable?.vatAmount}</td>
+            </tr>
+          ))}
+          {/* </>
+          ))} */}
+
           <tr className="bg-tableColor">
             <td
               className=" font-semibold border py-2 px-8 text-center"

@@ -29,7 +29,7 @@ const EmployeeAttendance = () => {
 
   const { data: allAttendancesData, isLoading: attendanceLoading } =
     useGetAllAttendance({
-      limit: 10,
+      limit: 100,
       page: currentPage,
       refetchData,
     });

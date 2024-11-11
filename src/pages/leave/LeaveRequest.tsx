@@ -158,9 +158,9 @@ const LeaveRequest = () => {
     try {
       let updatedStatus = "pending";
 
-      if (status === "pending") {
+      if (status === "approved") {
         updatedStatus = "approved";
-      } else if (status === "approved") {
+      } else if (status === "rejected") {
         updatedStatus = "rejected";
       }
 

@@ -24,7 +24,9 @@ const StartDate: React.FC<Props> = ({ defaultValue, style }) => {
   return (
     <div className="w-full flex flex-col gap-2">
       <div
-        className={`w-full flex border-[1px] border-gray-200 items-center pr-1 px-2 py-2 gap-2 rounded-md ${style || ''}`}
+        className={`w-full flex border-[1px] border-gray-300 items-center pr-1 px-2 py-1 gap-2 rounded-md ${
+          style || ""
+        }`}
         onClick={(e) => e.stopPropagation()} // Stop event propagation here
       >
         <div className="text-lg text-black flex justify-between items-center">

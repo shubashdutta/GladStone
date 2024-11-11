@@ -54,7 +54,7 @@ const JobTable: React.FC<Props> = ({
               {getValue(item, "title")}
             </td>
             <td className="text-sm text-start p-5">
-              {getValue(item, "title")}
+              {getValue(item, "department.name")}
             </td>
             {/*   <td className="text-sm text-start p-5   w-[300px]">{item.description}</td> */}
             {showAction && (

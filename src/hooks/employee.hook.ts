@@ -5,6 +5,7 @@ import { getValue } from "../utils/object";
 
 export const EMPLOYEE_QUERY = {
   employee: "employee",
+  calender: "calender",
 };
 
 export const useGetAllEmployee = ({

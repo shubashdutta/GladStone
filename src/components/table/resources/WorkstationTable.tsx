@@ -3,6 +3,8 @@ import { RiDeleteBin6Line } from "react-icons/ri";
 import { getValue } from "../../../utils/object";
 import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
+import { Link } from "react-router-dom";
+
 interface WorkstationProps {
   data: any[];
   showCheckBox?: boolean;
@@ -23,10 +25,11 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
   onEdit,
   checkedBoxes,
 }) => {
+  // console.log({ dateworkstation: data });
   return (
     <>
-      {data &&
-        data.map((item, index) => (
+      {Array.isArray(data) &&
+        data?.map((item, index) => (
           <tr key={item?.id} className="bg-[#F7F9FD] odd:bg-white  ">
             {showCheckBox && (
               <td className=" px-2 text-center p-5">
@@ -41,15 +44,27 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
             )}
             <td className="text-sm text-start p-5">{index + 1}</td>
 
-            <td className="text-sm text-start p-5">{getValue(item, "name")}</td>
+            <td className="text-sm text-start p-5 max-w-lg">
+              {getValue(item, "workStationDetails.name")}
+            </td>
+            <Link
+              to={`/workstationEmployee/${getValue(
+                item,
+                "workStationDetails._id"
+              )}`}
+            >
+              <td className="text-sm text-center p-5">
+                {getValue(item, "totalEmployees")}
+              </td>
+            </Link>
 
-            <td className="text-sm text-start p-5 text-blue-500 ">
+            <td className="text-sm text-start p-5 text-blue-500  max-w-lg">
               <a
-                href={`${getValue(item, "location")}`}
+                href={`${getValue(item, "workStationDetails.location")}`}
                 target="_blank"
                 className=""
               >
-                {getValue(item, "name")}
+                {getValue(item, "workStationDetails.name")}
               </a>
             </td>
 

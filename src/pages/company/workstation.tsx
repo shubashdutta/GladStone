@@ -11,14 +11,17 @@ import Pagination from "../../components/pagination/CustomPagination";
 
 import {
   useDeleteWorkstation,
-  useGetAllWorkstation,
+  useGetAllWorkstationWithEmployee,
 } from "../../hooks/workstation.hook";
 import WorkstationTable from "../../components/table/resources/WorkstationTable";
 import AddWorkstationModal from "../../components/modal/resource/workstation/AddWorkstationModal";
 import UpdateWorkstationModal from "../../components/modal/resource/workstation/UpdateWorkstationModal";
 import { get } from "../../api/client";
-import { exportToCSV } from "../../utils/export";
 import { PERMISSION } from "../../config/permissions.config";
+import PATH from "../../constants/path";
+import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
+import { Outlet } from "react-router-dom";
+import { exportToWorkstationCSV } from "../../utils/exportWorkstationCSV";
 
 const WorkStation = () => {
   const [id, setId] = useState<string>("");
@@ -32,7 +35,7 @@ const WorkStation = () => {
   const [refetchData, setRefetchData] = useState(false);
 
   const { data: allWorkStationData, isLoading: workStationLoading } =
-    useGetAllWorkstation({
+    useGetAllWorkstationWithEmployee({
       limit: 10,
       page: currentPage,
       refetchData,
@@ -43,7 +46,7 @@ const WorkStation = () => {
       url: `api/v1/workstation/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
     });
 
-    setWorkstationData(getValue(response, "workstations"));
+    setWorkstationData(getValue(response, "workstations.results"));
   };
 
   useEffect(() => {
@@ -78,14 +81,32 @@ const WorkStation = () => {
 
   const methods = useForm();
 
-  const Header: TableHeader[] = [{ title: "NAME" }, { title: "LOCATION" }];
+  const Header: TableHeader[] = [
+    { title: "NAME" },
+    { title: "EMPLOYEES" },
+    { title: "LOCATION" },
+  ];
 
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
 
   const onExport = async () => {
-    const data = await get({ url: `api/v1/workstation` });
-    exportToCSV(getValue(data, "workstations.results"), "Workstations Data");
+    const data = await get({ url: `api/v1/workstation/employee-data` });
+    const fields = [
+      "name",
+      "contact",
+      "email",
+      "nationality",
+      "gender",
+      "workstation.name",
+      "totalEmployees",
+    ];
+
+    exportToWorkstationCSV(
+      getValue(data, "workstations"),
+      "Workstations Data",
+      fields
+    );
   };
 
   const onCloseClick = () => {
@@ -129,8 +150,15 @@ const WorkStation = () => {
     setCurrentPage(currentPage);
   };
 
+  console.log({ workStationData: workStationData });
+  const pages = [
+    { name: "Workstation", path: `${PATH.workstation}` },
+    { name: "EmployeeList", path: `${PATH.workstationEmployee}` },
+  ];
   return (
     <>
+      <CustomPaginationTab pages={pages} />
+      <Outlet />
       <div className="px-8">
         <Heading heading={"Workstation"} />
         <CommonFilter
@@ -152,10 +180,10 @@ const WorkStation = () => {
           checkedBoxes={checkedBoxes}
           setMasterChecked={setMasterChecked}
           setCheckedBoxes={setCheckedBoxes}
-          tableCheckedData={getValue(workStationData, "results", [])}
+          tableCheckedData={workStationData}
           tableData={
             <WorkstationTable
-              data={getValue(workStationData, "results", [])}
+              data={workStationData}
               checkedBoxes={checkedBoxes}
               masterChecked={masterChecked}
               onDelete={onDeleteClick}

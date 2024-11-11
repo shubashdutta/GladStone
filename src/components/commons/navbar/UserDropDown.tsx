@@ -10,17 +10,18 @@ import PATH from "../../../constants/path";
 import { useAuthContext } from "../../../hooks/contextConsumer.hook";
 import { removeCookie } from "../../../utils/cookie";
 import { AUTH_COOKIE_CONFIG } from "../../../constants/common";
+import { getValue } from "../../../utils/object";
 /* import useClickOutside from "../../../hooks/useClickOutside"; */
 interface IuserDropDownProps {
   img: string;
   name: string;
   email: string;
+  userProfile?: any;
 }
-const UserDropDown: React.FC<IuserDropDownProps> = ({ img, name, email }) => {
+const UserDropDown: React.FC<IuserDropDownProps> = ({ img, userProfile }) => {
   const profileRef = useRef(null);
   const [isopen, setIsOpen] = useState(false);
   const { setIsLoggedIn } = useAuthContext();
-
   const onLogoutClick = () => {
     setIsLoggedIn(false);
     removeCookie(AUTH_COOKIE_CONFIG.loggedInCookie);
@@ -62,13 +63,15 @@ const UserDropDown: React.FC<IuserDropDownProps> = ({ img, name, email }) => {
                 />
               </div>
               <p className="whitespace-nowrap pr-4 text-sm md:text-xl ">
-                Biru Kunwar
+                {userProfile?.name
+                  ? userProfile?.name
+                  : userProfile?.role?.label}
               </p>
               <div className="text-gray-500 my-3 flex flex-col gap-3">
                 <p className=" pr-4 text-xs md:text-sm cursor-pointer flex items-center gap-3 text-wrap">
                   {" "}
                   <CiMail className="text-primary" size={20} />
-                  {email}
+                  {userProfile?.email}
                 </p>
                 <p className=" pr-4 text-xs md:text-sm cursor-pointer flex items-center gap-3">
                   {" "}
@@ -77,7 +80,7 @@ const UserDropDown: React.FC<IuserDropDownProps> = ({ img, name, email }) => {
                 </p>
                 <p className=" pr-4 text-xs md:text-sm cursor-pointer flex items-center gap-3">
                   <TbBriefcase2 className="text-primary font-light" size={20} />
-                  Manager
+                  {getValue(userProfile, "role.label")}
                 </p>
                 <p className=" pr-4 text-xs md:text-sm cursor-pointer flex items-center gap-3">
                   <CiLocationOn className="text-primary " size={20} />
@@ -109,8 +112,12 @@ const UserDropDown: React.FC<IuserDropDownProps> = ({ img, name, email }) => {
       )}
 
       <div className="hidden md:block cursor-pointer">
-        <p className="whitespace-nowrap pr-4 text-sm md:text-xl">{name}</p>
-        <p className=" pr-4 text-xs md:text-md cursor-pointer">{email}</p>
+        <p className="whitespace-nowrap pr-4 text-sm md:text-xl">
+          {userProfile?.name}
+        </p>
+        <p className=" pr-4 text-xs md:text-md cursor-pointer">
+          {userProfile?.email}
+        </p>
       </div>
     </div>
   );

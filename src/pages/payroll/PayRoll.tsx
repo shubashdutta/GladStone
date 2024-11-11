@@ -34,7 +34,7 @@ const Payroll = () => {
 
   const { data: allPayrollsData, isLoading: payrollLoading } = useGetAllPayroll(
     {
-      limit: 10,
+      limit: 100,
       page: currentPage,
       refetchData,
     }
@@ -100,7 +100,7 @@ const Payroll = () => {
 
   const onExport = async () => {
     const data = await get({ url: `api/v1/payroll` });
-    console.log({data});
+    console.log({ data });
     exportToCSV(getValue(data, "advanceSalaries.results"), "Payroll Data");
   };
 
