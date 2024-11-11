@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { CgClose } from "react-icons/cg";
-import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
-import { format } from "date-fns";
+import { formatDate } from "../../utils/date";
 import {
   useAbsentEmployee,
   usePresentEmployee,
@@ -27,6 +26,7 @@ const PopupAttendance = ({
   //   handleSubmit,
   //   formState: { errors },
   // } = useForm();
+  console.log({ selecteddate: selectedDay });
 
   // const createWorkPlan = useAddWorkPlan();
   const { mutateAsync: presentEmp } = usePresentEmployee();
@@ -34,7 +34,7 @@ const PopupAttendance = ({
 
   const handleAbsent = async () => {
     try {
-      const formatdate = format(selectedDay, "yyyy-MM-dd'T'HH:mm:ss");
+      const formatdate = formatDate(selectedDay, "YYYY-MM-YYYY-MM-DDTHH:mm:ss");
       const res = {
         leaveType: "66fd10badba081507bf47385",
         duration: 1,
@@ -43,28 +43,29 @@ const PopupAttendance = ({
         employeeId: selectedEmpid,
       };
       await absentEmp(res);
-      showSuccessMessage("Absent");
+
       close();
-    } catch (error) {
-      showErrorMessage("Failed to absent");
-    }
+    } catch (error) {}
   };
   const handlePresent = async () => {
     try {
-      const formatdate = format(selectedDay, "yyyy-MM-dd'T'HH:mm:ss");
+      const selectedDays = formatDate(selectedDay, "YYYY-MM-DD");
+      const currentTime = new Date().toLocaleTimeString("en-GB", {
+        hour12: false,
+      });
+      const formatdate = `${selectedDays}T${currentTime}`;
+      console.log("Formatted Date:", formatdate); // This will print the formatted date to the console
       const res = {
         checkIn: formatdate,
         checkOut: formatdate,
         employeeId: selectedEmpid,
       };
       await presentEmp(res);
-      showSuccessMessage("Present");
       close();
     } catch (error) {
-      showErrorMessage("Failed to present");
+      console.error(error);
     }
   };
-
   // const handleCreateWorkPlan = (data: any) => {
   //   const requestBody = {
   //     employee: selectedEmpid,
