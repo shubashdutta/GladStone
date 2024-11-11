@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { get, postWithToken } from "../../api/client";
 import { getValue } from "../../utils/object";
+import { showErrorMessage } from "../../utils/toast";
 
 const ATTENDANCE_QUERY = {
   attendance: "attendance",
@@ -48,6 +49,9 @@ export const usePresentEmployee = () =>
         url: "api/v1/attendance/mark-employee-present",
         body,
       }),
+    onError: (error) => {
+      showErrorMessage(getValue(error, "message"));
+    },
   });
 export const useAbsentEmployee = () =>
   useMutation({

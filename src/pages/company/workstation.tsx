@@ -17,8 +17,11 @@ import WorkstationTable from "../../components/table/resources/WorkstationTable"
 import AddWorkstationModal from "../../components/modal/resource/workstation/AddWorkstationModal";
 import UpdateWorkstationModal from "../../components/modal/resource/workstation/UpdateWorkstationModal";
 import { get } from "../../api/client";
-import { exportToCSV } from "../../utils/export";
 import { PERMISSION } from "../../config/permissions.config";
+import PATH from "../../constants/path";
+import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
+import { Outlet } from "react-router-dom";
+import { exportToWorkstationCSV } from "../../utils/exportWorkstationCSV";
 
 const WorkStation = () => {
   const [id, setId] = useState<string>("");
@@ -43,7 +46,7 @@ const WorkStation = () => {
       url: `api/v1/workstation/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
     });
 
-    setWorkstationData(getValue(response, "workstations"));
+    setWorkstationData(getValue(response, "workstations.results"));
   };
 
   useEffect(() => {
@@ -89,7 +92,21 @@ const WorkStation = () => {
 
   const onExport = async () => {
     const data = await get({ url: `api/v1/workstation/employee-data` });
-    exportToCSV(getValue(data, "workstations"), "Workstations Data");
+    const fields = [
+      "name",
+      "contact",
+      "email",
+      "nationality",
+      "gender",
+      "workstation.name",
+      "totalEmployees",
+    ];
+
+    exportToWorkstationCSV(
+      getValue(data, "workstations"),
+      "Workstations Data",
+      fields
+    );
   };
 
   const onCloseClick = () => {
@@ -134,8 +151,14 @@ const WorkStation = () => {
   };
 
   console.log({ workStationData: workStationData });
+  const pages = [
+    { name: "Workstation", path: `${PATH.workstation}` },
+    { name: "EmployeeList", path: `${PATH.workstationEmployee}` },
+  ];
   return (
     <>
+      <CustomPaginationTab pages={pages} />
+      <Outlet />
       <div className="px-8">
         <Heading heading={"Workstation"} />
         <CommonFilter

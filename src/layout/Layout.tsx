@@ -65,6 +65,7 @@ import ClientBranchDetails from "../pages/company/details/ClientBranchDetails";
 import ChangePassword from "../pages/settings/ChangePassword";
 import ChangePasswordAccount from "../pages/settings/ChangePasswordAccount";
 import PasswordBank from "../pages/passwordBank/PasswordBank";
+import WorkstationEmployeeDetails from "../components/table/resources/WorkstationEmployeeDetails";
 // import ManualSalary from "../pages/payroll/AddManualSalary";
 
 const Layout = () => {
@@ -166,6 +167,10 @@ const Layout = () => {
                   element={<EditEmployee />}
                 />
                 <Route path={PATH.workstation} element={<WorkStation />} />
+                <Route
+                  path={`${PATH.workstationEmployee}/:id`}
+                  element={<WorkstationEmployeeDetails />}
+                />
 
                 <Route path={PATH.role} element={<Role />} />
                 <Route path={`${PATH.addRoles}`} element={<AddRoles />} />
