@@ -7,9 +7,33 @@ import EmployeeListTable from "./EmployeeListTable";
 import { useEffect, useState } from "react";
 import { useGetAllWorkstationWithEmployee } from "../../../hooks/workstation.hook";
 import { getValue } from "../../../utils/object";
+import { exportToCSV } from "../../../utils/export";
+import { get } from "../../../api/client";
+import { exportToWorkstationCSV } from "../../../utils/exportWorkstationCSV";
 
 const WorkstationEmployeeDetails = () => {
   const { id } = useParams();
+
+  const onExport = async () => {
+    const data = await get({
+      url: `api/v1/workstation/employee-data?filter={"workStation":"${id}"}`,
+    });
+    const fields = [
+      "name",
+      "contact",
+      "email",
+      "nationality",
+      "gender",
+      "workstation.name",
+      "totalEmployees",
+    ];
+
+    exportToWorkstationCSV(
+      getValue(data, "workstations"),
+      "Workstations Data",
+      fields
+    );
+  };
   const [workStationData, setWorkstationData] = useState([]);
 
   const { data: allWorkStationData, isLoading: workStationLoading } =
@@ -38,11 +62,11 @@ const WorkstationEmployeeDetails = () => {
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
 
-  console.log({ workStationData: workStationData });
   const pages = [
     { name: "Workstation", path: `${PATH.workstation}` },
     { name: "EmployeeList", path: `${PATH.workstationEmployee}` },
   ];
+
   return (
     <>
       <CustomPaginationTab pages={pages} />
@@ -50,6 +74,7 @@ const WorkstationEmployeeDetails = () => {
 
       <div className="px-8">
         <CommonFilter
+          onExportButton={onExport}
           showSearch
           showExportButton
           searchPlaceHolder={"Search ..."}
