@@ -44,7 +44,7 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
   const CompanyTypes = [
     {
       value: "vendor",
-      label: "Vender",
+      label: "Vendor",
     },
     {
       value: "client",

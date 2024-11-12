@@ -25,7 +25,6 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
   onEdit,
   checkedBoxes,
 }) => {
-  // console.log({ dateworkstation: data });
   return (
     <>
       {Array.isArray(data) &&
@@ -38,15 +37,24 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
                   id={item._id}
                   className=" text-blue-600 transition duration-150 ease-in-out"
                   onClick={handleChange}
-                  checked={checkedBoxes.includes(item._id)}
+                  checked={checkedBoxes.includes(item?.workStationDetails?._id)}
                 />
               </td>
             )}
             <td className="text-sm text-start p-5">{index + 1}</td>
-
-            <td className="text-sm text-start p-5 max-w-lg">
-              {getValue(item, "workStationDetails.name")}
+            <td>
+              <Link
+                to={`/workstationEmployee/${getValue(
+                  item,
+                  "workStationDetails._id"
+                )}`}
+              >
+                <td className="text-sm text-start p-5 max-w-lg">
+                  {getValue(item, "workStationDetails.name")}
+                </td>
+              </Link>
             </td>
+
             <Link
               to={`/workstationEmployee/${getValue(
                 item,

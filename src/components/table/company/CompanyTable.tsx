@@ -56,6 +56,10 @@ const CompanyTable: React.FC<CompanyProps> = ({
                 </div>
               </div>
             </td>
+            <div className="text-sm text-start px-6">
+              {getValue(item, "type")}
+            </div>
+
             <td className="text-sm text-start p-5">
               {getValue(item, "area") + " " + getValue(item, "state")}
             </td>
