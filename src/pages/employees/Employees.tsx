@@ -29,7 +29,7 @@ const Employee = () => {
 
   const { data: allEmployeesData, isLoading: employeeLoading } =
     useGetAllEmployee({
-      limit: 10,
+      limit: 100,
       page: currentPage,
       refetchData,
     });
