@@ -70,7 +70,9 @@ const WorkstationEmployeeDetails = () => {
     <>
       <CustomPaginationTab pages={pages} />
       <Outlet />
-
+      <h1 className="text-base font-semi px-8 max-w-5xl my-2">
+        {allWorkStationData?.workstations[0]?.workStationDetails?.name}
+      </h1>
       <div className="px-8">
         <CommonFilter
           onExportButton={onExport}
