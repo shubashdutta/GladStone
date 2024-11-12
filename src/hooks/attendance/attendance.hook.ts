@@ -1,7 +1,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { get, postWithToken } from "../../api/client";
+import { deleteApi, get, postWithToken } from "../../api/client";
 import { getValue } from "../../utils/object";
-import { showErrorMessage } from "../../utils/toast";
+import { queryClient } from "../../main";
+import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 
 const ATTENDANCE_QUERY = {
   attendance: "attendance",
@@ -49,6 +50,13 @@ export const usePresentEmployee = () =>
         url: "api/v1/attendance/mark-employee-present",
         body,
       }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [ATTENDANCE_QUERY.employee],
+      });
+      showSuccessMessage("Successfully Marked Present");
+      return response;
+    },
     onError: (error) => {
       showErrorMessage(getValue(error, "message"));
     },
@@ -60,6 +68,16 @@ export const useAbsentEmployee = () =>
         url: "api/v1/attendance/mark-employee-absent",
         body,
       }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [ATTENDANCE_QUERY.employee],
+      });
+      showSuccessMessage("Successfully Marked Absent");
+      return response;
+    },
+    onError: (error) => {
+      showErrorMessage(getValue(error, "message"));
+    },
   });
 export const useGetAllEmployeeAttendanceCalender = ({
   page = 1,
@@ -72,4 +90,39 @@ export const useGetAllEmployeeAttendanceCalender = ({
       get({
         url: `api/v1/attendance/calendar/?page=${page}&limit=${limit}`,
       }),
+  });
+
+export const useDeleteAttendance = () =>
+  useMutation({
+    mutationFn: ({ id }: { id: string }) =>
+      deleteApi({
+        url: `api/v1/attendance/${id}`,
+      }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [ATTENDANCE_QUERY.employee],
+      });
+      showSuccessMessage("Successfully Deleted");
+      return response;
+    },
+    onError: (error) => {
+      showErrorMessage(getValue(error, "message"));
+    },
+  });
+
+export const useDeleteLeaveRequest = () =>
+  useMutation({
+    mutationFn: ({ id }: { id: string }) =>
+      deleteApi({
+        url: `api/v1/leave/request/${id}`,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [ATTENDANCE_QUERY.employee],
+      });
+      showSuccessMessage("Successfully Deleted");
+    },
+    onError: (error) => {
+      showErrorMessage(getValue(error, "message"));
+    },
   });
