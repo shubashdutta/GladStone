@@ -7,7 +7,6 @@ import EmployeeListTable from "./EmployeeListTable";
 import { useEffect, useState } from "react";
 import { useGetAllWorkstationWithEmployee } from "../../../hooks/workstation.hook";
 import { getValue } from "../../../utils/object";
-import { exportToCSV } from "../../../utils/export";
 import { get } from "../../../api/client";
 import { exportToWorkstationCSV } from "../../../utils/exportWorkstationCSV";
 
