@@ -34,7 +34,12 @@ const PopupAttendance = ({
 
   const handleAbsent = async () => {
     try {
-      const formatdate = formatDate(selectedDay, "YYYY-MM-YYYY-MM-DDTHH:mm:ss");
+      const selectedDays = formatDate(selectedDay, "YYYY-MM-DD");
+      const currentTime = new Date().toLocaleTimeString("en-GB", {
+        hour12: false,
+      });
+      const formatdate = `${selectedDays}T${currentTime}`;
+
       const res = {
         leaveType: "66fd10badba081507bf47385",
         duration: 1,
@@ -66,23 +71,6 @@ const PopupAttendance = ({
       console.error(error);
     }
   };
-  // const handleCreateWorkPlan = (data: any) => {
-  //   const requestBody = {
-  //     employee: selectedEmpid,
-  //     substitute: data.substitute,
-  //     leaveDay: selectedDay,
-  //   };
-  //   createWorkPlan.mutate(requestBody, {
-  //     onSuccess: () => {
-  //       close();
-  //       showSuccessMessage("WorkPlan updated");
-  //     },
-  //     onError: (err) => {
-  //       close();
-  //       showErrorMessage(err.message || "Failed to update WorkPlan");
-  //     },
-  //   });
-  // };
 
   const close = () => {
     setIsOpen(false);
