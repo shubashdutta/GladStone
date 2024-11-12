@@ -13,6 +13,7 @@ import PopupAttendance from "./PopupAttendance";
 import { useCalendar } from "../../hooks/useCalender";
 import { format } from "date-fns";
 import { useGetAllEmployeeAttendanceCalender } from "../../hooks/attendance/attendance.hook";
+import PopupDeleteAttendance from "./PopupDeleteAttendance";
 
 const WorkPlan = () => {
   const { weeks, currentDate, nextMonth, prevMonth } = useCalendar();
@@ -24,7 +25,10 @@ const WorkPlan = () => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   // const [clickedEmployeeInLeave, setClickedEmployeeInLeave] =
   //   useState<boolean>(false);
-  const [selectedempid, setSelectedempid] = useState<string | null>(null);
+  const [selectedempid, setSelectedEmpId] = useState<string | null>(null);
+  const [deleteAttendance, setDeleteAttendance] = useState(false); // to handle delete condition
+  const [status, setStatus] = useState("");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedday, setSelectedDay] = useState<string | null>(null);
   // const [selectedWorkplan, setSelectedWorkplan] = useState<number | null>(null);
   const { data: calendar } = useGetAllEmployeeAttendanceCalender({
@@ -60,20 +64,6 @@ const WorkPlan = () => {
     setTotalPage(currentPage);
   };
 
-  // function getAllDatesOfMonth(year: number, month: number) {
-  //   const allDates = [];
-  //   const date = new Date(year, month - 1, 1);
-  //   while (date.getMonth() === month - 1) {
-  //     allDates.push(new Date(date));
-  //     date.setDate(date.getDate() + 1);
-  //   }
-  //   return allDates;
-  // }
-  // const date = getAllDatesOfMonth(
-  //   new Date().getFullYear(),
-  //   new Date().getMonth()
-  // );
-
   const onExport = async () => {
     const data = await get({ url: `api/v1/work-plan` });
     exportToCSV(
@@ -93,12 +83,52 @@ const WorkPlan = () => {
       setCheckedBoxes(allCheckboxIds);
     }
   };
-
-  const handlePresentAbsence = (date: any, id: string) => {
+  const handlePresentAbsence = (
+    date: any,
+    id: string,
+    attendance: any,
+    leaveDay: any
+  ) => {
     setSelectedDay(date);
-    setSelectedempid(id);
-    setIsPopupOpen(true);
+    setSelectedEmpId(id);
+
+    // Find the attendance entry that matches the date
+    const presentEntry = attendance.find(
+      (att: any) =>
+        new Date(att.checkIn).toDateString() === new Date(date).toDateString()
+    );
+    const isPresent = !!presentEntry; // Convert to boolean
+    const presentId = presentEntry ? presentEntry._id : null; // Extract `id` if present
+
+    // Find the leave entry that matches the end date
+    const leaveEntry = leaveDay.find((leave: any) => {
+      const leaveEndDate = new Date(leave.endDate);
+      const currentDate = new Date(date);
+      return (
+        leaveEndDate.getDate() === currentDate.getDate() &&
+        leaveEndDate.getMonth() === currentDate.getMonth() &&
+        leaveEndDate.getFullYear() === currentDate.getFullYear()
+      );
+    });
+    const isOnLeave = !!leaveEntry; // Convert to boolean
+    const leaveId = leaveEntry ? leaveEntry._id : null; // Extract `id` if on leave
+
+    // Update status and handle popup or delete logic
+    if (isPresent) {
+      setStatus("present");
+      setDeleteAttendance(true);
+      setSelectedId(presentId); // Store the present entry id
+    } else if (isOnLeave) {
+      setStatus("absent");
+      setDeleteAttendance(true);
+      setSelectedId(leaveId); // Store the leave entry id
+    } else {
+      setStatus("pending");
+      setIsPopupOpen(true);
+      setSelectedId(null); // No matching id, set to null
+    }
   };
+
   return (
     <>
       {/* <Calendar setDays={setDays} /> */}
@@ -191,7 +221,7 @@ const WorkPlan = () => {
               </tr>
             </thead>
             <tbody>
-              {(calendar?.result?.[0]?.data || []).map(
+              {(calendar?.result?.[0]?.data || [])?.map(
                 (employee: any, index: any) => {
                   return (
                     <tr key={index}>
@@ -265,7 +295,12 @@ const WorkPlan = () => {
                                 <div
                                   key={dayIndex}
                                   onClick={() =>
-                                    handlePresentAbsence(day.date, employee._id)
+                                    handlePresentAbsence(
+                                      day.date,
+                                      employee._id,
+                                      employee.attendances,
+                                      employee.leaves
+                                    )
                                   }
                                   className={`flex flex-col text-xs font-normal h-10  rounded-md items-center justify-center gap-2 min-w-10 border border-red-200 ${
                                     employee.leaves.some((leave: any) => {
@@ -298,7 +333,7 @@ const WorkPlan = () => {
                                           );
                                         }
                                       )
-                                        ? "bg-secondary text-white border-none "
+                                        ? "bg-green-500 text-white border-none "
                                         : ""
                                     }
                                     `}
@@ -337,6 +372,12 @@ const WorkPlan = () => {
         selectedDay={selectedday}
         selectedEmpid={selectedempid}
         // isinLeave={clickedEmployeeInLeave}
+      />
+      <PopupDeleteAttendance
+        isOpen={deleteAttendance}
+        setIsOpen={setDeleteAttendance}
+        status={status}
+        selectedId={selectedId}
       />
     </>
   );
