@@ -25,7 +25,6 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
   onEdit,
   checkedBoxes,
 }) => {
-  console.log({ dateworkstation: data });
   return (
     <>
       {Array.isArray(data) &&
