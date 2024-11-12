@@ -25,7 +25,7 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
   onEdit,
   checkedBoxes,
 }) => {
-  // console.log({ dateworkstation: data });
+  console.log({ dateworkstation: data });
   return (
     <>
       {Array.isArray(data) &&
@@ -38,7 +38,7 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
                   id={item._id}
                   className=" text-blue-600 transition duration-150 ease-in-out"
                   onClick={handleChange}
-                  checked={checkedBoxes.includes(item._id)}
+                  checked={checkedBoxes.includes(item?.workStationDetails?._id)}
                 />
               </td>
             )}
