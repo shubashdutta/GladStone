@@ -30,7 +30,7 @@ const ClientTable: React.FC<Props> = ({
   return (
     <>
       {data &&
-        data.map((item) => (
+        data?.map((item) => (
           <tr key={item?.id} className="bg-[#f7f9fd] odd:bg-white  ">
             {showCheckBox && (
               <td className="  text-center p-5">

@@ -63,7 +63,7 @@ const CustomSelect: React.FC<Props> = ({
       >
         <select
           defaultValue={defaultValue}
-          className={`w-full outline-none py-3 pl-4 rounded-md bg-white   border border-[#CACACA]
+          className={`w-full outline-none py-2 pl-4 rounded-md bg-white   border border-[#CACACA]
            text-sm text-slate-500 `}
           {...register(`${name}`, {
             required: required ? "This field is required" : false,

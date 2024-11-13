@@ -2,19 +2,15 @@
 import { useEffect, useState } from "react";
 import { GoTriangleDown, GoTriangleUp } from "react-icons/go";
 import { PERMISSION } from "../../config/permissions.config";
-import { useGetAllWorkPlan } from "../../hooks/attendance/workPlan.hook";
 import { debounceApi } from "../../utils/debounce";
-import { getValue } from "../../utils/object";
 import CommonFilter from "../filter/CommonFilter";
 import Pagination from "../pagination/CustomPagination";
-import { get } from "../../api/client";
-import { exportToCSV } from "../../utils/export";
 import PopupAttendance from "./PopupAttendance";
 import { useCalendar } from "../../hooks/useCalender";
-import { format } from "date-fns";
+import { format, subMonths, addMonths } from "date-fns";
 import { useGetAllEmployeeAttendanceCalender } from "../../hooks/attendance/attendance.hook";
 import PopupDeleteAttendance from "./PopupDeleteAttendance";
-
+import { CSVLink } from "react-csv";
 const WorkPlan = () => {
   const { weeks, currentDate, nextMonth, prevMonth } = useCalendar();
 
@@ -28,24 +24,33 @@ const WorkPlan = () => {
   const [selectedempid, setSelectedEmpId] = useState<string | null>(null);
   const [deleteAttendance, setDeleteAttendance] = useState(false); // to handle delete condition
   const [status, setStatus] = useState("");
+  const [dates, setDates] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedday, setSelectedDay] = useState<string | null>(null);
   // const [selectedWorkplan, setSelectedWorkplan] = useState<number | null>(null);
-  const { data: calendar } = useGetAllEmployeeAttendanceCalender({
-    limit: 10,
-    page: totalPage,
-  });
-  const { data: allWorkPlansData } = useGetAllWorkPlan({
-    limit: 10,
-    page: totalPage,
-    search: {
-      query: searchQuery,
-    },
-  });
+  const { data: calendar, refetch: refetchCalender } =
+    useGetAllEmployeeAttendanceCalender({
+      limit: 100,
+      page: totalPage,
+      dates: dates,
+      refetchData: true,
+      search: searchQuery,
+    });
 
+  const handlePreMonths = () => {
+    const previousMonthDate = subMonths(currentDate, 1); // Subtract 1 month from currentDate
+    setDates(format(previousMonthDate, "yyyy-MM-dd")); // Format and set the date
+  };
+  const handleNextMonths = () => {
+    const nextMonthDate = addMonths(currentDate, 1); // Add 1 month to currentDate
+    setDates(format(nextMonthDate, "yyyy-MM-dd")); // Format and set the date
+  };
   const onSearchChange = (val: string) => {
     setSearchValue(val);
   };
+  useEffect(() => {
+    refetchCalender();
+  }, [dates, searchQuery]);
 
   useEffect(() => {
     const debounceSearchUser = debounceApi(
@@ -64,25 +69,38 @@ const WorkPlan = () => {
     setTotalPage(currentPage);
   };
 
-  const onExport = async () => {
-    const data = await get({ url: `api/v1/work-plan` });
-    exportToCSV(
-      getValue(data, "workPlans.results"),
-      "Attendance Calender Data"
-    );
-  };
+  const headers = [
+    { label: "name", key: "name" },
+    { label: "Present Day", key: "attendances" },
+    { label: "Leaves Day", key: "leaves" },
+  ];
+  const exportData = calendar?.result[0]?.data || [];
 
-  const selectAll = () => {
-    if (checkedBoxes.length === allWorkPlansData?.workPlans?.results?.length) {
-      setCheckedBoxes([]);
-    } else {
-      const allCheckboxIds = allWorkPlansData?.workPlans?.results?.map(
-        (data: any) => data._id
-      );
+  const updated = exportData?.map((data: any) => ({
+    ...data,
+    name: data?.employeeDetails?.name || "",
+    attendances:
+      data?.attendances
+        ?.map((att: any) => format(att?.checkIn, "yyyy-MM-dd"))
+        .join(", ") || "",
+    leaves:
+      data?.leaves
+        ?.map((att: any) => format(att?.startDate, "yyyy-MM-dd"))
+        .join(", ") || "",
+  }));
 
-      setCheckedBoxes(allCheckboxIds);
-    }
-  };
+  console.table({ updated: updated, exportData: exportData });
+  // const selectAll = () => {
+  //   if (checkedBoxes.length === allWorkPlansData?.workPlans?.results?.length) {
+  //     setCheckedBoxes([]);
+  //   } else {
+  //     const allCheckboxIds = allWorkPlansData?.workPlans?.results?.map(
+  //       (data: any) => data._id
+  //     );
+
+  //     setCheckedBoxes(allCheckboxIds);
+  //   }
+  // };
   const handlePresentAbsence = (
     date: any,
     id: string,
@@ -136,7 +154,8 @@ const WorkPlan = () => {
         <div className="w-full flex gap-2">
           <CommonFilter
             showExportButton
-            onExportButton={onExport}
+            showSearch={true}
+            // onExportButton={onExport}
             searchPlaceHolder={"Search ..."}
             onSearchChange={onSearchChange}
             permissions={[
@@ -148,17 +167,24 @@ const WorkPlan = () => {
         <div className="flex gap-5 justify-center items-center bg-slate-50 py-3   ">
           <button
             className="bg-primary text-white text-center w-32 py-1 rounded-md text-sm"
-            onClick={prevMonth}
+            onClick={() => {
+              handlePreMonths(), prevMonth();
+            }}
           >
             Previous
           </button>
           <span>{format(currentDate, "MMMM yyyy")}</span>
           <button
             className="bg-primary text-white text-center w-32 py-1 rounded-md text-sm"
-            onClick={nextMonth}
+            onClick={() => {
+              handleNextMonths(), nextMonth();
+            }}
           >
             Next
           </button>
+          <CSVLink data={updated} headers={headers} filename="data.csv">
+            Download CSV
+          </CSVLink>
         </div>
         <div className="border h-[28rem] overflow-y-scroll mt-2">
           <table className="w-full">
@@ -168,11 +194,7 @@ const WorkPlan = () => {
                   <input
                     type="checkbox"
                     id="master"
-                    checked={
-                      checkedBoxes.length ===
-                      allWorkPlansData?.workPlans?.results?.length
-                    }
-                    onChange={selectAll}
+                    // onChange={selectAll}
                     className="text-blue-600 transition duration-150 ease-in-out"
                   />
                 </th>
@@ -359,10 +381,7 @@ const WorkPlan = () => {
         </div>
         <Pagination
           handlePageChange={handlePageChange}
-          total={
-            allWorkPlansData &&
-            getValue(allWorkPlansData, "workPlans.totalPages")
-          }
+          total={calendar?.result[0]?.metadata.total}
         />
       </div>
       <PopupAttendance

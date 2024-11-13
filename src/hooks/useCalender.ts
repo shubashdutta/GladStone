@@ -1,10 +1,8 @@
-// useCalendar.ts
 import { useState, useEffect } from "react";
 import {
-  startOfWeek,
-  addDays,
   startOfMonth,
   endOfMonth,
+  addDays,
   addWeeks,
   subMonths,
   addMonths,
@@ -19,23 +17,26 @@ export const useCalendar = () => {
     { date: Date; isCurrentMonth: boolean; isSelected: boolean }[][]
   >([]);
 
-  // Generate weeks with weekday headers and date cells
+  // Generate weeks for the current month only
   const generateWeeks = () => {
     const weeksArray = [];
-    let startOfTheWeek = startOfWeek(startOfMonth(currentDate));
+    let startOfTheMonth = startOfMonth(currentDate);
     const endOfTheMonth = endOfMonth(currentDate);
 
-    while (startOfTheWeek <= endOfTheMonth) {
+    while (startOfTheMonth <= endOfTheMonth) {
       const days = Array.from({ length: 7 }).map((_, i) => {
-        const day = addDays(startOfTheWeek, i);
+        const day = addDays(startOfTheMonth, i);
         return {
           date: day,
           isCurrentMonth: isSameMonth(day, currentDate),
           isSelected: isSameDay(day, selectedDate),
         };
       });
-      weeksArray.push(days);
-      startOfTheWeek = addWeeks(startOfTheWeek, 1);
+
+      // Add only weeks with dates within the current month
+      weeksArray.push(days.filter((day) => isSameMonth(day.date, currentDate)));
+
+      startOfTheMonth = addWeeks(startOfTheMonth, 1);
     }
 
     setWeeks(weeksArray);
