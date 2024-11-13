@@ -14,6 +14,9 @@ import InputTitle from "../../custom/InputTitle";
 import Button from "../../custom/Custombutton";
 import CustomInput from "../../form/custom/CustomInput";
 
+import { useGetAllJobs } from "../../../hooks/jobs.hook";
+import CustomSelect from "../../form/custom/CustomSelect";
+
 export interface Props {
   role: string;
   permission: string;
@@ -44,6 +47,16 @@ const UpdateClientModal: React.FC<UpdateClientModalProps> = ({
 
   const { mutateAsync: updateClient } = useUpdateClientDetails();
   const { data: details } = useGetSingleClientDetails(id!);
+  const { data: allJobs } = useGetAllJobs({
+    limit: 100,
+    page: 1,
+  });
+  const storeDepartments: any = [];
+  allJobs &&
+    allJobs?.jobs?.results?.map((item: any) => {
+      const formatTourType = { label: item.title, value: item._id };
+      storeDepartments.push(formatTourType);
+    });
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
@@ -60,7 +73,7 @@ const UpdateClientModal: React.FC<UpdateClientModalProps> = ({
         city: data.city,
         street: data.street,
         area: data.area,
-        taxNumber: data.taxNumber
+        taxNumber: data.taxNumber,
       };
       const response = await updateClient({ body: resData, id: id });
       showSuccessMessage(getValue(response, "message"));
@@ -130,11 +143,12 @@ const UpdateClientModal: React.FC<UpdateClientModalProps> = ({
                       </div>
                       <div className="w-full">
                         <InputTitle title="Job Type" />
-                        <CustomInput
-                          type="text"
+
+                        <CustomSelect
+                          options={storeDepartments || []}
                           name="jobType"
-                          placeHolder="Job Type"
-                          defaultValue={getValue(details, "jobType")}
+                          placeHolder="Select JobType"
+                          defaultValue={getValue(details, "jobType._id")}
                         />
                       </div>
                     </div>

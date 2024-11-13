@@ -146,8 +146,6 @@ const WorkStation = () => {
     setCurrentPage(currentPage);
   };
 
-  console.log({ workStationData: workStationData });
-
   return (
     <>
       <div className="px-8">

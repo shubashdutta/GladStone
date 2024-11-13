@@ -83,12 +83,14 @@ export const useGetAllEmployeeAttendanceCalender = ({
   page = 1,
   limit = 10,
   refetchData = false,
+  dates = "",
+  search = "",
 }) =>
   useQuery({
     queryKey: [ATTENDANCE_QUERY.employee, limit, page, refetchData],
     queryFn: () =>
       get({
-        url: `api/v1/attendance/calendar/?page=${page}&limit=${limit}`,
+        url: `api/v1/attendance/calendar/?page=${page}&limit=${limit}&filter={"date":"${dates}"}&search=${search} `,
       }),
   });
 
