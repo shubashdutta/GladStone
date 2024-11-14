@@ -10,10 +10,9 @@ import { useCalendar } from "../../hooks/useCalender";
 import { format, subMonths, addMonths } from "date-fns";
 import { useGetAllEmployeeAttendanceCalender } from "../../hooks/attendance/attendance.hook";
 import PopupDeleteAttendance from "./PopupDeleteAttendance";
-import { CSVLink } from "react-csv";
+
 const WorkPlan = () => {
   const { weeks, currentDate, nextMonth, prevMonth } = useCalendar();
-
   const [checkedBoxes, setCheckedBoxes] = useState<number[]>([]);
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
@@ -88,8 +87,9 @@ const WorkPlan = () => {
         ?.map((att: any) => format(att?.startDate, "yyyy-MM-dd"))
         .join(", ") || "",
   }));
-
-  console.table({ updated: updated, exportData: exportData });
+  const filteredData = updated?.filter(
+    (data: any) => checkedBoxes.includes(data._id) // Replace `data._id` with the correct field if needed
+  );
   // const selectAll = () => {
   //   if (checkedBoxes.length === allWorkPlansData?.workPlans?.results?.length) {
   //     setCheckedBoxes([]);
@@ -147,13 +147,16 @@ const WorkPlan = () => {
     }
   };
 
+  console.log(checkedBoxes);
   return (
     <>
       {/* <Calendar setDays={setDays} /> */}
       <div className="w-full">
         <div className="w-full flex gap-2">
           <CommonFilter
-            showExportButton
+            showCSV={true}
+            updated={filteredData}
+            headers={headers}
             showSearch={true}
             // onExportButton={onExport}
             searchPlaceHolder={"Search ..."}
@@ -182,9 +185,6 @@ const WorkPlan = () => {
           >
             Next
           </button>
-          <CSVLink data={updated} headers={headers} filename="data.csv">
-            Download CSV
-          </CSVLink>
         </div>
         <div className="border h-[28rem] overflow-y-scroll mt-2">
           <table className="w-full">

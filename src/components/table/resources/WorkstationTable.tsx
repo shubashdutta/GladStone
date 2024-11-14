@@ -34,10 +34,10 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
               <td className=" px-2 text-center p-5">
                 <input
                   type="checkbox"
-                  id={item.handleChange}
+                  id={item.workStationDetails._id}
                   className=" text-blue-600 transition duration-150 ease-in-out"
                   onClick={handleChange}
-                  checked={checkedBoxes.includes(item?._id)}
+                  checked={checkedBoxes.includes(item?.workStationDetails._id)}
                 />
               </td>
             )}
