@@ -4,6 +4,7 @@ import { FaDownload, FaEye } from "react-icons/fa6";
 import { FiRefreshCw } from "react-icons/fi";
 import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
+import { formatDate } from "../../../utils/date";
 // import { RiDeleteBin6Line } from "react-icons/ri";
 interface ShiftsProps {
   data: any[];
@@ -55,6 +56,9 @@ const PayrollTable: React.FC<ShiftsProps> = ({
             </td>
             <td className="font-medium text-sm text-start p-5 max-w-md ">
               {getValue(item, "workStation")}
+            </td>
+            <td className="font-medium text-sm text-start p-5 max-w-md ">
+              {formatDate(getValue(item, "salaryMonth"), "YYYY-MM")}
             </td>
             <td className="font-medium text-sm text-start p-5 ">
               {getValue(item, "workingDays")}

@@ -84,6 +84,7 @@ const Payroll = () => {
   const Header: TableHeader[] = [
     { title: "NAME" },
     { title: "WORKSTATION" },
+    { title: "SALARY MONTH" },
     { title: "WORKING DAYS" },
     { title: "OVER TIME" },
     { title: "BASIC SALARY" },
