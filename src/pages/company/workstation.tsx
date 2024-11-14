@@ -32,7 +32,7 @@ const WorkStation = () => {
 
   const { data: allWorkStationData, isLoading: workStationLoading } =
     useGetAllWorkstationWithEmployee({
-      limit: 10,
+      limit: 100,
       page: currentPage,
       refetchData,
     });
@@ -87,22 +87,35 @@ const WorkStation = () => {
   const [masterChecked, setMasterChecked] = useState(false);
 
   const onExport = async () => {
-    const data = await get({ url: `api/v1/workstation/employee-data` });
-    const fields = [
-      "name",
-      "contact",
-      "email",
-      "nationality",
-      "gender",
-      "workstation.name",
-      "totalEmployees",
-    ];
+    try {
+      const data = await get({
+        url: `api/v1/workstation/employee-data?page=1&limit=${100}`,
+      });
+      const fields = [
+        "name",
+        "contact",
+        "email",
+        "nationality",
+        "gender",
+        "workstation.name",
+        "totalEmployees",
+      ];
 
-    exportToWorkstationCSV(
-      getValue(data, "workstations"),
-      "Workstations Data",
-      fields
-    );
+      const filteredData =
+        checkedBoxes.length > 0
+          ? getValue(data, "workstations").filter((workstation: any) =>
+              checkedBoxes.includes(workstation.workStationDetails._id)
+            )
+          : getValue(data, "workstations");
+
+      exportToWorkstationCSV(filteredData, "Workstations Data", fields);
+      console.log(filteredData);
+
+      // Clear the checkboxes after export
+      setCheckedBoxes([]);
+    } catch (error) {
+      console.error("Error exporting data:", error);
+    }
   };
 
   const onCloseClick = () => {
@@ -145,7 +158,7 @@ const WorkStation = () => {
     const currentPage = data.selected + 1;
     setCurrentPage(currentPage);
   };
-
+  console.log(checkedBoxes);
   return (
     <>
       <div className="px-8">

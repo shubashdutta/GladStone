@@ -36,7 +36,9 @@ const BaseTable: React.FC<BaseTableProps> = ({
     if (id === "master") {
       setMasterChecked(checked);
       if (checked) {
-        const allCheckboxIds = tableCheckedData.map((data: any) => data._id);
+        const allCheckboxIds = tableCheckedData.map((data: any) =>
+          data.workStationDetails ? data.workStationDetails._id : data._id
+        );
         setCheckedBoxes(allCheckboxIds);
       } else {
         setCheckedBoxes([]);

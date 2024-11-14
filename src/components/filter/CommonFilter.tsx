@@ -2,6 +2,7 @@ import { FaPlus } from "react-icons/fa";
 import Button from "../custom/Custombutton";
 import { LuUpload } from "react-icons/lu";
 import PermissionWrapper from "../../layout/PermissionWrapper";
+import { CSVLink } from "react-csv";
 
 interface CommonFilterProps {
   buttonName?: string;
@@ -18,6 +19,9 @@ interface CommonFilterProps {
   permissions?: string[];
   showExportButton?: boolean;
   onExportButton?: () => void;
+  updated?: any;
+  headers?: any[];
+  showCSV?: boolean;
 }
 
 const CommonFilter: React.FC<CommonFilterProps> = ({
@@ -35,11 +39,21 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
   permissions,
   showExportButton,
   onExportButton,
+  updated,
+  headers,
+  showCSV,
 }) => {
   return (
     <div className="w-full overflow-x-auto bg-tableColor rounded-t-xl">
       <div className=" px-5 py-5 flex md:justify-between gap-10 ">
         <div className="flex  space-x-5">
+          {showCSV && (
+            <CSVLink data={updated} headers={headers} filename="data.csv">
+              <div className="bg-white border border-[#bfc2c8] px-3 py-2 rounded-lg mt-1">
+                <LuUpload className="text-2xl text-secondaryText " />
+              </div>
+            </CSVLink>
+          )}
           {showExportButton && (
             <Button
               title=""
