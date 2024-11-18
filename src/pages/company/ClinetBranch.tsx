@@ -15,7 +15,6 @@ import AddClientBranchModal from "../../components/modal/company/companyList/bra
 import UpdateClientBranchModal from "../../components/modal/company/companyList/branch/UpdateClientBranchModal";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
-import { exportToCSV } from "../../utils/export";
 
 const ClientBranch = () => {
   const [id, setId] = useState<string>("");
@@ -76,19 +75,10 @@ const ClientBranch = () => {
     { title: "CLIENT NAME" },
     { title: "CLIENT BRANCH" },
     { title: "ADDRESS" },
-    { title: "EMPLOYEES" },
   ];
 
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
-
-  const onExport = async () => {
-    const data = await get({ url: `api/v1/client/branch` });
-    exportToCSV(
-      getValue(data, "clientBranches.results"),
-      "Clients Branch Data"
-    );
-  };
 
   const onCloseClick = () => {
     setVisible(false);
@@ -134,7 +124,28 @@ const ClientBranch = () => {
     { name: "Client", path: `${PATH.client}` },
     { name: "Branch", path: `${PATH.clientBranch}` },
   ];
-
+  const exportHeaders = [
+    {
+      label: "CLIENT NAME",
+      key: "client",
+    },
+    {
+      label: "CLIENT BRANCH",
+      key: "branchName",
+    },
+    {
+      label: "CLIENT EMAIL",
+      key: "branchEmail",
+    },
+    {
+      label: "AREA",
+      key: "area",
+    },
+  ];
+  const exportData = allClientsData?.clientBranches?.results || [];
+  const filterData = exportData.filter((item: any) =>
+    checkedBoxes.includes(item._id)
+  );
   return (
     <>
       <CustomPaginationTab pages={pages} />
@@ -142,8 +153,10 @@ const ClientBranch = () => {
       <div className="px-8">
         <Heading heading={"Branch"} />
         <CommonFilter
-          showExportButton
-          onExportButton={onExport}
+          headers={exportHeaders}
+          updated={filterData}
+          fileName="clientBranch"
+          showCSV={true}
           searchPlaceHolder={"Search ..."}
           onAddBtnClick={onAddBtnClick}
           showButton={true}

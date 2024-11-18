@@ -19,7 +19,6 @@ import { useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
-import { exportToCSV } from "../../utils/export";
 
 const Vendor = () => {
   const [id, setId] = useState<string>("");
@@ -90,11 +89,6 @@ const Vendor = () => {
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
 
-  const onExport = async () => {
-    const data = await get({ url: `api/v1/vendor` });
-    exportToCSV(getValue(data, "vendors.results"), "Vendors Data");
-  };
-
   const onCloseClick = () => {
     setVisible(false);
     setModalVisible(false);
@@ -136,14 +130,28 @@ const Vendor = () => {
     setCurrentPage(currentPage);
   };
 
+  const exportHeaders = [
+    { label: "COMPANY NAME", key: "companyName" },
+    { label: "CONTACT PERSON NAME", key: "contactPersonName" },
+    { label: "COMPANY EMAIL", key: "companyEmail" },
+    { label: "COMPANY PHONE NUMBER", key: "companyPhoneNumber" },
+    { label: "ADDRESS", key: "area" },
+  ];
+
+  const exportData = allVendorsData?.vendors?.results || [];
+  const filterData = exportData.filter((item: any) =>
+    checkedBoxes.includes(item._id)
+  );
   return (
     <>
       <div className="px-8">
         <Heading heading={"Vendor"} />
         <CommonFilter
           showSearch
-          showExportButton
-          onExportButton={onExport}
+          showCSV={true}
+          updated={filterData}
+          headers={exportHeaders}
+          fileName="Vendors CSV"
           searchPlaceHolder={"Search ..."}
           onAddBtnClick={onAddBtnClick}
           showButton={true}

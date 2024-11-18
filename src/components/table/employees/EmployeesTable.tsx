@@ -53,7 +53,7 @@ const EmployeeTable: React.FC<EmployeeProps> = ({
             <td className="text-sm text-start p-5">
               {getValue(item, "passport.idNumber")}
             </td>
-            <td className="text-sm text-start p-5">
+            <td className="text-sm text-start p-5 max-w-md">
               {getValue(item, "workStation.name")}
             </td>
             <td className="text-sm text-start p-5">

@@ -19,7 +19,6 @@ import { useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
-import { exportToCSV } from "../../utils/export";
 
 const Payroll = () => {
   const [clientId, setClientId] = useState<string>("");
@@ -92,18 +91,13 @@ const Payroll = () => {
     { title: "ABSENCE DAYS" },
     { title: "FINE" },
     { title: "ADVANCE" },
+    { title: "PERDAY RATE" },
     { title: "NET SALARY" },
     { title: "STATUS" },
   ];
 
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
-
-  const onExport = async () => {
-    const data = await get({ url: `api/v1/payroll` });
-    console.log({ data });
-    exportToCSV(getValue(data, "advanceSalaries.results"), "Payroll Data");
-  };
 
   const onCloseClick = () => {
     setVisible(false);
@@ -165,6 +159,35 @@ const Payroll = () => {
     const currentPage = data.selected + 1;
     setCurrentPage(currentPage);
   };
+  const exportHeaders = [
+    { label: "NAME", key: "employee.name" },
+    { label: "WORKSTATION", key: "workStation" },
+    { label: "SALARY MONTH", key: "salaryMonth" },
+    { label: "SALARY GENERATED MONTH", key: "generatedDate" },
+    { label: "WORKING DAYS", key: "workingDays" },
+    { label: "OVER TIME", key: "extraHours" },
+    { label: "BASIC SALARY", key: "basicSalary" },
+    { label: "ALLOWANCE", key: "allowance" },
+    { label: "ABSENCE DAYS", key: "absenceDays" },
+    { label: "FINE", key: "fine" },
+    { label: "ADVANCE", key: "advanceSalary" },
+    { label: "PERDAY RATE", key: "perDayRate" },
+    { label: "NET SALARY", key: "netSalary" },
+    { label: "STATUS", key: "status" },
+  ];
+  const exportData = allPayrollsData?.advanceSalaries?.results || [];
+
+  const updated = exportData?.map((item: any) => {
+    return {
+      ...item,
+      workingDays: item.workingDays - 2,
+      perDayRate: item.basicSalary / item.workingDays,
+    };
+  });
+
+  const filterData = updated?.filter((item: any) =>
+    checkedBoxes.includes(item._id)
+  );
 
   return (
     <>
@@ -172,8 +195,10 @@ const Payroll = () => {
         <Heading heading={"Payroll Management"} />
         <CommonFilter
           showSearch
-          showExportButton
-          onExportButton={onExport}
+          showCSV={true}
+          updated={filterData}
+          headers={exportHeaders}
+          fileName={"Payroll Data"}
           searchPlaceHolder={"Search ..."}
           onAddBtnClick={() => {}}
           showButton={false}

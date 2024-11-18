@@ -18,7 +18,6 @@ import { Outlet } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
-import { exportToCSV } from "../../utils/export";
 
 const Client = () => {
   const [clientId, setClientId] = useState<string>("");
@@ -86,11 +85,6 @@ const Client = () => {
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
 
-  const onExport = async () => {
-    const data = await get({ url: `api/v1/client` });
-    exportToCSV(getValue(data, "clients.results"), "Clients Data");
-  };
-
   const onCloseClick = () => {
     setVisible(false);
     setModalVisible(false);
@@ -137,6 +131,18 @@ const Client = () => {
     { name: "Branch", path: `${PATH.clientBranch}` },
   ];
 
+  const exportHeaders = [
+    { label: "NAME", key: "clientName" },
+    { label: "SUPPLIED MANPOWER", key: "suppliedManPower" },
+    { label: "PAY RATE/HR.", key: "payRate" },
+    { label: "SALARY", key: "monthlySalary" },
+    { label: "AREA", key: "area" },
+  ];
+  const exportData = allClientsData?.clients?.results || [];
+  const filteredData = exportData?.filter((data: any) =>
+    checkedBoxes.includes(data._id)
+  );
+
   return (
     <>
       <CustomPaginationTab pages={pages} />
@@ -144,8 +150,10 @@ const Client = () => {
       <div className="px-8">
         <Heading heading={"Client"} />
         <CommonFilter
-          showExportButton
-          onExportButton={onExport}
+          headers={exportHeaders}
+          showCSV={true}
+          fileName="Clients Data"
+          updated={filteredData}
           searchPlaceHolder={"Search ..."}
           onAddBtnClick={onAddBtnClick}
           showButton={true}

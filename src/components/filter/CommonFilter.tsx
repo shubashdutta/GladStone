@@ -22,6 +22,7 @@ interface CommonFilterProps {
   updated?: any;
   headers?: any[];
   showCSV?: boolean;
+  fileName?: string;
 }
 
 const CommonFilter: React.FC<CommonFilterProps> = ({
@@ -42,13 +43,18 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
   updated,
   headers,
   showCSV,
+  fileName,
 }) => {
   return (
     <div className="w-full overflow-x-auto bg-tableColor rounded-t-xl">
       <div className=" px-5 py-5 flex md:justify-between gap-10 ">
         <div className="flex  space-x-5">
           {showCSV && (
-            <CSVLink data={updated} headers={headers} filename="data.csv">
+            <CSVLink
+              data={updated}
+              headers={headers}
+              filename={fileName || "gladstone.csv"}
+            >
               <div className="bg-white border border-[#bfc2c8] px-3 py-2 rounded-lg mt-1">
                 <LuUpload className="text-2xl text-secondaryText " />
               </div>
