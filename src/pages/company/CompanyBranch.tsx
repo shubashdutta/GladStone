@@ -20,7 +20,6 @@ import DeleteModal from "../../components/modal/DeleteModal";
 import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
-import { exportToCSV } from "../../utils/export";
 
 const Branch = () => {
   const [id, setId] = useState<string>("");
@@ -86,19 +85,10 @@ const Branch = () => {
     { title: "BRANCH NAME" },
     { title: "ADDRESS" },
     { title: "TAX NUMBER" },
-    { title: "EMPLOYEES" },
   ];
 
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
-
-  const onExport = async () => {
-    const data = await get({ url: `api/v1/company/branch` });
-    exportToCSV(
-      getValue(data, "companyBranches.results"),
-      "Companies Branch Data"
-    );
-  };
 
   const onCloseClick = () => {
     setVisible(false);
@@ -146,6 +136,19 @@ const Branch = () => {
     { name: "Branch", path: `${PATH.companyBranch}` },
   ];
 
+  const exportHeaders = [
+    { label: "COMPANY NAME	", key: "company" },
+    { label: "BRANCH NAME", key: "branchName" },
+    { label: "BRANCH EMAIL", key: "branchEmail" },
+    { label: "BRANCH CONTACT NO ", key: "branchPhoneNumber" },
+    { label: "BRANCH AREA", key: "area" },
+    { label: "CONTACT PERSON NAME", key: "contactPersonName" },
+  ];
+  const exportDate = allCompanyBranchesData?.companyBranches?.results || [];
+  const filteredData = exportDate?.filter((item: any) =>
+    checkedBoxes.includes(item._id)
+  );
+
   return (
     <>
       <CustomPaginationTab pages={pages} />
@@ -154,8 +157,10 @@ const Branch = () => {
         <Heading heading={"Branch"} />
         <CommonFilter
           showSearch
-          showExportButton
-          onExportButton={onExport}
+          showCSV={true}
+          headers={exportHeaders}
+          updated={filteredData}
+          fileName="Branch Data"
           searchPlaceHolder={"Search ..."}
           onAddBtnClick={onAddBtnClick}
           showButton={true}

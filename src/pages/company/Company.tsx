@@ -83,13 +83,25 @@ const Company = () => {
     { title: "COMPANY TYPE" },
     { title: "ADDRESS" },
     { title: "TAX NUMBER" },
-    { title: "EMPLOYEES" },
     { title: "CONTACT" },
   ];
 
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
   const navigate = useNavigate();
+
+  const exportHeaders = [
+    { label: "COMPANY NAME", key: "companyName" },
+    { label: "COMPANY TYPE", key: "type" },
+    { label: "STATE", key: "state" },
+    { label: "CITY", key: "city" },
+    { label: "COMPANYCONTACT.NO", key: "companyPhoneNumber" },
+  ];
+  const exportData = allCompaniesData?.companies?.results || [];
+  console.log({ exportData: exportData });
+  const filteredData = exportData
+    ? exportData?.filter((item: any) => checkedBoxes.includes(item._id))
+    : exportData;
 
   const onExport = async () => {
     const data = await get({ url: `api/v1/company` });
@@ -150,7 +162,10 @@ const Company = () => {
         <Heading heading={"Company"} />
         <CommonFilter
           showSearch
-          showExportButton
+          showCSV={true}
+          headers={exportHeaders}
+          updated={filteredData}
+          fileName="Company Data"
           onExportButton={onExport}
           searchPlaceHolder={"Search ..."}
           onAddBtnClick={onAddBtnClick}

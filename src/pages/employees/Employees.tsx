@@ -16,7 +16,6 @@ import PATH from "../../constants/path";
 import { useNavigate } from "react-router-dom";
 import { get } from "../../api/client";
 import { PERMISSION } from "../../config/permissions.config";
-import { exportToCSV } from "../../utils/export";
 
 const Employee = () => {
   const [id, setId] = useState<string>("");
@@ -102,12 +101,6 @@ const Employee = () => {
   const onViewClick = (id: string) => {
     navigate(`${PATH.employeedetail}/${id}`);
   };
-
-  const onExport = async () => {
-    const data = await get({ url: `api/v1/employee` });
-    exportToCSV(getValue(data, "employees.results"), "Employees Data");
-  };
-
   const onSearchChange = (val: string) => {
     setSearchValue(val);
   };
@@ -128,6 +121,18 @@ const Employee = () => {
     const page = data.selected + 1;
     setCurrentPage(page);
   };
+  const exportHeaders = [
+    { label: "NAME", key: "name" },
+    { label: "CONTACT", key: "contact" },
+    { label: "JOB TITLE", key: "job.title" },
+    { label: "PASSPORT NO", key: "passport.idNumber" },
+    { label: "WORK STATION", key: "workStation.name" },
+    { label: "VISA ID", key: "visaId" },
+  ];
+  const exportData = allEmployeesData?.employees?.results || [];
+  const filterData = exportData.filter((item: any) =>
+    checkedBoxes.includes(item._id)
+  );
 
   return (
     <>
@@ -135,8 +140,10 @@ const Employee = () => {
         <Heading heading={"Employees"} />
         <CommonFilter
           showSearch
-          showExportButton
-          onExportButton={onExport}
+          showCSV={true}
+          fileName="Employee list"
+          headers={exportHeaders}
+          updated={filterData}
           searchPlaceHolder={"Search ..."}
           onAddBtnClick={onAddBtnClick}
           showButton={true}

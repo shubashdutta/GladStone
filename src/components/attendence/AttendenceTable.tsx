@@ -7,7 +7,6 @@ import Pagination from "../pagination/CustomPagination";
 import { getValue } from "../../utils/object";
 import { debounceApi } from "../../utils/debounce";
 import { get } from "../../api/client";
-import { exportToCSV } from "../../utils/export";
 
 const EmployeeAttendance = () => {
   const Header: TableHeader[] = [
@@ -40,11 +39,6 @@ const EmployeeAttendance = () => {
     });
 
     setAttendanceData(getValue(response, "attendances"));
-  };
-
-  const onExport = async () => {
-    const data = await get({ url: `api/v1/attendance` });
-    exportToCSV(getValue(data, "attendances.results"), "Attendance Data");
   };
 
   useEffect(() => {
@@ -94,13 +88,27 @@ const EmployeeAttendance = () => {
     const currentPage = data.selected + 1;
     setCurrentPage(currentPage);
   };
+  const exportHeaders = [
+    { label: "NAME", key: "employee.name" },
+    { label: "WORK PLACE", key: "employee.workStation.name" },
+    { label: "JOB TITLE", key: "employee.job.title" },
+    { label: "CHECK IN", key: "checkIn" },
+    { label: "CHECK OUT", key: "checkOut" },
+    { label: "TOTAL HOUR", key: "totalHour" },
+  ];
+  const exportData = allAttendancesData?.attendances?.results || [];
+  const filteredData = exportData.filter((item: any) =>
+    checkedBoxes.includes(item._id)
+  );
   return (
     <>
       <div>
         <CommonFilter
           showSearch
-          showExportButton
-          onExportButton={onExport}
+          showCSV={true}
+          updated={filteredData}
+          headers={exportHeaders}
+          fileName="Attendance Data"
           searchPlaceHolder={"Search ..."}
           showButton={false}
           onSearchChange={onSearchChange}

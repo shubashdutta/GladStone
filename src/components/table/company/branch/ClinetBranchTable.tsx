@@ -59,8 +59,6 @@ const ClientBranchTable: React.FC<ClientProps> = ({
               {getValue(item, "state") + "," + getValue(item, "city")}
             </td>
 
-            <td className="text-sm text-start p-5">{10}</td>
-
             {showAction && (
               <td className="w-full h-full flex justify-start items-center p-6 hover:cursor-pointer">
                 <div className="flex ">

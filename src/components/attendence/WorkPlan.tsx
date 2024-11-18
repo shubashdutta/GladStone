@@ -8,8 +8,6 @@ import { getValue } from "../../utils/object";
 import CommonFilter from "../filter/CommonFilter";
 import Pagination from "../pagination/CustomPagination";
 import Popup from "./Popup";
-import { get } from "../../api/client";
-import { exportToCSV } from "../../utils/export";
 
 const WorkPlan = () => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -24,7 +22,7 @@ const WorkPlan = () => {
     useState<boolean>(false);
 
   const { data: allWorkPlansData } = useGetAllWorkPlan({
-    limit: 10,
+    limit: 100,
     page: totalPage,
     search: {
       query: searchQuery,
@@ -71,11 +69,6 @@ const WorkPlan = () => {
     new Date().getMonth()
   );
 
-  const onExport = async () => {
-    const data = await get({ url: `api/v1/work-plan` });
-    exportToCSV(getValue(data, "workPlans.results"), "Work Plan Data");
-  };
-
   const selectAll = () => {
     if (checkedBoxes.length === allWorkPlansData?.workPlans?.results?.length) {
       setCheckedBoxes([]);
@@ -115,10 +108,26 @@ const WorkPlan = () => {
 
       workPlan.push({ date, status, workplan: apiResponse });
     }
-    console.log(workPlan);
-
     return workPlan;
   }
+  const exportHeaders = [
+    { label: "NAME", key: "name" },
+    { label: "SUBSTITUTE DATE", key: "substituteDate" },
+    { label: "SUBSTITUTE NAMES", key: "substituteNames" },
+  ];
+  const exportData = allWorkPlansData?.workPlans?.results || [];
+  const updated = exportData?.map((data: any) => ({
+    ...data,
+    substituteDate: data?.workPlans
+      ?.map((subdays: any) => subdays?.leaveDay)
+      .join(", "),
+    substituteNames: data?.workPlans
+      ?.map((subdays: any) => subdays?.substitute?.name)
+      .join(", "),
+  }));
+  const filteredData = updated?.filter((data: any) =>
+    checkedBoxes.includes(data._id)
+  );
   return (
     <>
       <Popup
@@ -132,8 +141,10 @@ const WorkPlan = () => {
       <div className="w-full">
         <div className="flex gap-2">
           <CommonFilter
-            showExportButton
-            onExportButton={onExport}
+            showCSV={true}
+            headers={exportHeaders}
+            fileName={"Work Plan"}
+            updated={filteredData}
             searchPlaceHolder={"Search ..."}
             onSearchChange={onSearchChange}
             permissions={[

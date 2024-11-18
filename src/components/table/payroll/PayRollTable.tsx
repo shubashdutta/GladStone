@@ -61,7 +61,7 @@ const PayrollTable: React.FC<ShiftsProps> = ({
               {formatDate(getValue(item, "salaryMonth"), "YYYY-MM")}
             </td>
             <td className="font-medium text-sm text-start p-5 ">
-              {getValue(item, "workingDays")}
+              {Number(getValue(item, "workingDays")) - 2}
             </td>
             <td className="font-medium text-sm text-start p-5 ">
               {getValue(item, "overTimeAmount")}
@@ -81,6 +81,11 @@ const PayrollTable: React.FC<ShiftsProps> = ({
             </td>
             <td className="font-medium text-sm text-start p-5 ">
               {getValue(item, "advanceSalary").toFixed(2)}
+            </td>
+            <td className="font-medium text-sm text-start p-5 ">
+              {(
+                getValue(item, "basicSalary") / getValue(item, "workingDays")
+              ).toFixed(2)}
             </td>
             <td className="font-medium text-sm text-start p-5 ">
               {getValue(item, "netSalary").toFixed(2)}

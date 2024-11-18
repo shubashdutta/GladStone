@@ -28,7 +28,7 @@ const Staff = () => {
   const [refetchData, setRefetchData] = useState(false);
 
   const { data: allStaffsData, isLoading: staffLoading } = useGetAllStaff({
-    limit: 10,
+    limit: 100,
     page: currentPage,
     refetchData,
   });
@@ -123,13 +123,25 @@ const Staff = () => {
     setCurrentPage(currentPage);
   };
 
+  const exportHeaders = [
+    { label: "Name", key: "name" },
+    { label: "Role", key: "role.label" },
+    { label: "Email", key: "email" },
+  ];
+  const exportData = allStaffsData?.staffs?.results || [];
+  const filterData = exportData?.filter((item: any) =>
+    checkedBoxes.includes(item._id)
+  );
   return (
     <>
       <div className="px-8">
         <Heading heading={"Staffs"} />
         <CommonFilter
           showSearch
-          showExportButton
+          updated={filterData}
+          headers={exportHeaders}
+          fileName="Staffs Data"
+          showCSV={true}
           onExportButton={onExport}
           searchPlaceHolder={"Search ..."}
           onAddBtnClick={onAddBtnClick}

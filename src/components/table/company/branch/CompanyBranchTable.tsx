@@ -25,7 +25,7 @@ const CompanyBranchTable: React.FC<Props> = ({
   onDelete,
   onEdit,
   checkedBoxes,
-  onView
+  onView,
 }) => {
   return (
     <>
@@ -46,7 +46,7 @@ const CompanyBranchTable: React.FC<Props> = ({
             <td className="text-sm text-start p-5">{index + 1}</td>
             <td className="p-5">
               <div className="flex justify-start items-center gap-2 ">
-                <div className="text-sm">{getValue(item, "companyName")}</div>
+                <div className="text-sm">{getValue(item, "company")}</div>
               </div>
             </td>
             <td className="text-sm text-start p-5">
@@ -59,8 +59,6 @@ const CompanyBranchTable: React.FC<Props> = ({
             <td className="text-sm text-start p-5">
               {getValue(item, "taxNumber")}
             </td>
-
-            <td className="text-sm text-start p-5">{10}</td>
 
             {showAction && (
               <td className="w-full h-full flex justify-start items-center p-6 hover:cursor-pointer">

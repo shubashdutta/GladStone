@@ -147,7 +147,6 @@ const WorkPlan = () => {
     }
   };
 
-  console.log(checkedBoxes);
   return (
     <>
       {/* <Calendar setDays={setDays} /> */}

@@ -68,7 +68,6 @@ const CompanyTable: React.FC<CompanyProps> = ({
               {getValue(item, "taxNumber")}
             </td>
 
-            <td className="text-sm text-start p-5">{10}</td>
             <td className="text-sm text-start p-5">
               {getValue(item, "companyPhoneNumber")}
             </td>

@@ -6,7 +6,6 @@ import { getValue } from "../../../utils/object";
 const ClientBranchDetails = () => {
   const { id } = useParams();
   const { data: details } = useGetSingleClientBranchDetails(id!);
-  console.log({ details });
 
   return (
     <>
