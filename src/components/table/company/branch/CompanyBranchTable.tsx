@@ -39,14 +39,16 @@ const CompanyBranchTable: React.FC<Props> = ({
                   id={item._id}
                   className=" text-blue-600 transition duration-150 ease-in-out"
                   onClick={handleChange}
-                  checked={checkedBoxes.includes(item._id)}
+                  checked={checkedBoxes.includes(item?._id)}
                 />
               </td>
             )}
             <td className="text-sm text-start p-5">{index + 1}</td>
             <td className="p-5">
               <div className="flex justify-start items-center gap-2 ">
-                <div className="text-sm">{getValue(item, "company")}</div>
+                <div className="text-sm">
+                  {getValue(item, "company.companyName")}
+                </div>
               </div>
             </td>
             <td className="text-sm text-start p-5">
