@@ -59,20 +59,20 @@ const Dashboard = () => {
             />
             <CustomDashBoardCard
               title="Active Employees"
-              titleCount={getValue(dashboardDetails, "dashboard.totalIncome")}
+              titleCount={getValue(
+                dashboardDetails,
+                "dashboard.activeEmployee"
+              )}
               show={false}
             />
             <CustomDashBoardCard
               title="Total Client"
-              titleCount={getValue(dashboardDetails, "dashboard.totalIncome")}
+              titleCount={getValue(dashboardDetails, "dashboard.totalClient")}
               show={false}
             />
             <CustomDashBoardCard
               title="Total Vendor"
-              titleCount={getValue(
-                dashboardDetails,
-                "dashboard.absentEmployeeCount"
-              )}
+              titleCount={getValue(dashboardDetails, "dashboard.totalVendor")}
               show={false}
             />
           </div>
