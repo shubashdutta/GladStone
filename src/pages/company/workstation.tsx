@@ -158,7 +158,7 @@ const WorkStation = () => {
     const currentPage = data.selected + 1;
     setCurrentPage(currentPage);
   };
-  console.log(checkedBoxes);
+
   return (
     <>
       <div className="px-8">
