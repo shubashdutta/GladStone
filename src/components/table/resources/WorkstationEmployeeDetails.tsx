@@ -13,26 +13,15 @@ import { exportToWorkstationCSV } from "../../../utils/exportWorkstationCSV";
 const WorkstationEmployeeDetails = () => {
   const { id } = useParams();
 
-  const onExport = async () => {
-    const data = await get({
-      url: `api/v1/workstation/employee-data?filter={"workStation":"${id}"}`,
-    });
-    const fields = [
-      "name",
-      "contact",
-      "email",
-      "nationality",
-      "gender",
-      "workstation.name",
-      "totalEmployees",
-    ];
-
-    exportToWorkstationCSV(
-      getValue(data, "workstations"),
-      "Workstations Data",
-      fields
-    );
-  };
+  const fields = [
+    { label: "Name", key: "name" },
+    { label: "Contact", key: "contact" },
+    { label: "Email", key: "email" },
+    { label: "Nationality", key: "nationality" },
+    { label: "Gender", key: "gender" },
+    { label: "Workstation Name", key: "workstationName" },
+    { label: "Total Employees", key: "totalEmployees" },
+  ];
   const [workStationData, setWorkstationData] = useState([]);
 
   const { data: allWorkStationData, isLoading: workStationLoading } =
@@ -66,6 +55,27 @@ const WorkstationEmployeeDetails = () => {
     { name: "EmployeeList", path: `${PATH.workstationEmployee}` },
   ];
 
+  const updated = allWorkStationData?.workstations
+    ?.map((item: any) => {
+      if (!item?.employees || !Array.isArray(item.employees)) return []; // Safeguard
+      return item.employees.map((emp: any) => ({
+        ...emp,
+        workstationName: item?.workStationDetails?.name || "Unknown", // Default value
+      }));
+    })
+    .flat();
+
+  console.log("Updated Data:", updated);
+
+  const filterData = updated?.filter((item: any) => {
+    if (!item?._id) {
+      console.warn("Missing _id in item:", item); // Debug missing `_id`
+      return false;
+    }
+    return checkedBoxes.includes(item._id);
+  });
+
+  console.log("Filtered Data:", filterData);
   return (
     <>
       <CustomPaginationTab pages={pages} />
@@ -75,9 +85,11 @@ const WorkstationEmployeeDetails = () => {
       </h1>
       <div className="px-8">
         <CommonFilter
-          onExportButton={onExport}
+          showCSV={true}
+          fileName="Workstations Employee Data"
+          headers={fields}
+          updated={filterData || []}
           showSearch
-          showExportButton
           searchPlaceHolder={"Search ..."}
           buttonName="Add WorkStation"
         />
@@ -89,7 +101,7 @@ const WorkstationEmployeeDetails = () => {
           checkedBoxes={checkedBoxes}
           setMasterChecked={setMasterChecked}
           setCheckedBoxes={setCheckedBoxes}
-          tableCheckedData={workStationData}
+          tableCheckedData={allWorkStationData?.workstations[0]?.employees}
           showAction={false}
           tableData={
             <EmployeeListTable
