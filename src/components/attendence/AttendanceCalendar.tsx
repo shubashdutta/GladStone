@@ -12,6 +12,8 @@ import { useGetAllEmployeeAttendanceCalender } from "../../hooks/attendance/atte
 import PopupDeleteAttendance from "./PopupDeleteAttendance";
 
 const WorkPlan = () => {
+  const [masterChecked, setMasterChecked] = useState(false);
+
   const { weeks, currentDate, nextMonth, prevMonth } = useCalendar();
   const [checkedBoxes, setCheckedBoxes] = useState<number[]>([]);
   const [searchValue, setSearchValue] = useState("");
@@ -73,7 +75,7 @@ const WorkPlan = () => {
     { label: "Present Day", key: "attendances" },
     { label: "Leaves Day", key: "leaves" },
   ];
-  const exportData = calendar?.result[0]?.data || [];
+  const exportData = calendar?.result?.data || [];
 
   const updated = exportData?.map((data: any) => ({
     ...data,
@@ -146,6 +148,31 @@ const WorkPlan = () => {
       setSelectedId(null); // No matching id, set to null
     }
   };
+  const handleChange = (e: any) => {
+    const { id, checked } = e.target;
+    if (id === "master") {
+      setMasterChecked(checked);
+      if (checked) {
+        const allCheckboxIds = exportData.map((data: any) =>
+          data.workStationDetails ? data.workStationDetails._id : data._id
+        );
+        setCheckedBoxes(allCheckboxIds);
+      } else {
+        setCheckedBoxes([]);
+      }
+    } else {
+      const updatedCheckedBoxes = checked
+        ? [...checkedBoxes, id]
+        : checkedBoxes.filter((boxId) => boxId !== id);
+
+      setCheckedBoxes(updatedCheckedBoxes);
+
+      const allChecked = exportData.every((data: any) =>
+        updatedCheckedBoxes.includes(data._id)
+      );
+      setMasterChecked(allChecked);
+    }
+  };
 
   return (
     <>
@@ -157,6 +184,7 @@ const WorkPlan = () => {
             updated={filteredData}
             headers={headers}
             showSearch={true}
+            fileName="Attendance Calender"
             // onExportButton={onExport}
             searchPlaceHolder={"Search ..."}
             onSearchChange={onSearchChange}
@@ -193,7 +221,8 @@ const WorkPlan = () => {
                   <input
                     type="checkbox"
                     id="master"
-                    // onChange={selectAll}
+                    checked={masterChecked ? true : false}
+                    onChange={handleChange}
                     className="text-blue-600 transition duration-150 ease-in-out"
                   />
                 </th>
@@ -242,7 +271,7 @@ const WorkPlan = () => {
               </tr>
             </thead>
             <tbody>
-              {(calendar?.result?.[0]?.data || [])?.map(
+              {(calendar?.result?.data || [])?.map(
                 (employee: any, index: any) => {
                   return (
                     <tr key={index}>
@@ -380,7 +409,7 @@ const WorkPlan = () => {
         </div>
         <Pagination
           handlePageChange={handlePageChange}
-          total={calendar?.result[0]?.metadata.total}
+          total={calendar?.result?.totalPages}
         />
       </div>
       <PopupAttendance

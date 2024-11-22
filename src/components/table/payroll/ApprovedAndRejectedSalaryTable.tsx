@@ -43,6 +43,7 @@ const ApprovedRejectedSalaryTable: React.FC<Props> = ({
             </td>
 
             <td className="p-5">{getValue(item, "requestedAmount")}</td>
+            <td className="p-5">{getValue(item, "approvedAmount")}</td>
 
             <td className="text-sm text-start p-5">
               {getValue(item, "status")}
