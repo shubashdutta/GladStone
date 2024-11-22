@@ -79,6 +79,7 @@ const ApprovedAndRejectedSalaryRequest = () => {
     { title: "NAME" },
     { title: "REQUESTED DATE" },
     { title: "REQUESTED AMOUNT" },
+    { title: "APPROVED AMOUNT" },
     { title: "STATUS" },
   ];
 
