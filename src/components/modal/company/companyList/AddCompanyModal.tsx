@@ -43,12 +43,12 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
   const methods = useForm();
   const CompanyTypes = [
     {
-      value: "vendor",
-      label: "Vendor",
+      value: "self",
+      label: "self",
     },
     {
-      value: "client",
-      label: "Client",
+      value: "others",
+      label: "others",
     },
   ];
 
