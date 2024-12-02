@@ -48,12 +48,12 @@ const UpdateCompanyModal: React.FC<UpdateCompanyModalProps> = ({
   const { data: details, isPending } = useGetSingleCompanyDetails(id!);
   const CompanyTypes = [
     {
-      value: "vendor",
-      label: "Vendor",
+      value: "self",
+      label: "self",
     },
     {
-      value: "client",
-      label: "Client",
+      value: "others",
+      label: "others",
     },
   ];
 
