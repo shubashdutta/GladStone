@@ -91,7 +91,7 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
                       className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onEdit(getValue(item, "_id"));
+                        onEdit(getValue(item, "workStationDetails._id"));
                       }}
                     >
                       <FaRegEdit className="text-primary" />
@@ -110,7 +110,7 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
                       className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onDelete(getValue(item, "_id"));
+                        onDelete(getValue(item, "workStationDetails._id"));
                       }}
                     >
                       <RiDeleteBin6Line className="text-error" />
