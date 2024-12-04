@@ -43,7 +43,7 @@ const UpdateWorkstationModal: React.FC<UpdateWorkstationModalProps> = ({
   useClickOutside(modalContent, visible, setVisible);
 
   const { mutateAsync: updateClient } = useUpdateWorkstationDetails();
-  const { data: details } = useGetSingleWorkstationDetails(id!);
+  const { data: details } = useGetSingleWorkstationDetails(id);
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
