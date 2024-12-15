@@ -185,6 +185,8 @@ const EditEmployee: React.FC = () => {
         formData.append("nationality", employeeFormData.nationality);
         formData.append("gender", employeeFormData.gender);
         formData.append("visaId", employeeFormData.visaId);
+        console.log(typeof selectedImage);
+        formData.append("profile", selectedImage as File);
         formData.append(
           "basicSalary",
           Number(employeeFormData.basicSalary).toString()
@@ -206,16 +208,22 @@ const EditEmployee: React.FC = () => {
         const passportData = {
           ...employeeFormData.passport,
           idNumber: employeeFormData.passportNumber,
-          documents: passportFiles,
         };
+
         formData.append("passport", JSON.stringify(passportData));
 
         const emirateData = {
           ...employeeFormData.emirateIdDetails,
           idNumber: employeeFormData.passportNumber,
-          documents: emiratesFiles,
         };
 
+        emiratesFiles.forEach((file) => {
+          formData.append("emirateIdDocuments", file);
+        });
+
+        passportFiles.forEach((file) => {
+          formData.append("passportDocuments", file);
+        });
         formData.append("emirateId", JSON.stringify(emirateData));
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -231,6 +239,7 @@ const EditEmployee: React.FC = () => {
         if (!id) {
           return;
         }
+        console.log(formData);
         const response = await updateEmployee({ id: id, body: formData });
         showSuccessMessage(getValue(response, "message"));
         navigate(`${PATH.employees}`);
