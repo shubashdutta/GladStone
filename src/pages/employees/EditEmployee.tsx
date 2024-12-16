@@ -208,6 +208,7 @@ const EditEmployee: React.FC = () => {
         const passportData = {
           ...employeeFormData.passport,
           idNumber: employeeFormData.passportNumber,
+          documents: passportFiles,
         };
 
         formData.append("passport", JSON.stringify(passportData));
@@ -215,14 +216,20 @@ const EditEmployee: React.FC = () => {
         const emirateData = {
           ...employeeFormData.emirateIdDetails,
           idNumber: employeeFormData.passportNumber,
+          documents: emiratesFiles,
         };
-
         emiratesFiles.forEach((file) => {
-          formData.append("emirateIdDocuments", file);
+          // Check if the file is a File object (not a URL)
+          if (file instanceof File) {
+            formData.append("emirateIdDocuments", file);
+          }
         });
 
         passportFiles.forEach((file) => {
-          formData.append("passportDocuments", file);
+          // Check if the file is a File object (not a URL)
+          if (file instanceof File) {
+            formData.append("passportDocuments", file);
+          }
         });
         formData.append("emirateId", JSON.stringify(emirateData));
 
