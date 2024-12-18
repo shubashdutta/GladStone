@@ -1,6 +1,7 @@
 import React, { Dispatch, SetStateAction, useRef } from "react";
 import { useFormContext } from "react-hook-form";
 import { FaPlus, FaTrash, FaFile } from "react-icons/fa";
+import { FaEye } from "react-icons/fa6";
 
 interface Props {
   required?: boolean;
@@ -82,16 +83,21 @@ const MultipleFile: React.FC<Props> = ({
                 <FaFile className="mr-2" />
                 <span className="">{file.name}</span>
               </div>
-              <button
-                type="button"
-                className="text-red-500"
-                onClick={(e) => {
-                  e.stopPropagation(); // Prevent closing the popup
-                  removeFile(index);
-                }}
-              >
-                <FaTrash />
-              </button>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  className="text-red-500"
+                  onClick={(e) => {
+                    e.stopPropagation(); // Prevent closing the popup
+                    removeFile(index);
+                  }}
+                >
+                  <FaTrash />
+                </button>
+                <a href={`${selectedFiles}`} target="_blank">
+                  <FaEye />
+                </a>
+              </div>
             </li>
           ))}
         </ul>
