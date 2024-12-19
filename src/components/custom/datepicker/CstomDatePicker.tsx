@@ -24,7 +24,11 @@ const CustomDatePicker: React.FC<Props> = ({ defaultValue, style, name }) => {
 
   return (
     <div className="w-full flex flex-col gap-2">
-      <div className={`w-full flex border-[1px] border-gray-200 items-center pr-1 px-2 gap-2 rounded-md ${style || ''}`}>
+      <div
+        className={`w-full flex border-[1px] border-gray-200 items-center pr-1 px-2 gap-2 rounded-md ${
+          style || ""
+        }`}
+      >
         <div className="text-lg text-black flex justify-between items-center">
           <CiCalendarDate className="text-lg text-black" />
         </div>
@@ -40,7 +44,7 @@ const CustomDatePicker: React.FC<Props> = ({ defaultValue, style, name }) => {
               }}
               selected={value ? new Date(value) : defaultDateValue}
               customInput={
-                <input className="outline-none border-none text-black bg-tableColor" />
+                <input className="outline-none border-none text-black bg-tableColor py-2" />
               }
               autoComplete="off"
               className="w-full text-sm text-black"
