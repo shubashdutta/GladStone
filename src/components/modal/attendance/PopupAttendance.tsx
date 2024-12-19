@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { CgClose } from "react-icons/cg";
-import { formatDate } from "../../utils/date";
+import { formatDate } from "../../../utils/date";
 import {
   useAbsentEmployee,
   usePresentEmployee,
-} from "../../hooks/attendance/attendance.hook";
+} from "../../../hooks/attendance/attendance.hook";
 interface PopupProps {
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -26,7 +26,6 @@ const PopupAttendance = ({
   //   handleSubmit,
   //   formState: { errors },
   // } = useForm();
-  console.log({ selecteddate: selectedDay });
 
   // const createWorkPlan = useAddWorkPlan();
   const { mutateAsync: presentEmp } = usePresentEmployee();

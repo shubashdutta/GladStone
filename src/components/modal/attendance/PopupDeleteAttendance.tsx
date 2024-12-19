@@ -3,7 +3,7 @@ import { Dialog, DialogPanel } from "@headlessui/react";
 import {
   useDeleteAttendance,
   useDeleteLeaveRequest,
-} from "../../hooks/attendance/attendance.hook";
+} from "../../../hooks/attendance/attendance.hook";
 interface PopupProps {
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
