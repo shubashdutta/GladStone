@@ -1,3 +1,4 @@
+import AttendanceActions from "../../components/attendence/AttendanceActions";
 import AttendanceCalendar from "../../components/attendence/AttendanceCalendar";
 import AttendenceTable from "../../components/attendence/AttendenceTable";
 import WorkPlan from "../../components/attendence/WorkPlan";
@@ -10,7 +11,8 @@ const EmployeeAttendance = () => {
       label: "Attendance Table",
       content: <AttendenceTable />,
     },
-    { label: "Attendence calendar", content: <AttendanceCalendar /> },
+    { label: "Attendance Action", content: <AttendanceActions /> },
+    { label: "Attendence Calendar", content: <AttendanceCalendar /> },
     { label: "Work Plan", content: <WorkPlan /> },
   ];
 
