@@ -18,6 +18,7 @@ import UpdateWorkstationModal from "../../components/modal/resource/workstation/
 import { get } from "../../api/client";
 import { PERMISSION } from "../../config/permissions.config";
 import { exportToWorkstationCSV } from "../../utils/exportWorkstationCSV";
+import { useGetAllClient } from "../../hooks/client.hook";
 
 const WorkStation = () => {
   const [id, setId] = useState<string>("");
@@ -36,7 +37,10 @@ const WorkStation = () => {
       page: currentPage,
       refetchData,
     });
-
+  const { data: allClientsData } = useGetAllClient({
+    limit: 100,
+    page: 1,
+  });
   const fetchSearchedWorkStations = async () => {
     const response = await get({
       url: `api/v1/workstation/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
@@ -109,7 +113,6 @@ const WorkStation = () => {
           : getValue(data, "workstations");
 
       exportToWorkstationCSV(filteredData, "Workstations Data", fields);
-      console.log(filteredData);
 
       // Clear the checkboxes after export
       setCheckedBoxes([]);
@@ -208,12 +211,14 @@ const WorkStation = () => {
         title="Delete WorkStation"
       />
       <AddWorkstationModal
+        allClientsData={allClientsData}
         visible={modalVisible}
         onClose={onCloseClick}
         setVisible={setModalVisible}
         title={"Add WorkStation"}
       />
       <UpdateWorkstationModal
+        allClientsData={allClientsData}
         visible={updateModal}
         onClose={onCloseClick}
         setVisible={setUpdateModal}
