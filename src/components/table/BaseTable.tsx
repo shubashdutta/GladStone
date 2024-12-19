@@ -60,7 +60,10 @@ const BaseTable: React.FC<BaseTableProps> = ({
     <div className="bg-tableColor  rounded-b-xl">
       {/* Here comes the data */}
       <div className="overflow-hidden ">
-        <div className="overflow-x-auto h-auto max-h-[60vh]  ">
+        <div
+          className="overflow-x-auto h-auto max-h-[60vh]  "
+          style={{ scrollbarWidth: "thin" }}
+        >
           <table className="  w-full  min-w-max">
             <thead className="">
               <tr className="">
