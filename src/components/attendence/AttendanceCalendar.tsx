@@ -5,11 +5,11 @@ import { PERMISSION } from "../../config/permissions.config";
 import { debounceApi } from "../../utils/debounce";
 import CommonFilter from "../filter/CommonFilter";
 import Pagination from "../pagination/CustomPagination";
-import PopupAttendance from "./PopupAttendance";
+import PopupAttendance from "../modal/attendance/PopupAttendance";
 import { useCalendar } from "../../hooks/useCalender";
 import { format, subMonths, addMonths } from "date-fns";
 import { useGetAllEmployeeAttendanceCalender } from "../../hooks/attendance/attendance.hook";
-import PopupDeleteAttendance from "./PopupDeleteAttendance";
+import PopupDeleteAttendance from "../modal/attendance/PopupDeleteAttendance";
 
 const WorkPlan = () => {
   const [masterChecked, setMasterChecked] = useState(false);
@@ -188,6 +188,7 @@ const WorkPlan = () => {
             // onExportButton={onExport}
             searchPlaceHolder={"Search ..."}
             onSearchChange={onSearchChange}
+            showDuration={true}
             permissions={[
               PERMISSION.MANAGE_ATTENDANCE,
               PERMISSION.CREATE_ATTENDANCE,
