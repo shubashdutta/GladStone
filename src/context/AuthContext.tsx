@@ -13,6 +13,10 @@ export interface AuthContextValues {
   setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
   userProfile: any | null;
   setUserProfile: React.Dispatch<React.SetStateAction<any | null>>;
+  formDate: any | null;
+  setFormDate: React.Dispatch<React.SetStateAction<any | null>>;
+  toDate: any | null;
+  setToDate: React.Dispatch<React.SetStateAction<any | null>>;
 }
 
 export const AuthContextCreator = createContext<AuthContextValues>({
@@ -20,6 +24,10 @@ export const AuthContextCreator = createContext<AuthContextValues>({
   setIsLoggedIn: () => {},
   userProfile: null,
   setUserProfile: () => {},
+  formDate: null,
+  setFormDate: () => {},
+  toDate: null,
+  setToDate: () => {},
 });
 
 const loginCookie = getCookie(AUTH_COOKIE_CONFIG.loggedInCookie);
@@ -33,12 +41,18 @@ const AuthContextProvider: React.FC<AuthContextProviderProps> = ({
 }) => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(!!loginCookie);
   const [userProfile, setUserProfile] = useState<any | null>(null);
+  const [formDate, setFormDate] = useState<any | null>(null);
+  const [toDate, setToDate] = useState<any | null>(null);
 
   const values: AuthContextValues = {
     isLoggedIn,
     setIsLoggedIn,
     userProfile,
     setUserProfile,
+    formDate,
+    setFormDate,
+    toDate,
+    setToDate,
   };
 
   return (
