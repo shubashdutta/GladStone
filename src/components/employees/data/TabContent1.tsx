@@ -186,7 +186,7 @@ const TabContent1: React.FC<Props> = ({
                 <CustomInputCheck
                   type="email"
                   name="email"
-                  placeHolder="Email Id"
+                  placeHolder="example@gmail.com"
                   defaultValue={employeeFormData.email || ""}
                   onChange={(value) => handleChange("email", value)}
                   required
@@ -208,7 +208,7 @@ const TabContent1: React.FC<Props> = ({
               </div>
 
               <div className="w-full">
-                <InputTitle title="Visa Id" />
+                <InputTitle title="Entry permit id" />
                 <CustomInputCheck
                   type="text"
                   name="visaId"

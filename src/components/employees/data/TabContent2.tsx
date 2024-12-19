@@ -6,14 +6,22 @@ import { useGetAllJobs } from "../../../hooks/jobs.hook";
 import { useGetAllWorkstation } from "../../../hooks/workstation.hook";
 import { useGetAllShift } from "../../../hooks/shifts.hook";
 import { workTypeOptions } from "../../../constants/option";
+import { FaToggleOff, FaToggleOn } from "react-icons/fa6";
 
 interface Props {
   required?: boolean;
   handleChange: (name: string, value: string | number | boolean) => void;
   employeeFormData: Record<string, any>;
+  isActive: boolean;
+  setIsActive: (value: boolean) => void;
 }
 
-const TabContent2: React.FC<Props> = ({ handleChange, employeeFormData }) => {
+const TabContent2: React.FC<Props> = ({
+  handleChange,
+  employeeFormData,
+  isActive,
+  setIsActive,
+}) => {
   const methods = useForm();
 
   const { data: allJobsData } = useGetAllJobs({ page: 1, limit: 100 });
@@ -44,6 +52,11 @@ const TabContent2: React.FC<Props> = ({ handleChange, employeeFormData }) => {
       storeShifts.push(formatTourType);
     });
 
+  const handleToggle = (e: any) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsActive(!isActive);
+  };
   return (
     <div>
       <FormProvider {...methods}>
@@ -123,6 +136,21 @@ const TabContent2: React.FC<Props> = ({ handleChange, employeeFormData }) => {
                     setSelectValue={() => {}}
                   />
                 </div>
+              </div>
+              <div>
+                <InputTitle title="is Active" />
+
+                {isActive ? (
+                  <FaToggleOn
+                    className="h-7 w-7 text-green-500"
+                    onClick={(e) => handleToggle(e)}
+                  />
+                ) : (
+                  <FaToggleOff
+                    className="h-7 w-7 text-red-500"
+                    onClick={(e) => handleToggle(e)}
+                  />
+                )}
               </div>
             </div>
           </div>
