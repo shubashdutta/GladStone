@@ -8,6 +8,7 @@ import { useParams } from "react-router-dom";
 import { getValue } from "../../../utils/object";
 import { useGetSingleEmployeeDetails } from "../../../hooks/employee.hook";
 import DummyImage from "../../../assets/img_avatar.png";
+import CircleChart from "../../chart/CircleChart";
 
 const EmployeeDetails = () => {
   const { id } = useParams();
@@ -61,32 +62,35 @@ const EmployeeDetails = () => {
                 </div>
               </div>
               {/* leave */}
-              <div className="pt-5">
-                <table>
-                  <tbody>
-                    <tr>
-                      <td className=" text-base text-secondaryText ">
-                        {" "}
-                        Total Leave
-                      </td>
-                      <td className="text-primaryText text-md ">
-                        Days
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className=" text-base text-secondaryText ">
-                        Sick Leave
-                      </td>
-                      <td className="text-primaryText text-md ">3/12 Days</td>
-                    </tr>
-                    <tr>
-                      <td className=" text-base text-secondaryText ">
-                        Home Leave{" "}
-                      </td>
-                      <td className="text-primaryText text-md ">0/30 Days</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div className="pt-5 grid grid-cols-3 gap-5">
+                <div className="shadow-lg p-3 rounded-xl">
+                  <p className="text-base font-semibold mb-2">Total Leave</p>
+                  <CircleChart
+                    available={20}
+                    used={8}
+                    firstColor="#FF0000"
+                    secondColor="#E8E8E8"
+                  />
+                </div>
+                <div className="shadow-lg p-3 rounded-xl">
+                  <p className="text-base font-semibold mb-2">Sick Leave</p>
+                  <CircleChart
+                    available={3}
+                    used={12}
+                    firstColor="#22c55e"
+                    secondColor="#E8E8E8"
+                  />
+                </div>
+                <div className="shadow-lg p-3 rounded-xl">
+                  <p className="text-base font-semibold mb-2">Casual Leave</p>
+                  <CircleChart
+                    available={1}
+                    used={12}
+                    firstColor="#3b82f6"
+                    secondColor="#E8E8E8"
+                  />
+                </div>
+
                 {/* <p className="text-error text-base">
                   50 days due to home visit
                 </p>
