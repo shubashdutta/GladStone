@@ -15,6 +15,7 @@ import InputTitle from "../../../custom/InputTitle";
 import CustomInput from "../../../form/custom/CustomInput";
 import Button from "../../../custom/Custombutton";
 import { useAddWorkstation } from "../../../../hooks/workstation.hook";
+import CustomSelect from "../../../form/custom/CustomSelect";
 
 export interface Props {
   role: string;
@@ -28,6 +29,7 @@ interface AddWorkstationModalProps {
   setVisible: React.Dispatch<React.SetStateAction<boolean>>;
   title: string;
   id?: string;
+  allClientsData?: any;
 }
 
 const AddWorkstationModal: React.FC<AddWorkstationModalProps> = ({
@@ -36,8 +38,16 @@ const AddWorkstationModal: React.FC<AddWorkstationModalProps> = ({
   onClose,
   setVisible,
   title,
+  allClientsData,
 }) => {
   const modalContent = useRef<HTMLDivElement>(null);
+
+  const clientOptions = (allClientsData?.clients?.results || []).map(
+    (client: any) => ({
+      label: client.clientName,
+      value: client._id,
+    })
+  );
 
   const methods = useForm();
 
@@ -109,11 +119,19 @@ const AddWorkstationModal: React.FC<AddWorkstationModalProps> = ({
                   <div className="flex flex-col gap-5">
                     <div className="flex flex-col   gap-5">
                       <div className="w-full">
-                        <InputTitle title="Location" />
+                        <InputTitle title="Client" />
+                        <CustomSelect
+                          options={clientOptions || []}
+                          name="client"
+                          placeHolder={"Select Client"}
+                        />
+                      </div>
+                      <div className="w-full">
+                        <InputTitle title="Workstation Name" />
                         <CustomInput
                           type="text"
                           name="name"
-                          placeHolder="Location"
+                          placeHolder="Workstation Name"
                         />
                       </div>
                       <div className="w-full">

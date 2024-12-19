@@ -13,6 +13,7 @@ import {
   useGetSingleWorkstationDetails,
   useUpdateWorkstationDetails,
 } from "../../../../hooks/workstation.hook";
+import CustomSelect from "../../../form/custom/CustomSelect";
 
 export interface Props {
   role: string;
@@ -27,6 +28,7 @@ interface UpdateWorkstationModalProps {
   title: string;
   id: string;
   methods: any;
+  allClientsData: any;
 }
 
 const UpdateWorkstationModal: React.FC<UpdateWorkstationModalProps> = ({
@@ -37,9 +39,16 @@ const UpdateWorkstationModal: React.FC<UpdateWorkstationModalProps> = ({
   title,
   id,
   methods,
+  allClientsData,
 }) => {
   const modalContent = useRef<HTMLDivElement>(null);
 
+  const clientOptions = (allClientsData?.clients?.results || []).map(
+    (client: any) => ({
+      label: client.clientName,
+      value: client._id,
+    })
+  );
   useClickOutside(modalContent, visible, setVisible);
 
   const { mutateAsync: updateClient } = useUpdateWorkstationDetails();
@@ -109,7 +118,15 @@ const UpdateWorkstationModal: React.FC<UpdateWorkstationModalProps> = ({
                   <div className="flex flex-col gap-5">
                     <div className="flex flex-col   gap-5">
                       <div className="w-full">
-                        <InputTitle title="Location" />
+                        <InputTitle title="Client" />
+                        <CustomSelect
+                          options={clientOptions || []}
+                          name="client"
+                          placeHolder={"Select Client"}
+                        />
+                      </div>
+                      <div className="w-full">
+                        <InputTitle title="Workstation Name" />
                         <CustomInput
                           type="text"
                           name="name"
