@@ -14,6 +14,7 @@ import { getValue } from "../../utils/object";
 import PATH from "../../constants/path";
 import { checkIfEmpty } from "../../utils/validation";
 import { getYearMonthDay } from "../../utils/date";
+import TabContent4 from "../../components/employees/data/TabContent4";
 
 type FormDataValue = string | number | boolean;
 
@@ -150,11 +151,11 @@ const EditEmployee: React.FC = () => {
   const [highlights, setHighlights] = useState<Equipment[]>([]);
   const [allowances, setAllowances] = useState<Allowance[]>([]);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
-  const tabs = [{ label: "1" }, { label: "2" }, { label: "3" }];
+  const tabs = [{ label: "1" }, { label: "2" }, { label: "3" }, { label: "4" }];
   const [currentTabIndex, setCurrentTabIndex] = useState(0);
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
-
+  const [isActive, setIsActive] = useState(true);
   const { mutateAsync: updateEmployee, isPending } = useUpdateEmployeeDetails();
   const { data: singleEmployeeDetails, isLoading } =
     useGetSingleEmployeeDetails(id!);
@@ -200,7 +201,7 @@ const EditEmployee: React.FC = () => {
           Number(employeeFormData.workingDays).toString()
         );
         formData.append("workType", employeeFormData.workType);
-
+        formData.append("isActive", isActive.toString());
         if (employeeFormData.companyBranch) {
           formData.append("companyBranch", employeeFormData.companyBranch);
         }
@@ -359,6 +360,7 @@ const EditEmployee: React.FC = () => {
       setHighlights(singleEmployeeDetails.profile.equipments);
       setAllowances(singleEmployeeDetails.profile.allowance);
     }
+    setIsActive(getValue(singleEmployeeDetails, "profile.isActive"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleEmployeeDetails, isLoading]);
 
@@ -387,6 +389,7 @@ const EditEmployee: React.FC = () => {
   }, [singleEmployeeDetails]);
 
   // Update employeeFormData when date states change
+
   useEffect(() => {
     setEmployeeFormData((prevData) => ({
       ...prevData,
@@ -440,6 +443,8 @@ const EditEmployee: React.FC = () => {
         <TabContent2
           handleChange={handleChange}
           employeeFormData={employeeFormData}
+          isActive={isActive}
+          setIsActive={setIsActive}
         />
         <TabContent3
           handleChange={handleChange}
@@ -448,6 +453,25 @@ const EditEmployee: React.FC = () => {
           setHighlights={setHighlights}
           allowances={allowances}
           setAllowances={setAllowances}
+        />
+        <TabContent4
+          setSelectedImage={setSelectedImage}
+          selectedImage={selectedImage}
+          handleChange={handleChange}
+          employeeFormData={employeeFormData}
+          storeCompany={storeCompany}
+          selectedFiles={passportFiles}
+          setSelectedFiles={setPassportFiles}
+          setEmiratesFiles={setEmiratesFiles}
+          emiratesFiles={emiratesFiles}
+          onPassportIssueDateChange={handlePassportIssueDateChange}
+          onPassportExpiryDateChange={handlePassportExpiryDateChange}
+          onEmiratesIssueDateChange={handleEmiratesIssueDateChange}
+          onEmiratesExpiryDateChange={handleEmiratesExpiryDateChange}
+          passportIssuedDate={passportIssueDate}
+          passportExpiredDate={passportExpiryDate}
+          emiratesIssuedDate={emiratesIssueDate}
+          emiratesExpiredDate={emiratesExpiryDate}
         />
       </CustomTabs>
     </div>
