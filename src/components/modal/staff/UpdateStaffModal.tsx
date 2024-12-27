@@ -10,7 +10,12 @@ import Button from "../../custom/Custombutton";
 import CustomInput from "../../form/custom/CustomInput";
 import CustomSelect from "../../custom/CustomInputSelect";
 import { useGetAllRoles } from "../../../hooks/role.hook";
-import { useGetSingleStaffDetails, useUpdateStafftDetails } from "../../../hooks/staff.hooks";
+import {
+  useGetSingleStaffDetails,
+  useUpdateStafftDetails,
+} from "../../../hooks/staff.hooks";
+import { useGetAllClient } from "../../../hooks/client.hook";
+import { useGetAllEmployee } from "../../../hooks/employee.hook";
 
 export interface Props {
   role: string;
@@ -37,7 +42,28 @@ const UpdateStaffModal: React.FC<UpdateStaffModalProps> = ({
   methods,
 }) => {
   const modalContent = useRef<HTMLDivElement>(null);
+  const { data: allClient } = useGetAllClient({
+    limit: 100,
+    page: 1,
+  });
 
+  const { data: allEmployee } = useGetAllEmployee({
+    limit: 1000,
+    page: 1,
+  });
+  const storeEmployee: any = [];
+  allEmployee &&
+    allEmployee?.employees?.results?.map((item: any) => {
+      const formatTourType = { label: item.name, value: item.name };
+      storeEmployee.push(formatTourType);
+    });
+
+  const storeClient: any = [];
+  allClient &&
+    allClient?.clients?.results?.map((item: any) => {
+      const formatTourType = { label: item.clientName, value: item.clientName };
+      storeClient.push(formatTourType);
+    });
   useClickOutside(modalContent, visible, setVisible);
 
   const { mutateAsync: updateStaff } = useUpdateStafftDetails();
@@ -58,7 +84,7 @@ const UpdateStaffModal: React.FC<UpdateStaffModalProps> = ({
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const resData = {
-        name: data.name,
+        name: data.employee,
         email: data.email,
         role: data.role,
       };
@@ -120,6 +146,23 @@ const UpdateStaffModal: React.FC<UpdateStaffModalProps> = ({
                   <div className="flex flex-col gap-5">
                     <div className="flex flex-col  gap-5">
                       <div className="w-full">
+                        <InputTitle title="Employee" />
+                        <CustomSelect
+                          options={storeEmployee || []}
+                          name="employee"
+                          placeHolder="Select Employee"
+                          defaultValue={getValue(details, "name")}
+                        />
+                      </div>
+                      <div className="w-full">
+                        <InputTitle title="Client" />
+                        <CustomSelect
+                          options={storeClient || []}
+                          name="client"
+                          placeHolder="Select Client"
+                        />
+                      </div>
+                      {/* <div className="w-full">
                         <InputTitle title="Staff Name" />
                         <CustomInput
                           type="text"
@@ -127,7 +170,7 @@ const UpdateStaffModal: React.FC<UpdateStaffModalProps> = ({
                           placeHolder="Staff Name"
                           defaultValue={getValue(details, "name")}
                         />
-                      </div>
+                      </div> */}
                       <div className="w-full">
                         <InputTitle title="Staff Email" />
                         <CustomInput
