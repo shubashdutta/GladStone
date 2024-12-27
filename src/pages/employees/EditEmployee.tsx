@@ -14,7 +14,7 @@ import { getValue } from "../../utils/object";
 import PATH from "../../constants/path";
 import { checkIfEmpty } from "../../utils/validation";
 import { getYearMonthDay } from "../../utils/date";
-import TabContent4 from "../../components/employees/data/TabContent4";
+// import TabContent4 from "../../components/employees/data/TabContent4";
 
 type FormDataValue = string | number | boolean;
 
@@ -151,7 +151,7 @@ const EditEmployee: React.FC = () => {
   const [highlights, setHighlights] = useState<Equipment[]>([]);
   const [allowances, setAllowances] = useState<Allowance[]>([]);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
-  const tabs = [{ label: "1" }, { label: "2" }, { label: "3" }, { label: "4" }];
+  const tabs = [{ label: "1" }, { label: "2" }, { label: "3" }];
   const [currentTabIndex, setCurrentTabIndex] = useState(0);
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
@@ -216,7 +216,7 @@ const EditEmployee: React.FC = () => {
 
         const emirateData = {
           ...employeeFormData.emirateIdDetails,
-          idNumber: employeeFormData.passportNumber,
+          idNumber: employeeFormData.emiratesId,
           documents: emiratesFiles,
         };
         emiratesFiles.forEach((file) => {
@@ -454,7 +454,7 @@ const EditEmployee: React.FC = () => {
           allowances={allowances}
           setAllowances={setAllowances}
         />
-        <TabContent4
+        {/* <TabContent4
           setSelectedImage={setSelectedImage}
           selectedImage={selectedImage}
           handleChange={handleChange}
@@ -472,7 +472,7 @@ const EditEmployee: React.FC = () => {
           passportExpiredDate={passportExpiryDate}
           emiratesIssuedDate={emiratesIssueDate}
           emiratesExpiredDate={emiratesExpiryDate}
-        />
+        /> */}
       </CustomTabs>
     </div>
   );
