@@ -215,7 +215,7 @@ const EditEmployee: React.FC = () => {
 
         const emirateData = {
           ...employeeFormData.emirateIdDetails,
-          idNumber: employeeFormData.passportNumber,
+          idNumber: employeeFormData.emiratesId,
           documents: emiratesFiles,
         };
         emiratesFiles.forEach((file) => {
