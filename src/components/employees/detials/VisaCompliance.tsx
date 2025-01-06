@@ -9,14 +9,23 @@ interface Props {
   data: any;
 }
 const VisaCompliance: React.FC<Props> = ({ data }) => {
-  const handleDownload = (link: string, fileame: string) => {
-    const anchor = document.createElement("a");
-    anchor.href = link;
-    anchor.setAttribute("download", fileame); // Set the filename if needed, e.g., "file.pdf"
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
+  const handleDownload = async (link: string, fileName: string) => {
+    try {
+      const response = await fetch(link);
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.setAttribute("download", fileName);
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Download failed", error);
+    }
   };
+
   return (
     <>
       <div className="grid grid-cols-2  gap-x-20 gap-y-7 py-10">
