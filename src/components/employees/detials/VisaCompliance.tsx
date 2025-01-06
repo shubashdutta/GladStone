@@ -9,8 +9,13 @@ interface Props {
   data: any;
 }
 const VisaCompliance: React.FC<Props> = ({ data }) => {
-  const handleDownload = (link: string) => {
-    window.open(link, "_blank");
+  const handleDownload = (link: string, fileame: string) => {
+    const anchor = document.createElement("a");
+    anchor.href = link;
+    anchor.setAttribute("download", fileame); // Set the filename if needed, e.g., "file.pdf"
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
   };
   return (
     <>
@@ -45,7 +50,10 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <FaFileDownload
                   className="text-primary w-10 h-auto"
                   onClick={() =>
-                    handleDownload(getValue(data, "profile.passport.documents[0]"))
+                    handleDownload(
+                      getValue(data, "profile.passport.documents[0]"),
+                      "file.pdf"
+                    )
                   }
                 />
               </div>
@@ -186,7 +194,8 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 title={"Dubai"}
                 styles="text-xs bg-secondary rounded-3xl py-0 text-white px-5"
               />
-              {"  "}Emirates ID No. {getValue(data, "profile.emirateId.idNumber")}
+              {"  "}Emirates ID No.{" "}
+              {getValue(data, "profile.emirateId.idNumber")}
             </p>
           </span>
           <div className="flex">
@@ -212,7 +221,10 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <FaFileDownload
                   className="text-primary w-10 h-auto"
                   onClick={() =>
-                    handleDownload(getValue(data, "profile.passport.documents[0]"))
+                    handleDownload(
+                      getValue(data, "profile.passport.documents[0]"),
+                      "Emirates ID"
+                    )
                   }
                 />{" "}
               </div>
