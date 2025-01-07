@@ -9,9 +9,23 @@ interface Props {
   data: any;
 }
 const VisaCompliance: React.FC<Props> = ({ data }) => {
-  const handleDownload = (link: string) => {
-    window.open(link, "_blank");
+  const handleDownload = async (link: string, fileName: string) => {
+    try {
+      const response = await fetch(link);
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.setAttribute("download", fileName);
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Download failed", error);
+    }
   };
+
   return (
     <>
       <div className="grid grid-cols-2  gap-x-20 gap-y-7 py-10">
@@ -45,7 +59,10 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <FaFileDownload
                   className="text-primary w-10 h-auto"
                   onClick={() =>
-                    handleDownload(getValue(data, "profile.passport.documents[0]"))
+                    handleDownload(
+                      getValue(data, "profile.passport.documents[0]"),
+                      "file.pdf"
+                    )
                   }
                 />
               </div>
@@ -186,7 +203,8 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 title={"Dubai"}
                 styles="text-xs bg-secondary rounded-3xl py-0 text-white px-5"
               />
-              {"  "}Emirates ID No. {getValue(data, "profile.emirateId.idNumber")}
+              {"  "}Emirates ID No.{" "}
+              {getValue(data, "profile.emirateId.idNumber")}
             </p>
           </span>
           <div className="flex">
@@ -212,7 +230,10 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <FaFileDownload
                   className="text-primary w-10 h-auto"
                   onClick={() =>
-                    handleDownload(getValue(data, "profile.passport.documents[0]"))
+                    handleDownload(
+                      getValue(data, "profile.passport.documents[0]"),
+                      "Emirates ID"
+                    )
                   }
                 />{" "}
               </div>
