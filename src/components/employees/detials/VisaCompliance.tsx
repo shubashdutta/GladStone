@@ -88,7 +88,7 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <a
                   download={"passport"}
                   target="_blank"
-                  href={getValue(data, "legalDocs.medicalDocs")}
+                  href={getValue(data, "legalDocs.medicalDocs.documents[0]")}
                 >
                   <FaFileDownload className="text-primary w-10 h-auto" />
                 </a>
@@ -121,7 +121,7 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <a
                   download={"passport"}
                   target="_blank"
-                  href={getValue(data, "legalDocs.visaDocs")}
+                  href={getValue(data, "legalDocs.visaDocs.documents[0]")}
                 >
                   <FaFileDownload className="text-primary w-10 h-auto" />
                 </a>
@@ -157,7 +157,7 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <a
                   download={"passport"}
                   target="_blank"
-                  href={getValue(data, "legal.medicalInsurance")}
+                  href={getValue(data, "legal.medicalInsurance.documents[0]")}
                 >
                   <FaFileDownload className="text-primary w-10 h-auto" />
                 </a>
@@ -205,7 +205,7 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <a
                   download={"passport"}
                   target="_blank"
-                  href={getValue(data, "legalDocs.workPermit")}
+                  href={getValue(data, "legalDocs.workPermit.documents[0]")}
                 >
                   <FaFileDownload className="text-primary w-10 h-auto" />
                 </a>
