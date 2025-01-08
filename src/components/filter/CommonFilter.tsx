@@ -2,11 +2,13 @@ import { FaPlus } from "react-icons/fa";
 import Button from "../custom/Custombutton";
 import { LuUpload } from "react-icons/lu";
 import PermissionWrapper from "../../layout/PermissionWrapper";
-import { useGetAllWorkstationWithEmployee } from "../../hooks/workstation.hook";
+import { useGetAllWorkstationWithClient } from "../../hooks/workstation.hook";
 import AttendanceDurationModal from "../modal/attendance/AttendanceDurationModal";
-import { useState } from "react";
-
+import { useEffect, useState } from "react";
 import useExportToExcel from "../../hooks/export/useExport";
+import { useGetAllClient } from "../../hooks/client.hook";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
+
 interface CommonFilterProps {
   buttonName?: string;
   extraButtonName?: string;
@@ -53,15 +55,27 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
   showCSV,
   fileName = "gladstone",
   onPresentClick,
-  onAbsentClick,
-  onOffClick,
+
   showDuration,
   showWorkstation = true,
 }) => {
-  const { data: allWorkStationData } = useGetAllWorkstationWithEmployee({
+  const {
+    globalClient,
+    globalWorkstation,
+    setGlobalClient,
+    setGlobalWorkstation,
+  } = useAuthContext();
+
+  const { data: allClient } = useGetAllClient({
     limit: 100,
     page: 1,
   });
+  const { data: allWorkStationData, refetch: refetchWorkstation } =
+    useGetAllWorkstationWithClient({
+      limit: 100,
+      page: 1,
+      filter: globalClient,
+    });
   const { exportToExcel } = useExportToExcel();
 
   const [visible, setVisible] = useState(false);
@@ -71,13 +85,22 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
     e.stopPropagation();
     setVisible(true);
   };
-  const workstationData = (allWorkStationData?.workstations || []).map(
-    (work: any) => ({
-      label: work?.workStationDetails?.name,
-      value: work?.workStationDetails?.id,
+  const clientData = (allClient?.clients?.results || []).map(
+    (clients: any) => ({
+      label: clients?.clientName,
+      value: clients?._id,
     })
   );
+  const workstationData = (
+    allWorkStationData?.workstations?.results || []
+  )?.map((work: any) => ({
+    label: work?.name,
+    value: work?._id,
+  }));
 
+  useEffect(() => {
+    refetchWorkstation();
+  }, [globalClient, refetchWorkstation]);
   const handlExport = () => {
     exportToExcel({
       headers,
@@ -145,7 +168,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
               <label htmlFor="users-search" className="sr-only">
                 Search
               </label>
-              <div className="relative mt-1 lg:w-64 xl:w-96">
+              <div className="relative mt-1 lg:w-64 xl:w-80">
                 <input
                   type="text"
                   name="email"
@@ -163,34 +186,72 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
             </form>
           )}
           {showWorkstation && (
-            <div className="flex items-center">
-              <select
-                className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-2.5"
-                defaultValue=""
-                style={{
-                  textOverflow: "ellipsis",
-                  overflow: "hidden",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                <option value="" disabled>
-                  Select a workstation
-                </option>
-                {workstationData?.map((workstation: any) => (
-                  <option
-                    key={workstation.value}
-                    value={workstation.value}
+            <>
+              <div className="flex items-center">
+                <select
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-2.5"
+                  defaultValue={globalClient}
+                  style={{
+                    textOverflow: "ellipsis",
+                    overflow: "hidden",
+                    whiteSpace: "nowrap",
+                  }}
+                  onChange={(e) => {
+                    setGlobalClient(e.target.value);
+                  }}
+                >
+                  <option value="" disabled>
+                    select Client{" "}
+                  </option>
+                  {clientData.map((clients: any) => (
+                    <option
+                      key={clients.value}
+                      value={clients.value}
+                      style={{
+                        textOverflow: "ellipsis",
+                        overflow: "hidden",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {clients.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {globalClient?.length > 0 && (
+                <div className="flex items-center">
+                  <select
+                    className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-2.5"
+                    defaultValue={globalWorkstation}
                     style={{
                       textOverflow: "ellipsis",
                       overflow: "hidden",
                       whiteSpace: "nowrap",
                     }}
+                    onChange={(e) => {
+                      setGlobalWorkstation(e.target.value);
+                    }}
                   >
-                    {workstation.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+                    <option value="" disabled>
+                      Select a workstation
+                    </option>
+                    {workstationData?.map((workstation: any) => (
+                      <option
+                        key={workstation.value}
+                        value={workstation.value}
+                        style={{
+                          textOverflow: "ellipsis",
+                          overflow: "hidden",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {workstation.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </>
           )}
         </div>
         <div className="flex gap-5">
@@ -221,26 +282,28 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
           </PermissionWrapper>
         </div>
         {showRadioButton && (
-          <div className="flex gap-3 items-center">
-            <Button
-              title="Present"
-              type="button"
-              styles="bg-green-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 h-8"
-              onClick={onPresentClick} // Trigger Present Function
-            />
-            <Button
-              title="Absent"
-              type="button"
-              styles="bg-red-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 "
-              onClick={onAbsentClick} // Trigger Absent Function
-            />
-            <Button
-              title="Off"
-              type="button"
-              styles="bg-yellow-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 "
-              onClick={onOffClick} // Trigger Off Function
-            />
-          </div>
+          <PermissionWrapper permissions={permissions || []}>
+            <div className="flex gap-3 justify-end items-center">
+              <Button
+                title="Present"
+                type="button"
+                styles="bg-green-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 h-8"
+                onClick={onPresentClick} // Trigger Present Function
+              />
+              {/* <Button
+                title="Absent"
+                type="button"
+                styles="bg-red-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 "
+                onClick={onAbsentClick} // Trigger Absent Function
+              />
+              <Button
+                title="Off"
+                type="button"
+                styles="bg-yellow-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 "
+                onClick={onOffClick} // Trigger Off Function
+              /> */}
+            </div>
+          </PermissionWrapper>
         )}
         {/* date picker for start date and end date */}
         {showDuration && (

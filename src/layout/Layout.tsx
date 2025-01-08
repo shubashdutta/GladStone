@@ -68,6 +68,7 @@ import PasswordBank from "../pages/passwordBank/PasswordBank";
 import WorkstationEmployeeDetails from "../components/table/resources/WorkstationEmployeeDetails";
 import LeaveEmployeeList from "../pages/leave/LeaveEmployeeList";
 import VisaApproved from "../pages/legalprocess/VisaApproved";
+import ClientEmployee from "../pages/company/ClientEmployee";
 // import ManualSalary from "../pages/payroll/AddManualSalary";
 
 const Layout = () => {
@@ -250,6 +251,10 @@ const Layout = () => {
                 <Route
                   path={PATH.changePasswordAccount}
                   element={<ChangePasswordAccount />}
+                />
+                <Route
+                  path={`${PATH.clientEmployee}/:id`}
+                  element={<ClientEmployee />}
                 />
               </Routes>
             </Main>
