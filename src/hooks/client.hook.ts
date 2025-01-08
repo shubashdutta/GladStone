@@ -6,6 +6,7 @@ import { getValue } from "../utils/object";
 const CLIENT_QUERY = {
   client: "client",
   branch: "branch",
+  clientEmployee: "clientEmployee",
 };
 
 export const useGetAllClient = ({
@@ -174,3 +175,16 @@ export const useDeleteClientBranch = () =>
       return response;
     },
   });
+
+export const useGetAllClientEmployee = (id: string) => {
+  return useQuery({
+    queryKey: [CLIENT_QUERY.clientEmployee, id],
+    queryFn: () =>
+      get({
+        url: `api/v1/employee/based-on-client/?page=1&limit=10&client=${id}`,
+      }),
+    refetchOnWindowFocus: true,
+    staleTime: 5000,
+    retry: 3,
+  });
+};
