@@ -3,10 +3,13 @@ import InputTitle from "../../custom/InputTitle";
 import CustomInputCheck from "../../form/CustomInputCheck";
 import CustomSelect from "../../form/custom/CustomSelect"; // Adjusted import
 import { useGetAllJobs } from "../../../hooks/jobs.hook";
-import { useGetAllWorkstation } from "../../../hooks/workstation.hook";
+import { useGetAllWorkstationWithClient } from "../../../hooks/workstation.hook";
 import { useGetAllShift } from "../../../hooks/shifts.hook";
 import { workTypeOptions } from "../../../constants/option";
 import { FaToggleOff, FaToggleOn } from "react-icons/fa6";
+import { useGetAllClient } from "../../../hooks/client.hook";
+import { useEffect } from "react";
+import JoiningDateChange from "../../form/date/JoiningDate";
 
 interface Props {
   required?: boolean;
@@ -14,6 +17,12 @@ interface Props {
   employeeFormData: Record<string, any>;
   isActive: boolean;
   setIsActive: (value: boolean) => void;
+  onJoiningDateChange: (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => void;
+  joiningDate: { year: number; month: number; day: number };
 }
 
 const TabContent2: React.FC<Props> = ({
@@ -21,15 +30,28 @@ const TabContent2: React.FC<Props> = ({
   employeeFormData,
   isActive,
   setIsActive,
+  onJoiningDateChange,
+  joiningDate,
 }) => {
   const methods = useForm();
 
   const { data: allJobsData } = useGetAllJobs({ page: 1, limit: 100 });
-  const { data: allWorkstationData } = useGetAllWorkstation({
-    page: 1,
-    limit: 100,
-  });
+
+  const { data: allClientData } = useGetAllClient({ page: 1, limit: 100 });
   const { data: allShiftData } = useGetAllShift({ page: 1, limit: 100 });
+  const { data: allWorkstationDataWithClient, refetch: refetchWorkstation } =
+    useGetAllWorkstationWithClient({
+      filter: employeeFormData.client,
+    });
+  useEffect(() => {
+    refetchWorkstation();
+  }, [employeeFormData.client, refetchWorkstation]);
+  const storeClients: any = [];
+  allClientData &&
+    allClientData?.clients?.results?.map((item: any) => {
+      const formatTourType = { label: item.clientName, value: item._id };
+      storeClients.push(formatTourType);
+    });
 
   const storeJobs: any = [];
   allJobsData &&
@@ -39,9 +61,12 @@ const TabContent2: React.FC<Props> = ({
     });
 
   const storeWorkstations: any = [];
-  allWorkstationData &&
-    allWorkstationData?.workstations?.results?.map((item: any) => {
-      const formatTourType = { label: item.name, value: item._id };
+  allWorkstationDataWithClient &&
+    allWorkstationDataWithClient?.workstations?.results?.map((item: any) => {
+      const formatTourType = {
+        label: item?.name,
+        value: item?._id,
+      };
       storeWorkstations.push(formatTourType);
     });
 
@@ -76,6 +101,28 @@ const TabContent2: React.FC<Props> = ({
                   />
                 </div>
                 <div className="w-full">
+                  <InputTitle title="Joining Date" />
+                  <JoiningDateChange
+                    initialYear={joiningDate.year}
+                    initialMonth={joiningDate.month}
+                    initialDay={joiningDate.day}
+                    onJoiningDateChange={onJoiningDateChange}
+                  />
+                </div>
+              </div>
+              <div className="flex justify-between gap-5 ">
+                <div className="w-full">
+                  <InputTitle title="Client" />
+                  <CustomSelect
+                    name="Client"
+                    placeHolder="Client"
+                    options={storeClients || []}
+                    defaultValue={employeeFormData.client || ""}
+                    handleChange={(value) => handleChange("client", value)}
+                    setSelectValue={() => {}}
+                  />
+                </div>
+                <div className="w-full">
                   <InputTitle title="WorkStation" />
                   <CustomSelect
                     name="workStation"
@@ -87,7 +134,6 @@ const TabContent2: React.FC<Props> = ({
                   />
                 </div>
               </div>
-
               <div className="flex justify-between gap-5 ">
                 <div className="w-full">
                   <InputTitle title="Working Days" />
@@ -137,6 +183,7 @@ const TabContent2: React.FC<Props> = ({
                   />
                 </div>
               </div>
+
               <div>
                 <InputTitle title="is Active" />
 

@@ -14,6 +14,7 @@ import { getValue } from "../../utils/object";
 import PATH from "../../constants/path";
 import { checkIfEmpty } from "../../utils/validation";
 import { getYearMonthDay } from "../../utils/date";
+import TabContent4 from "../../components/employees/data/TabContent4";
 // import TabContent4 from "../../components/employees/data/TabContent4";
 
 type FormDataValue = string | number | boolean;
@@ -50,16 +51,36 @@ type EmployeeDetails = {
   workType: string;
   passportId: string;
   emiratesId: string;
+  entryPermitId: string;
   allowance: Allowance[];
   equipments: Equipment[];
   passport: DateDetails;
   emirateIdDetails: DateDetails;
   passportNumber: string;
+  joiningDate: string;
+  entryPermit: DateDetails;
+  client: string;
 };
 
 const EditEmployee: React.FC = () => {
   const [passportFiles, setPassportFiles] = useState<File[]>([]);
   const [emiratesFiles, setEmiratesFiles] = useState<File[]>([]);
+  const [entryPermitFiles, setEntryPermitFiles] = useState<File[]>([]);
+  const [joiningDate, setJoiningDate] = useState<DateType>({
+    year: 2024,
+    month: 7,
+    day: 29,
+  });
+  const [entryPermitIssueDate, setEntryPermitIssueDate] = useState<DateType>({
+    year: 2024,
+    month: 7,
+    day: 29,
+  });
+  const [entryPermitExpiryDate, setEntryPermitExpiryDate] = useState<DateType>({
+    year: 2024,
+    month: 7,
+    day: 29,
+  });
 
   const [passportIssueDate, setPassportIssueDate] = useState<DateType>({
     year: 2024,
@@ -99,13 +120,19 @@ const EditEmployee: React.FC = () => {
     passportId: "",
     emiratesId: "",
     visaId: "",
+    entryPermitId: "",
     basicSalary: 0,
     workingHours: 0,
     workingDays: 0,
     workType: "",
     passportNumber: "",
+    client: "",
     allowance: [],
     equipments: [],
+    entryPermit: {
+      issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
+      expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
+    },
     passport: {
       issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
       expiryDate: `${passportExpiryDate.year}-${passportExpiryDate.month}-${passportExpiryDate.day}`,
@@ -114,8 +141,31 @@ const EditEmployee: React.FC = () => {
       issueDate: `${emiratesIssueDate.year}-${emiratesIssueDate.month}-${emiratesIssueDate.day}`,
       expiryDate: `${emiratesExpiryDate.year}-${emiratesExpiryDate.month}-${emiratesExpiryDate.day}`,
     },
+    joiningDate: `${joiningDate.year}-${joiningDate.month}-${joiningDate.day}`,
   });
 
+  const handleJoiningDateChange = (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => {
+    setJoiningDate(date);
+  };
+  const handleEntryPermitIssueDateChange = (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => {
+    setEntryPermitIssueDate(date);
+  };
+
+  const handleEntryPermitExpiryDateChange = (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => {
+    setEntryPermitExpiryDate(date);
+  };
   const handlePassportIssueDateChange = (date: {
     year: number;
     month: number;
@@ -151,7 +201,7 @@ const EditEmployee: React.FC = () => {
   const [highlights, setHighlights] = useState<Equipment[]>([]);
   const [allowances, setAllowances] = useState<Allowance[]>([]);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
-  const tabs = [{ label: "1" }, { label: "2" }, { label: "3" }];
+  const tabs = [{ label: "1" }, { label: "2" }, { label: "3" }, { label: "4" }];
   const [currentTabIndex, setCurrentTabIndex] = useState(0);
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
@@ -185,8 +235,9 @@ const EditEmployee: React.FC = () => {
         formData.append("contact", employeeFormData.contact);
         formData.append("nationality", employeeFormData.nationality);
         formData.append("gender", employeeFormData.gender);
-        formData.append("visaId", employeeFormData.visaId);
-        console.log(typeof selectedImage);
+        // formData.append("visaId", employeeFormData.visaId);
+        formData.append("joiningDate", employeeFormData.joiningDate);
+        formData.append("client", employeeFormData.client);
         formData.append("profile", selectedImage as File);
         formData.append(
           "basicSalary",
@@ -219,13 +270,24 @@ const EditEmployee: React.FC = () => {
           idNumber: employeeFormData.emiratesId,
           documents: emiratesFiles,
         };
+        const entryPermitData = {
+          ...employeeFormData.entryPermit,
+          idNumber: employeeFormData.entryPermitId,
+          documents: entryPermitFiles,
+        };
+        formData.append("entryPermit", JSON.stringify(entryPermitData));
+
         emiratesFiles.forEach((file) => {
           // Check if the file is a File object (not a URL)
           if (file instanceof File) {
             formData.append("emirateIdDocuments", file);
           }
         });
-
+        entryPermitFiles.forEach((file) => {
+          if (file instanceof File) {
+            formData.append("entryPermitDocuments", file);
+          }
+        });
         passportFiles.forEach((file) => {
           // Check if the file is a File object (not a URL)
           if (file instanceof File) {
@@ -269,6 +331,33 @@ const EditEmployee: React.FC = () => {
   useEffect(() => {
     if (!isLoading && singleEmployeeDetails) {
       const {
+        year: entryPermitIssueYear,
+        month: entryPermitIssueMonth,
+        day: entryPermitIssueDay,
+      } = getYearMonthDay(
+        getValue(singleEmployeeDetails, "profile.entryPermit.issueDate")
+      );
+      setEntryPermitIssueDate({
+        year: entryPermitIssueYear,
+        month: entryPermitIssueMonth,
+        day: entryPermitIssueDay,
+      });
+
+      const {
+        year: entryPermitExpiryYear,
+        month: entryPermitExpiryMonth,
+        day: entryPermitExpiryDay,
+      } = getYearMonthDay(
+        getValue(singleEmployeeDetails, "profile.entryPermit.expiryDate")
+      );
+
+      // Set the entry permit expiry date
+      setEntryPermitExpiryDate({
+        year: entryPermitExpiryYear,
+        month: entryPermitExpiryMonth,
+        day: entryPermitExpiryDay,
+      });
+      const {
         year: passportIssueYear,
         month: passportIssueMonth,
         day: passportIssueDay,
@@ -281,7 +370,17 @@ const EditEmployee: React.FC = () => {
         month: passportIssueMonth,
         day: passportIssueDay,
       });
+      const {
+        year: joiningYear,
+        month: joiningMonth,
+        day: joiningDay,
+      } = getYearMonthDay(getValue(singleEmployeeDetails, "joiningDate"));
 
+      setJoiningDate({
+        year: joiningYear,
+        month: joiningMonth,
+        day: joiningDay,
+      });
       const {
         year: passportExpiryYear,
         month: passportExpiryMonth,
@@ -337,13 +436,15 @@ const EditEmployee: React.FC = () => {
         gender: singleEmployeeDetails.profile.gender || "",
         passportId: singleEmployeeDetails.profile.passportNumber || "",
         emiratesId: singleEmployeeDetails.profile.emirateId.idNumber || "",
-        visaId: singleEmployeeDetails.profile.visaId || "",
+        client: singleEmployeeDetails.profile.client || "",
+        entrypermitId: singleEmployeeDetails.profile.entrypermitId || "",
         basicSalary: singleEmployeeDetails.profile.basicSalary || 0,
         workingHours: singleEmployeeDetails.profile.workingHours || 0,
         workingDays: singleEmployeeDetails.profile.workingDays || 0,
         workType: getValue(singleEmployeeDetails, "profile.workType"),
         allowance: singleEmployeeDetails.profile.allowance || [],
         equipments: singleEmployeeDetails.profile.equipments || [],
+        entryPermitId: singleEmployeeDetails.profile.entryPermit.idNumber || "",
         passport: {
           issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
           expiryDate: `${passportExpiryDate.year}-${passportExpiryDate.month}-${passportExpiryDate.day}`,
@@ -351,6 +452,11 @@ const EditEmployee: React.FC = () => {
         emirateIdDetails: {
           issueDate: `${emiratesIssueDate.year}-${emiratesIssueDate.month}-${emiratesIssueDate.day}`,
           expiryDate: `${emiratesExpiryDate.year}-${emiratesExpiryDate.month}-${emiratesExpiryDate.day}`,
+        },
+        joiningDate: `${joiningDate.year}-${joiningDate.month}-${joiningDate.day}`,
+        entryPermit: {
+          issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
+          expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
         },
         passportNumber: getValue(
           singleEmployeeDetails,
@@ -386,6 +492,15 @@ const EditEmployee: React.FC = () => {
         getValue(singleEmployeeDetails, "profile.emirateId.documents", [])
       );
     }
+    if (
+      !checkIfEmpty(
+        getValue(singleEmployeeDetails, "profile.passport.documents", [])
+      )
+    ) {
+      setEntryPermitFiles(
+        getValue(singleEmployeeDetails, "profile.entryPermit.documents", [])
+      );
+    }
   }, [singleEmployeeDetails]);
 
   // Update employeeFormData when date states change
@@ -403,12 +518,20 @@ const EditEmployee: React.FC = () => {
         issueDate: `${emiratesIssueDate.year}-${emiratesIssueDate.month}-${emiratesIssueDate.day}`,
         expiryDate: `${emiratesExpiryDate.year}-${emiratesExpiryDate.month}-${emiratesExpiryDate.day}`,
       },
+      entryPermit: {
+        ...prevData.entryPermit,
+        issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
+        expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
+      },
+      joiningDate: `${joiningDate.year}-${joiningDate.month}-${joiningDate.day}`,
     }));
   }, [
     passportIssueDate,
     passportExpiryDate,
     emiratesIssueDate,
     emiratesExpiryDate,
+    entryPermitIssueDate,
+    entryPermitExpiryDate,
   ]);
 
   return (
@@ -439,12 +562,20 @@ const EditEmployee: React.FC = () => {
           passportExpiredDate={passportExpiryDate}
           emiratesIssuedDate={emiratesIssueDate}
           emiratesExpiredDate={emiratesExpiryDate}
+          entryPermitExpiryDate={entryPermitExpiryDate}
+          entryPermitIssueDate={entryPermitIssueDate}
+          onEntryPermitExpiryDateChange={handleEntryPermitExpiryDateChange}
+          onEntryPermitIssueDateChange={handleEntryPermitIssueDateChange}
+          entryPermitFiles={entryPermitFiles}
+          setEntryPermitFiles={setEntryPermitFiles}
         />
         <TabContent2
           handleChange={handleChange}
           employeeFormData={employeeFormData}
           isActive={isActive}
           setIsActive={setIsActive}
+          joiningDate={joiningDate}
+          onJoiningDateChange={handleJoiningDateChange}
         />
         <TabContent3
           handleChange={handleChange}
@@ -454,7 +585,7 @@ const EditEmployee: React.FC = () => {
           allowances={allowances}
           setAllowances={setAllowances}
         />
-        {/* <TabContent4
+        <TabContent4
           setSelectedImage={setSelectedImage}
           selectedImage={selectedImage}
           handleChange={handleChange}
@@ -472,7 +603,7 @@ const EditEmployee: React.FC = () => {
           passportExpiredDate={passportExpiryDate}
           emiratesIssuedDate={emiratesIssueDate}
           emiratesExpiredDate={emiratesExpiryDate}
-        /> */}
+        />
       </CustomTabs>
     </div>
   );

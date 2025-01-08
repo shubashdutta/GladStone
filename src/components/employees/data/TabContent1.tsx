@@ -23,6 +23,8 @@ interface Props {
   setSelectedFiles?: any;
   setEmiratesFiles?: any;
   emiratesFiles?: any;
+  entryPermitFiles?: any;
+  setEntryPermitFiles?: any;
   onPassportIssueDateChange: (date: {
     year: number;
     month: number;
@@ -43,10 +45,22 @@ interface Props {
     month: number;
     day: number;
   }) => void;
+  onEntryPermitIssueDateChange: (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => void;
+  onEntryPermitExpiryDateChange: (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => void;
   passportIssuedDate: { year: number; month: number; day: number };
   passportExpiredDate: { year: number; month: number; day: number };
   emiratesIssuedDate: { year: number; month: number; day: number };
   emiratesExpiredDate: { year: number; month: number; day: number };
+  entryPermitIssueDate: { year: number; month: number; day: number };
+  entryPermitExpiryDate: { year: number; month: number; day: number };
 }
 
 const TabContent1: React.FC<Props> = ({
@@ -56,16 +70,16 @@ const TabContent1: React.FC<Props> = ({
   employeeFormData,
   selectedFiles,
   setSelectedFiles,
-  emiratesFiles,
-  setEmiratesFiles,
+  entryPermitFiles,
+  setEntryPermitFiles,
   onPassportIssueDateChange,
   onPassportExpiryDateChange,
-  onEmiratesIssueDateChange,
-  onEmiratesExpiryDateChange,
+  onEntryPermitIssueDateChange,
+  onEntryPermitExpiryDateChange,
   passportIssuedDate,
   passportExpiredDate,
-  emiratesIssuedDate,
-  emiratesExpiredDate,
+  entryPermitIssueDate,
+  entryPermitExpiryDate,
 }) => {
   const methods = useForm();
   const { data: allCompanyData } = useGetAllCompany({ page: 1, limit: 100 });
@@ -195,7 +209,7 @@ const TabContent1: React.FC<Props> = ({
             </div>
 
             <div className="flex justify-between gap-5 ">
-              <div className="w-full">
+              <div className="w-1/2">
                 <InputTitle title="Gender" />
                 <CustomSelect
                   name="gender"
@@ -203,18 +217,6 @@ const TabContent1: React.FC<Props> = ({
                   options={options || []}
                   defaultValue={employeeFormData.gender || ""}
                   handleChange={(value) => handleChange("gender", value)}
-                  required
-                />
-              </div>
-
-              <div className="w-full">
-                <InputTitle title="Entry permit id" />
-                <CustomInputCheck
-                  type="text"
-                  name="visaId"
-                  placeHolder="Visa Id"
-                  defaultValue={employeeFormData.visaId || ""}
-                  onChange={(value) => handleChange("visaId", value)}
                   required
                 />
               </div>
@@ -273,7 +275,7 @@ const TabContent1: React.FC<Props> = ({
               </div>
 
               <div className="w-full flex flex-col gap-5">
-                <div className="w-full">
+                {/* <div className="w-full">
                   <InputTitle title="Emirates Id" />
                   <CustomInputCheck
                     type="text"
@@ -283,34 +285,44 @@ const TabContent1: React.FC<Props> = ({
                     onChange={(value) => handleChange("emiratesId", value)}
                     required
                   />
-                </div>
-
+                </div> */}
                 <div className="w-full">
-                  <InputTitle title="Emirates Issue Date" />
+                  <InputTitle title="Entry permit id" />
+                  <CustomInputCheck
+                    type="text"
+                    name="entryPermitId"
+                    placeHolder="Entry permit id"
+                    defaultValue={employeeFormData.entryPermitId || ""}
+                    onChange={(value) => handleChange("entryPermitId", value)}
+                    required
+                  />
+                </div>
+                <div className="w-full">
+                  <InputTitle title="Entry Permit Issue Date" />
                   <PassportExpiryDateChange
-                    initialYear={emiratesIssuedDate.year}
-                    initialMonth={emiratesIssuedDate.month}
-                    initialDay={emiratesIssuedDate.day}
-                    onPassportExpiryDateChange={onEmiratesIssueDateChange}
+                    initialYear={entryPermitIssueDate.year}
+                    initialMonth={entryPermitIssueDate.month}
+                    initialDay={entryPermitIssueDate.day}
+                    onPassportExpiryDateChange={onEntryPermitIssueDateChange}
                   />
                 </div>
 
                 <div className="w-full">
-                  <InputTitle title="Emirates Expiry Date" />
+                  <InputTitle title="Entry Permit Expiry Date" />
                   <PassportExpiryDateChange
-                    initialYear={emiratesExpiredDate.year}
-                    initialMonth={emiratesExpiredDate.month}
-                    initialDay={emiratesExpiredDate.day}
-                    onPassportExpiryDateChange={onEmiratesExpiryDateChange}
+                    initialYear={entryPermitExpiryDate.year}
+                    initialMonth={entryPermitExpiryDate.month}
+                    initialDay={entryPermitExpiryDate.day}
+                    onPassportExpiryDateChange={onEntryPermitExpiryDateChange}
                   />
                 </div>
 
                 <div className="w-full">
-                  <InputTitle title="Emirates Documents" />
+                  <InputTitle title="Entry Permit Documents" />
                   <div className="w-full">
                     <MultipleFile
-                      selectedFiles={emiratesFiles}
-                      setSelectedFiles={setEmiratesFiles}
+                      selectedFiles={entryPermitFiles}
+                      setSelectedFiles={setEntryPermitFiles}
                     />
                   </div>
                 </div>
