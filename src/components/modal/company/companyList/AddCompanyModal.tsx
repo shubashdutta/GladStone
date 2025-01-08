@@ -47,8 +47,8 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
       label: "self",
     },
     {
-      value: "others",
-      label: "others",
+      value: "vendor",
+      label: "vendor",
     },
   ];
 
