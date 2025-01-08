@@ -25,7 +25,9 @@ const WorkPlan = () => {
   const [selectedempid, setSelectedEmpId] = useState<string | null>(null);
   const [deleteAttendance, setDeleteAttendance] = useState(false); // to handle delete condition
   const [status, setStatus] = useState("");
-  const [dates, setDates] = useState("");
+  const date = new Date(currentDate);
+  const formattedDate = format(date, "yyyy-M-d");
+  const [dates, setDates] = useState(formattedDate);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedday, setSelectedDay] = useState<string | null>(null);
   // const [selectedWorkplan, setSelectedWorkplan] = useState<number | null>(null);

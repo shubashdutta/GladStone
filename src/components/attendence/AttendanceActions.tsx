@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { get } from "../../api/client";
 import { PERMISSION } from "../../config/permissions.config";
 import EmployeeActionTable from "../table/employees/EmployeeAttendanceActionTable";
+import { usePresentAllEmployee } from "../../hooks/attendance/attendance.hook";
 
 const AttendanceActions = () => {
   const [searchValue, setSearchValue] = useState("");
@@ -24,7 +25,7 @@ const AttendanceActions = () => {
       page: currentPage,
       refetchData,
     });
-
+  const { mutateAsync: markAllPresent } = usePresentAllEmployee();
   const fetchSearchedEmployees = async () => {
     const response = await get({
       url: `api/v1/employee/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
@@ -97,24 +98,21 @@ const AttendanceActions = () => {
   const filterData = exportData.filter((item: any) =>
     checkedBoxes.includes(item._id)
   );
+
   const handlePresentClick = () => {
+    markAllPresent();
     // Get the current date and time
-    const currentDate = new Date();
-    const checkIn = currentDate.toISOString();
-    const checkOut = new Date(
-      currentDate.getTime() + 7 * 60 * 60 * 1000
-    ).toISOString(); // assuming 7-hour workday
-
+    // const currentDate = new Date();
+    // const checkIn = currentDate.toISOString();
+    // const checkOut = new Date(
+    //   currentDate.getTime() + 7 * 60 * 60 * 1000
+    // ).toISOString(); // assuming 7-hour workday
     // Create an array of check-in objects for each employeeId in checkedBoxes
-    const checkInData = checkedBoxes.map((employeeId) => ({
-      checkIn,
-      checkOut,
-      employeeId,
-    }));
-
-    // Log the check-in data for debugging or send it to the server
-    console.log("Present Clicked. Check-in Data:", checkInData);
-
+    // const checkInData = checkedBoxes.map((employeeId) => ({
+    //   checkIn,
+    //   checkOut,
+    //   employeeId,
+    // }));
     // Optionally, you could perform additional operations, like sending this data to an API.
   };
 
