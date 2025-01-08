@@ -58,6 +58,7 @@ const UpdateWorkstationModal: React.FC<UpdateWorkstationModalProps> = ({
     try {
       const resData = {
         name: data.name,
+        client: data.client,
         location: data.location,
       };
       const response = await updateClient({ body: resData, id: id });
@@ -123,6 +124,7 @@ const UpdateWorkstationModal: React.FC<UpdateWorkstationModalProps> = ({
                           options={clientOptions || []}
                           name="client"
                           placeHolder={"Select Client"}
+                          defaultValue={getValue(details, "client")}
                         />
                       </div>
                       <div className="w-full">

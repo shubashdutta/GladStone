@@ -219,7 +219,7 @@ const WorkStation = () => {
       />
       <UpdateWorkstationModal
         allClientsData={allClientsData}
-        visible={updateModal}
+        visible={updateModal} 
         onClose={onCloseClick}
         setVisible={setUpdateModal}
         title={"Update WorkStation"}

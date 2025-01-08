@@ -59,6 +59,7 @@ const AddWorkstationModal: React.FC<AddWorkstationModalProps> = ({
     try {
       const resData = {
         name: data.name,
+        client: data.client,
         location: data.location,
       };
       const response = await addWorkstation(resData);
