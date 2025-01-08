@@ -34,6 +34,12 @@ const EmployeeListTable: React.FC<WorkstationProps> = ({
           <td className="text-sm text-start p-5">{getValue(item, "name")}</td>
           <td className="text-sm  p-5">{getValue(item, "contact")}</td>
           <td className="text-sm  p-5">{getValue(item, "email")}</td>
+          <td className="text-sm  p-5">
+            {getValue(item, "passport.idNumber")}
+          </td>
+          <td className="text-sm  p-5">
+            {getValue(item, "emirateId.idNumber")}
+          </td>
           <td className="text-sm  p-5">{getValue(item, "nationality")}</td>
           <td className="text-sm  p-5">{getValue(item, "gender")}</td>
         </tr>

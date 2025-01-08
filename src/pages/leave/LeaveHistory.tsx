@@ -27,8 +27,6 @@ const LeaveHistory = () => {
       refetchData,
     });
 
-    console.log({leaveRequestData})
-
   const fetchSearchedLeaveRequests = async () => {
     const response = await get({
       url: `api/v1/leave/request/approved-rejected/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
@@ -65,8 +63,13 @@ const LeaveHistory = () => {
   }, [searchQuery]);
 
   const Header: TableHeader[] = [
-    { title: "LEAVE TYPE" },
+    { title: "EMPLOYEE NAME" },
     { title: "DURATION" },
+    { title: "START DATE" },
+    { title: "END DATE" },
+    { title: "LEAVE TYPE" },
+    { title: "REASON" },
+    { title: "SUBSITUTE" },
     // { title: "IS PAID LEAVE" },
     { title: "STATUS" },
   ];
@@ -95,6 +98,7 @@ const LeaveHistory = () => {
     { name: "Leave Request", path: `${PATH.leaveRequest}` },
     { name: "leave History", path: `${PATH.leaveHistory}` },
     { name: "Manage Leave", path: `${PATH.manageLeave}` },
+    { name: "Leave Employee List", path: `${PATH.leaveEmployeelist}` },
   ];
 
   return (

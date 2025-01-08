@@ -13,10 +13,11 @@ const WorkstationEmployeeDetails = () => {
 
   const fields = [
     { label: "Name", key: "name" },
-    { label: "Contact", key: "contact" },
     { label: "Email", key: "email" },
     { label: "Nationality", key: "nationality" },
     { label: "Gender", key: "gender" },
+    { label: "passport no", key: "passport.idNumber" },
+    { label: "emirate id", key: "emirateId.idNumber" },
     { label: "Workstation Name", key: "workstationName" },
     { label: "Total Employees", key: "totalEmployees" },
   ];
@@ -41,6 +42,8 @@ const WorkstationEmployeeDetails = () => {
     { title: "NAME" },
     { title: "CONTACTNO" },
     { title: "EMAIL" },
+    { title: "PASSPORT NO." },
+    { title: "EMIRATE ID" },
     { title: "NATIONALITY" },
     { title: "GENDER" },
   ];
@@ -58,12 +61,11 @@ const WorkstationEmployeeDetails = () => {
       if (!item?.employees || !Array.isArray(item.employees)) return []; // Safeguard
       return item.employees.map((emp: any) => ({
         ...emp,
-        workstationName: item?.workStationDetails?.name || "Unknown", // Default value
+        workstationName: item?.workStationDetails?.name || "Unknown",
+        totalEmployees: item?.totalEmployees || "Unknown", // Default value
       }));
     })
     .flat();
-
-  console.log("Updated Data:", updated);
 
   const filterData = updated?.filter((item: any) => {
     if (!item?._id) {
@@ -73,7 +75,6 @@ const WorkstationEmployeeDetails = () => {
     return checkedBoxes.includes(item._id);
   });
 
-  console.log("Filtered Data:", filterData);
   return (
     <>
       <CustomPaginationTab pages={pages} />

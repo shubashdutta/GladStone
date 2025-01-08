@@ -33,6 +33,7 @@ const PATH = {
 
   legalprocess: "/legalprocess",
   visa: "/Visa",
+  visaApprove: "/visaApprove",
   workPermit: "/workPermit",
   medicalApproval: "/medicalApproval",
   medicalInsurance: "/medicalInsurance",
@@ -67,6 +68,7 @@ const PATH = {
   leaveHistory: "/leaveHistory",
   leaveRequest: "/leaveRequest",
   manageLeave: "/manageLeave",
+  leaveEmployeelist: "/leaveEmployeelist",
 
   dashboardtables: "/dashboard/tabledetails",
   employeedetail: "/employee/details",
@@ -78,5 +80,6 @@ const PATH = {
   workstationEmployee: "/workstationemployee",
   passwordBank: "/passwordBank",
   companyBranch: "/companyBranch",
+  clientEmployee: "/clientEmployee",
 };
 export default PATH;

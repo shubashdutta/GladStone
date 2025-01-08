@@ -10,6 +10,7 @@ import { getValue } from "../../utils/object";
 import { useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
 import { checkIfEmpty } from "../../utils/validation";
+import TabContent4 from "../../components/employees/data/TabContent4";
 
 type FormDataValue = string | number | boolean;
 
@@ -17,6 +18,22 @@ const AddEmployee: React.FC = () => {
   const [passportFiles, setPassportFiles] = useState<File[]>([]);
   const [emiratesFiles, setEmiratesFiles] = useState<File[]>([]);
   const navigate = useNavigate();
+  const [entryPermitFiles, setEntryPermitFiles] = useState<File[]>([]);
+  const [joiningDate, setJoiningDate] = useState({
+    year: 2024,
+    month: 7,
+    day: 29,
+  });
+  const [entryPermitIssueDate, setEntryPermitIssueDate] = useState({
+    year: 2024,
+    month: 7,
+    day: 29,
+  });
+  const [entryPermitExpiryDate, setEntryPermitExpiryDate] = useState({
+    year: 2024,
+    month: 7,
+    day: 29,
+  });
 
   const [passportIssueDate, setPassportIssueDate] = useState<{
     year: number;
@@ -71,6 +88,9 @@ const AddEmployee: React.FC = () => {
     gender: "",
     passportId: "",
     emiratesId: "",
+    client: "",
+    entryPermitId: "",
+
     passport: {
       issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
       expiryDate: `${passportExpiryDate.year}-${passportExpiryDate.month}-${passportExpiryDate.day}`,
@@ -80,6 +100,12 @@ const AddEmployee: React.FC = () => {
       issueDate: `${emiratesIssueDate.year}-${emiratesIssueDate.month}-${emiratesIssueDate.day}`,
       expiryDate: `${emiratesExpiryDate.year}-${emiratesExpiryDate.month}-${emiratesExpiryDate.day}`,
     },
+    entryPermit: {
+      issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
+      expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
+    },
+    joiningDate: `${joiningDate.year}-${joiningDate.month}-${joiningDate.day}`,
+
     basicSalary: 0,
     workingHours: 0,
     workingDays: 0,
@@ -87,7 +113,28 @@ const AddEmployee: React.FC = () => {
     allowance: [],
     equipments: [],
   });
+  const handleJoiningDateChange = (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => {
+    setJoiningDate(date);
+  };
+  const handleEntryPermitIssueDateChange = (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => {
+    setEntryPermitIssueDate(date);
+  };
 
+  const handleEntryPermitExpiryDateChange = (date: {
+    year: number;
+    month: number;
+    day: number;
+  }) => {
+    setEntryPermitExpiryDate(date);
+  };
   const handlePassportIssueDateChange = (date: {
     year: number;
     month: number;
@@ -125,9 +172,9 @@ const AddEmployee: React.FC = () => {
     { title: string; amount: string }[]
   >([]);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
-  const tabs = [{ label: "1" }, { label: "2" }, { label: "3" }];
+  const tabs = [{ label: "1" }, { label: "2" }, { label: "3" }, { label: "4" }];
   const [currentTabIndex, setCurrentTabIndex] = useState(0);
-
+  const [isActive, setIsActive] = useState(false);
   const { mutateAsync: addEmployee, isPending } = useAddEmployee();
 
   const { data: allCompanyData } = useGetAllCompany({ page: 1, limit: 100 });
@@ -253,10 +300,20 @@ const AddEmployee: React.FC = () => {
           passportExpiredDate={passportExpiryDate}
           emiratesIssuedDate={emiratesIssueDate}
           emiratesExpiredDate={emiratesExpiryDate}
+          entryPermitExpiryDate={entryPermitExpiryDate}
+          entryPermitIssueDate={entryPermitIssueDate}
+          onEntryPermitExpiryDateChange={handleEntryPermitExpiryDateChange}
+          onEntryPermitIssueDateChange={handleEntryPermitIssueDateChange}
+          entryPermitFiles={entryPermitFiles}
+          setEntryPermitFiles={setEntryPermitFiles}
         />
         <TabContent2
           handleChange={handleChange}
           employeeFormData={employeeFormData}
+          isActive={isActive}
+          setIsActive={setIsActive}
+          joiningDate={joiningDate}
+          onJoiningDateChange={handleJoiningDateChange}
         />
         <TabContent3
           handleChange={handleChange}
@@ -265,6 +322,25 @@ const AddEmployee: React.FC = () => {
           setHighlights={setHighlights}
           allowances={allowances}
           setAllowances={setAllowances}
+        />
+        <TabContent4
+          setSelectedImage={setSelectedImage}
+          selectedImage={selectedImage}
+          handleChange={handleChange}
+          employeeFormData={employeeFormData}
+          storeCompany={storeCompany}
+          selectedFiles={passportFiles}
+          setSelectedFiles={setPassportFiles}
+          setEmiratesFiles={setEmiratesFiles}
+          emiratesFiles={emiratesFiles}
+          onPassportIssueDateChange={handlePassportIssueDateChange}
+          onPassportExpiryDateChange={handlePassportExpiryDateChange}
+          onEmiratesIssueDateChange={handleEmiratesIssueDateChange}
+          onEmiratesExpiryDateChange={handleEmiratesExpiryDateChange}
+          passportIssuedDate={passportIssueDate}
+          passportExpiredDate={passportExpiryDate}
+          emiratesIssuedDate={emiratesIssueDate}
+          emiratesExpiredDate={emiratesExpiryDate}
         />
       </CustomTabs>
     </div>

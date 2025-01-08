@@ -127,7 +127,7 @@ export const SIDE_BAR_ITEMS = [
     permissions: [PERMISSION.MANAGE_ROLE, PERMISSION.VIEW_ROLE],
   },
   {
-    title: "Staff",
+    title: "Staff / Permissions",
     icon: <BsFillPeopleFill className="text-2xl text-[#dde5f6]" />,
     link: PATH.staff,
     permissions: [PERMISSION.MANAGE_STAFF, PERMISSION.VIEW_STAFF],

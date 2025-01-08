@@ -4,6 +4,8 @@ import { RiDeleteBin6Line } from "react-icons/ri";
 import { getValue } from "../../../utils/object";
 import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
+import PATH from "../../../constants/path";
+import { Link } from "react-router-dom";
 
 interface Props {
   data: any[];
@@ -47,9 +49,12 @@ const ClientTable: React.FC<Props> = ({
             <td className="font-medium text-sm text-start p-5 ">
               {getValue(item, "clientName")}
             </td>
-            <td className="text-sm text-start p-5">
-              {getValue(item, "suppliedManPower")}
-            </td>
+            <Link to={`${PATH.clientEmployee}/${item._id}`}>
+              <td className="text-sm text-start p-5">
+                {getValue(item, "suppliedManPower")}
+              </td>
+            </Link>
+
             <td className="text-sm text-start p-5">
               {getValue(item, "payRate")}
             </td>

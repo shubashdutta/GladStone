@@ -42,7 +42,13 @@ const CompanyTable: React.FC<CompanyProps> = ({
             )}
             <td className="text-sm text-start p-5">{index + 1}</td>
             <td className="p-5">
-              <div className="flex justify-start items-center gap-2 ">
+              <div
+                className="flex justify-start items-center gap-2  cursor-pointer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onView(getValue(item, "_id"));
+                }}
+              >
                 <img
                   src={getValue(item, "logo")}
                   alt=""

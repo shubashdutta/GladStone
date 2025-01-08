@@ -6,6 +6,7 @@ import { getValue } from "../utils/object";
 const WORKSTATION_QUERY = {
   workstation: "workstation",
   workstationemployee: "workstationemployee",
+  workstationclient: "workstationclient",
 };
 
 export const useGetAllWorkstation = ({
@@ -97,3 +98,22 @@ export const useDeleteWorkstation = () =>
       return response;
     },
   });
+
+export const useGetAllWorkstationWithClient = ({
+  page = 1,
+  limit = 100,
+  filter = null as string | null,
+}) => {
+  return useQuery({
+    queryKey: [WORKSTATION_QUERY.workstationclient],
+    queryFn: () => {
+      const filterQuery = filter ? `{"client":"${filter}"}` : "";
+
+      const url = `api/v1/workstation/employee-count?limit=${limit}&page=${page}${
+        filterQuery ? `&filter=${encodeURIComponent(filterQuery)}` : ""
+      }`;
+
+      return get({ url });
+    },
+  });
+};

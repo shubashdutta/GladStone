@@ -6,6 +6,8 @@ import { getValue } from "../utils/object";
 export const EMPLOYEE_QUERY = {
   employee: "employee",
   calender: "calender",
+  employeeStatus: "employeeStatus",
+  workstation: "workstation",
 };
 
 export const useGetAllEmployee = ({
@@ -78,3 +80,29 @@ export const useDeleteEmployee = () =>
       return response;
     },
   });
+
+export const useGetEmployeeDetaisStatus = (status: boolean) => {
+  return useQuery({
+    queryKey: [EMPLOYEE_QUERY.employeeStatus, status],
+    queryFn: () =>
+      get({
+        url: `api/v1/employee/based-on-status?isActive=${status}`,
+      }),
+    refetchOnWindowFocus: false,
+    staleTime: 5000,
+    retry: 3,
+  });
+};
+
+export const useGetEmployeeBasedOnWorkstation = (workstation: boolean) => {
+  return useQuery({
+    queryKey: [EMPLOYEE_QUERY.workstation],
+    queryFn: () =>
+      get({
+        url: `api/v1/employee/based-on-workstation?workStation=${workstation}`,
+      }),
+    refetchOnWindowFocus: false,
+    staleTime: 5000,
+    retry: 3,
+  });
+};

@@ -32,15 +32,26 @@ const LeaveHistoryTable: React.FC<Props> = ({
               </td>
             )}
             <td className="text-sm text-start p-5">{index + 1}</td>
-            <td className="p-5">{getValue(item, "leaveType.type")}</td>
+            <td className="p-5">{getValue(item, "leaveType.EMPLOYEENAME")}</td>
             <td className="text-sm text-start p-5">
               {getValue(item, "duration")}
             </td>
+            <td className="p-5">{getValue(item, "leaveType.STARTDATE")}</td>
+            <td className="p-5">{getValue(item, "leaveType.enddate")}</td>
 
             {/* <td className="text-sm text-start p-5">
               {getValue(item, "isPaidLeave") ? "Yes" : "No"}
             </td> */}
 
+            <td className="text-sm text-start p-5">
+              {getValue(item, "leaveType.type")}
+            </td>
+            <td className="text-sm text-start p-5">
+              {getValue(item, "reson")}
+            </td>
+            <td className="text-sm text-start p-5">
+              {getValue(item, "substitute.name")}
+            </td>
             <td className="text-sm text-start p-5">
               {getValue(item, "status")}
             </td>

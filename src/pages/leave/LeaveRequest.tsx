@@ -185,6 +185,7 @@ const LeaveRequest = () => {
     { name: "Leave Request", path: `${PATH.leaveRequest}` },
     { name: "leave History", path: `${PATH.leaveHistory}` },
     { name: "Manage Leave", path: `${PATH.manageLeave}` },
+    { name: "Leave Employee List", path: `${PATH.leaveEmployeelist}` },
   ];
 
   return (

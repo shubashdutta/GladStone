@@ -2,7 +2,12 @@ import { FaPlus } from "react-icons/fa";
 import Button from "../custom/Custombutton";
 import { LuUpload } from "react-icons/lu";
 import PermissionWrapper from "../../layout/PermissionWrapper";
-import { CSVLink } from "react-csv";
+import { useGetAllWorkstationWithClient } from "../../hooks/workstation.hook";
+import AttendanceDurationModal from "../modal/attendance/AttendanceDurationModal";
+import { useEffect, useState } from "react";
+import useExportToExcel from "../../hooks/export/useExport";
+import { useGetAllClient } from "../../hooks/client.hook";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 interface CommonFilterProps {
   buttonName?: string;
@@ -23,6 +28,11 @@ interface CommonFilterProps {
   headers?: any[];
   showCSV?: boolean;
   fileName?: string;
+  onPresentClick?: () => void;
+  onAbsentClick?: () => void;
+  onOffClick?: () => void;
+  showWorkstation?: boolean;
+  showDuration?: boolean;
 }
 
 const CommonFilter: React.FC<CommonFilterProps> = ({
@@ -43,22 +53,89 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
   updated,
   headers,
   showCSV,
-  fileName,
+  fileName = "gladstone",
+  onPresentClick,
+
+  showDuration,
+  showWorkstation = true,
 }) => {
+  const {
+    globalClient,
+    globalWorkstation,
+    setGlobalClient,
+    setGlobalWorkstation,
+  } = useAuthContext();
+
+  const { data: allClient } = useGetAllClient({
+    limit: 100,
+    page: 1,
+  });
+  const { data: allWorkStationData, refetch: refetchWorkstation } =
+    useGetAllWorkstationWithClient({
+      limit: 100,
+      page: 1,
+      filter: globalClient,
+    });
+  const { exportToExcel } = useExportToExcel();
+
+  const [visible, setVisible] = useState(false);
+
+  const onClose = () => setVisible(false);
+  const handleModalOpen = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    setVisible(true);
+  };
+  const clientData = (allClient?.clients?.results || []).map(
+    (clients: any) => ({
+      label: clients?.clientName,
+      value: clients?._id,
+    })
+  );
+  const workstationData = (
+    allWorkStationData?.workstations?.results || []
+  )?.map((work: any) => ({
+    label: work?.name,
+    value: work?._id,
+  }));
+
+  useEffect(() => {
+    refetchWorkstation();
+  }, [globalClient, refetchWorkstation]);
+  const handlExport = () => {
+    exportToExcel({
+      headers,
+      data: updated,
+      fileName: fileName || "gladstone",
+      companyDetails: {
+        name: "Gladstone",
+        address: "Dubai,UAE",
+        branch: "Dubai",
+      },
+    });
+  };
+
   return (
-    <div className="w-full overflow-x-auto bg-tableColor rounded-t-xl">
+    <div
+      className="w-full overflow-x-auto bg-tableColor rounded-t-xl"
+      style={{
+        scrollbarWidth: "thin",
+      }}
+    >
       <div className=" px-5 py-5 flex md:justify-between gap-10 ">
         <div className="flex  space-x-5">
           {showCSV && (
-            <CSVLink
-              data={updated}
-              headers={headers}
-              filename={fileName || "gladstone.csv"}
+            // <CSVLink
+            //   data={updated}
+            //   headers={headers}
+            //   filename={fileName || "gladstone.csv"}
+            // >
+            <div
+              className="bg-white border border-[#bfc2c8] px-3 py-2 rounded-lg mt-1"
+              onClick={handlExport}
             >
-              <div className="bg-white border border-[#bfc2c8] px-3 py-2 rounded-lg mt-1">
-                <LuUpload className="text-2xl text-secondaryText " />
-              </div>
-            </CSVLink>
+              <LuUpload className="text-2xl text-secondaryText " />
+            </div>
+            // </CSVLink>
           )}
           {showExportButton && (
             <Button
@@ -91,7 +168,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
               <label htmlFor="users-search" className="sr-only">
                 Search
               </label>
-              <div className="relative mt-1 lg:w-64 xl:w-96">
+              <div className="relative mt-1 lg:w-64 xl:w-80">
                 <input
                   type="text"
                   name="email"
@@ -107,6 +184,74 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
                 />
               </div>
             </form>
+          )}
+          {showWorkstation && (
+            <>
+              <div className="flex items-center">
+                <select
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-2.5"
+                  defaultValue={globalClient}
+                  style={{
+                    textOverflow: "ellipsis",
+                    overflow: "hidden",
+                    whiteSpace: "nowrap",
+                  }}
+                  onChange={(e) => {
+                    setGlobalClient(e.target.value);
+                  }}
+                >
+                  <option value="" disabled>
+                    select Client{" "}
+                  </option>
+                  {clientData.map((clients: any) => (
+                    <option
+                      key={clients.value}
+                      value={clients.value}
+                      style={{
+                        textOverflow: "ellipsis",
+                        overflow: "hidden",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {clients.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {globalClient?.length > 0 && (
+                <div className="flex items-center">
+                  <select
+                    className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-2.5"
+                    defaultValue={globalWorkstation}
+                    style={{
+                      textOverflow: "ellipsis",
+                      overflow: "hidden",
+                      whiteSpace: "nowrap",
+                    }}
+                    onChange={(e) => {
+                      setGlobalWorkstation(e.target.value);
+                    }}
+                  >
+                    <option value="" disabled>
+                      Select a workstation
+                    </option>
+                    {workstationData?.map((workstation: any) => (
+                      <option
+                        key={workstation.value}
+                        value={workstation.value}
+                        style={{
+                          textOverflow: "ellipsis",
+                          overflow: "hidden",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {workstation.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </>
           )}
         </div>
         <div className="flex gap-5">
@@ -136,58 +281,45 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
             )}
           </PermissionWrapper>
         </div>
-
         {showRadioButton && (
-          <div className="flex gap-5 items-center">
-            <label className="flex ">
-              <input
-                type="radio"
-                name="options"
-                value="option1"
-                className=""
-                /* checked={selectedOption === 'option1'}
-          onChange={handleOptionChange} */
+          <PermissionWrapper permissions={permissions || []}>
+            <div className="flex gap-3 justify-end items-center">
+              <Button
+                title="Present"
+                type="button"
+                styles="bg-green-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 h-8"
+                onClick={onPresentClick} // Trigger Present Function
               />
-              <span className="text-sm pl-1">All</span>
-            </label>
-            <br />
-            <label className="flex">
-              <input
-                type="radio"
-                name="options"
-                value="option2"
-                className="text-sm px-5"
-                /*   checked={selectedOption === 'option2'}
-          onChange={handleOptionChange} */
+              {/* <Button
+                title="Absent"
+                type="button"
+                styles="bg-red-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 "
+                onClick={onAbsentClick} // Trigger Absent Function
               />
-              <span className="text-sm pl-1">Present</span>
-            </label>
-            <br />
-            <label className="flex">
-              <input
-                type="radio"
-                name="options"
-                value="option3"
-                className="text-sm px-5"
-                /*  checked={selectedOption === 'option3'}
-          onChange={handleOptionChange} */
-              />
-              <span className="text-sm pl-1">Half Day</span>
-            </label>
-            <label className="flex">
-              <input
-                type="radio"
-                name="options"
-                value="option3"
-                className="text-sm px-5"
-                /*  checked={selectedOption === 'option3'}
-          onChange={handleOptionChange} */
-              />
-              <span className="text-sm pl-1">Absent</span>
-            </label>
-          </div>
+              <Button
+                title="Off"
+                type="button"
+                styles="bg-yellow-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 "
+                onClick={onOffClick} // Trigger Off Function
+              /> */}
+            </div>
+          </PermissionWrapper>
+        )}
+        {/* date picker for start date and end date */}
+        {showDuration && (
+          <Button
+            title="Duration"
+            onClick={(e) => handleModalOpen(e)}
+            type="button"
+            styles="bg-primary text-white px-3 py-3 rounded-xl flex items-center gap-2 text-sm"
+          />
         )}
       </div>
+      <AttendanceDurationModal
+        onClose={onClose}
+        setVisible={setVisible}
+        visible={visible}
+      />
     </div>
   );
 };

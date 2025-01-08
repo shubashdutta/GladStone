@@ -128,3 +128,20 @@ export const useDeleteLeaveRequest = () =>
       showErrorMessage(getValue(error, "message"));
     },
   });
+export const usePresentAllEmployee = () =>
+  useMutation({
+    mutationFn: () =>
+      postWithToken({
+        url: "api/v1/attendance/mark-all-employees-present",
+      }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [ATTENDANCE_QUERY.employee],
+      });
+      showSuccessMessage("Successfully Marked Present");
+      return response;
+    },
+    onError: (error) => {
+      showErrorMessage(getValue(error, "message"));
+    },
+  });

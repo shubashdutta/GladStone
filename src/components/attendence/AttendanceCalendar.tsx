@@ -5,11 +5,11 @@ import { PERMISSION } from "../../config/permissions.config";
 import { debounceApi } from "../../utils/debounce";
 import CommonFilter from "../filter/CommonFilter";
 import Pagination from "../pagination/CustomPagination";
-import PopupAttendance from "./PopupAttendance";
+import PopupAttendance from "../modal/attendance/PopupAttendance";
 import { useCalendar } from "../../hooks/useCalender";
 import { format, subMonths, addMonths } from "date-fns";
 import { useGetAllEmployeeAttendanceCalender } from "../../hooks/attendance/attendance.hook";
-import PopupDeleteAttendance from "./PopupDeleteAttendance";
+import PopupDeleteAttendance from "../modal/attendance/PopupDeleteAttendance";
 
 const WorkPlan = () => {
   const [masterChecked, setMasterChecked] = useState(false);
@@ -25,7 +25,9 @@ const WorkPlan = () => {
   const [selectedempid, setSelectedEmpId] = useState<string | null>(null);
   const [deleteAttendance, setDeleteAttendance] = useState(false); // to handle delete condition
   const [status, setStatus] = useState("");
-  const [dates, setDates] = useState("");
+  const date = new Date(currentDate);
+  const formattedDate = format(date, "yyyy-M-d");
+  const [dates, setDates] = useState(formattedDate);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedday, setSelectedDay] = useState<string | null>(null);
   // const [selectedWorkplan, setSelectedWorkplan] = useState<number | null>(null);
@@ -188,6 +190,7 @@ const WorkPlan = () => {
             // onExportButton={onExport}
             searchPlaceHolder={"Search ..."}
             onSearchChange={onSearchChange}
+            showDuration={true}
             permissions={[
               PERMISSION.MANAGE_ATTENDANCE,
               PERMISSION.CREATE_ATTENDANCE,

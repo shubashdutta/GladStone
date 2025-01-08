@@ -21,6 +21,7 @@ import PATH from "../../constants/path";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 
 const Visa = () => {
   const [id, setId] = useState<string>("");
@@ -153,9 +154,15 @@ const Visa = () => {
     const currentPage = data.selected + 1;
     setCurrentPage(currentPage);
   };
+  const pages = [
+    { name: "Visa", path: `${PATH.visa}` },
+    { name: "Visa Approved", path: `${PATH.visaApprove}` },
+  ];
 
   return (
     <>
+      <CustomPaginationTab pages={pages} />
+
       <div className="px-8">
         <Heading heading={"Visa"} />
         <CommonFilter

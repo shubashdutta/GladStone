@@ -9,22 +9,19 @@ interface Props {
   data: any;
 }
 const VisaCompliance: React.FC<Props> = ({ data }) => {
-  const handleDownload = async (link: string, fileName: string) => {
-    try {
-      const response = await fetch(link);
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.setAttribute("download", fileName);
-      document.body.appendChild(anchor);
-      anchor.click();
-      document.body.removeChild(anchor);
-      window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error("Download failed", error);
-    }
-  };
+  // const handleDownload = async (link: string, fileName: string) => {
+  //   try {
+  //     const anchor = document.createElement("a");
+  //     anchor.href = link;
+  //     anchor.setAttribute("download", fileName);
+  //     document.body.appendChild(anchor);
+  //     anchor.click();
+  //     document.body.removeChild(anchor);
+  //     window.URL.revokeObjectURL(link);
+  //   } catch (error) {
+  //     console.error("Download failed", error);
+  //   }
+  // };
 
   return (
     <>
@@ -56,15 +53,13 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 </span>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <FaFileDownload
-                  className="text-primary w-10 h-auto"
-                  onClick={() =>
-                    handleDownload(
-                      getValue(data, "profile.passport.documents[0]"),
-                      "file.pdf"
-                    )
-                  }
-                />
+                <a
+                  download={"passport"}
+                  target="_blank"
+                  href={getValue(data, "profile.passport.documents[0]")}
+                >
+                  <FaFileDownload className="text-primary w-10 h-auto" />
+                </a>
               </div>
             </div>
           </div>
@@ -90,7 +85,13 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 </span>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <FaFileDownload className="text-primary w-10 h-auto" />
+                <a
+                  download={"passport"}
+                  target="_blank"
+                  href={getValue(data, "legalDocs.medicalDocs.documents[0]")}
+                >
+                  <FaFileDownload className="text-primary w-10 h-auto" />
+                </a>
               </div>
             </div>
           </div>
@@ -117,7 +118,13 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 </span>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <FaFileDownload className="text-primary w-10 h-auto" />
+                <a
+                  download={"passport"}
+                  target="_blank"
+                  href={getValue(data, "legalDocs.visaDocs.documents[0]")}
+                >
+                  <FaFileDownload className="text-primary w-10 h-auto" />
+                </a>
               </div>
             </div>
           </div>
@@ -147,7 +154,13 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 </span>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <FaFileDownload className="text-primary w-10 h-auto" />
+                <a
+                  download={"passport"}
+                  target="_blank"
+                  href={getValue(data, "legal.medicalInsurance.documents[0]")}
+                >
+                  <FaFileDownload className="text-primary w-10 h-auto" />
+                </a>
               </div>
             </div>
           </div>
@@ -189,7 +202,13 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 </span>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <FaFileDownload className="text-primary w-10 h-auto" />
+                <a
+                  download={"passport"}
+                  target="_blank"
+                  href={getValue(data, "legalDocs.workPermit.documents[0]")}
+                >
+                  <FaFileDownload className="text-primary w-10 h-auto" />
+                </a>
               </div>
             </div>
           </div>
@@ -227,15 +246,13 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 </span>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <FaFileDownload
-                  className="text-primary w-10 h-auto"
-                  onClick={() =>
-                    handleDownload(
-                      getValue(data, "profile.passport.documents[0]"),
-                      "Emirates ID"
-                    )
-                  }
-                />{" "}
+                <a
+                  download={"passport"}
+                  target="_blank"
+                  href={getValue(data, "profile.emirateId.documents[0]")}
+                >
+                  <FaFileDownload className="text-primary w-10 h-auto" />{" "}
+                </a>
               </div>
             </div>
           </div>

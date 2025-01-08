@@ -66,6 +66,9 @@ import ChangePassword from "../pages/settings/ChangePassword";
 import ChangePasswordAccount from "../pages/settings/ChangePasswordAccount";
 import PasswordBank from "../pages/passwordBank/PasswordBank";
 import WorkstationEmployeeDetails from "../components/table/resources/WorkstationEmployeeDetails";
+import LeaveEmployeeList from "../pages/leave/LeaveEmployeeList";
+import VisaApproved from "../pages/legalprocess/VisaApproved";
+import ClientEmployee from "../pages/company/ClientEmployee";
 // import ManualSalary from "../pages/payroll/AddManualSalary";
 
 const Layout = () => {
@@ -182,6 +185,7 @@ const Layout = () => {
                 <Route path={PATH.staff} element={<Staff />} />
                 <Route path={PATH.others} element={<Others />} />
                 <Route path={PATH.visa} element={<Visa />} />
+                <Route path={PATH.visaApprove} element={<VisaApproved />} />
                 <Route
                   path={PATH.medicalApproval}
                   element={<MedicalApproval />}
@@ -214,6 +218,10 @@ const Layout = () => {
                 <Route path={PATH.leaveHistory} element={<LeaveHistory />} />
                 <Route path={PATH.manageLeave} element={<ManageLeave />} />
                 <Route
+                  path={PATH.leaveEmployeelist}
+                  element={<LeaveEmployeeList />}
+                />
+                <Route
                   path={`${PATH.leaverequestdetails}/:id`}
                   element={<LeaveRequestDetails />}
                 />
@@ -243,6 +251,10 @@ const Layout = () => {
                 <Route
                   path={PATH.changePasswordAccount}
                   element={<ChangePasswordAccount />}
+                />
+                <Route
+                  path={`${PATH.clientEmployee}/:id`}
+                  element={<ClientEmployee />}
                 />
               </Routes>
             </Main>
