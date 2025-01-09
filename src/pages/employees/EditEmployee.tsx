@@ -130,8 +130,8 @@ const EditEmployee: React.FC = () => {
     allowance: [],
     equipments: [],
     entryPermit: {
-      issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
-      expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
+      issueDate: `${entryPermitIssueDate?.year}-${entryPermitIssueDate?.month}-${entryPermitIssueDate?.day}`,
+      expiryDate: `${entryPermitExpiryDate?.year}-${entryPermitExpiryDate?.month}-${entryPermitExpiryDate?.day}`,
     },
     passport: {
       issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
@@ -444,7 +444,8 @@ const EditEmployee: React.FC = () => {
         workType: getValue(singleEmployeeDetails, "profile.workType"),
         allowance: singleEmployeeDetails.profile.allowance || [],
         equipments: singleEmployeeDetails.profile.equipments || [],
-        entryPermitId: singleEmployeeDetails.profile.entryPermit.idNumber || "",
+        entryPermitId:
+          singleEmployeeDetails?.profile?.entryPermit?.idNumber || "",
         passport: {
           issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
           expiryDate: `${passportExpiryDate.year}-${passportExpiryDate.month}-${passportExpiryDate.day}`,
