@@ -208,7 +208,8 @@ const AddEmployee: React.FC = () => {
         formData.append("contact", employeeFormData.contact);
         formData.append("nationality", employeeFormData.nationality);
         formData.append("gender", employeeFormData.gender);
-        formData.append("visaId", employeeFormData.visaId);
+        formData.append("client", employeeFormData.client);
+
         formData.append(
           "basicSalary",
           Number(employeeFormData.basicSalary).toString()
@@ -222,6 +223,14 @@ const AddEmployee: React.FC = () => {
           Number(employeeFormData.workingDays).toString()
         );
         formData.append("workType", employeeFormData.workType);
+        formData.append("joiningDate", employeeFormData.joiningDate);
+
+        const entryPermitData = {
+          issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
+          expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
+          idNumber: employeeFormData.entryPermitId,
+        };
+        formData.append("entryPermit", JSON.stringify(entryPermitData));
 
         const passportData = {
           issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
@@ -237,7 +246,9 @@ const AddEmployee: React.FC = () => {
           idNumber: employeeFormData.emiratesId,
         };
 
-        formData.append("emirateId", JSON.stringify(emirateData));
+        if (!checkIfEmpty(employeeFormData.emiratesId)) {
+          formData.append("emirateId", JSON.stringify(emirateData));
+        }
 
         highlights.forEach((equipment) => {
           formData.append(`equipments`, equipment.data);
@@ -246,7 +257,9 @@ const AddEmployee: React.FC = () => {
         allowances.forEach((allowance) => {
           formData.append(`allowance`, JSON.stringify(allowance));
         });
-
+        entryPermitFiles.forEach((file) => {
+          formData.append("entryPermitDocuments", file);
+        });
         emiratesFiles.forEach((file) => {
           formData.append("emirateIdDocuments", file);
         });
