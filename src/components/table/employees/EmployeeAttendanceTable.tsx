@@ -18,7 +18,7 @@ const EmployeeAttendanceTable: React.FC<CompanyProps> = ({
     <>
       {data &&
         data.map((item, index) => (
-          <tr key={item?.id} className="bg-[#F7F9FD] odd:bg-white  ">
+          <tr key={index} className="bg-[#F7F9FD] odd:bg-white  ">
             {showCheckBox && (
               <td className=" px-2 text-center p-5">
                 <input
@@ -33,11 +33,11 @@ const EmployeeAttendanceTable: React.FC<CompanyProps> = ({
             <td className="text-sm text-start p-5">{index + 1}</td>
             <td className="p-5">{getValue(item, "employee.name")}</td>
             <td className="text-sm text-start p-5">
-              {getValue(item, "employee.workStation.name")}
+              {getValue(item, "workStation.name")}
             </td>
 
             <td className="text-sm text-start p-5">
-              {getValue(item, "employee.job.title")}
+              {getValue(item, "job.title")}
             </td>
             <td className="text-sm text-start p-5">
               {formatDate(getValue(item, "checkIn"))}

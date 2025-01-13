@@ -1,7 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { deleteApi, get, post, put } from "../api/client";
 import { queryClient } from "../main";
-import { getValue } from "../utils/object";
 
 export const EMPLOYEE_QUERY = {
   employee: "employee",
@@ -12,15 +11,21 @@ export const EMPLOYEE_QUERY = {
 
 export const useGetAllEmployee = ({
   page = 1,
-  limit = 10,
+  limit = 100,
   refetchData = false,
+  filter = null as Record<string, any> | null,
+  searchQuery = "",
 }) =>
   useQuery({
     queryKey: [EMPLOYEE_QUERY.employee, limit, page, refetchData],
-    queryFn: () =>
-      get({
-        url: `api/v1/employee/?page=${page}&limit=${limit}`,
-      }),
+    queryFn: () => {
+      const filterQuery = filter
+        ? `&filter=${encodeURIComponent(JSON.stringify(filter))}`
+        : "";
+      return get({
+        url: `api/v1/employee/?page=${page}&limit=${limit}&search=${searchQuery}${filterQuery}`,
+      });
+    },
   });
 
 export const useAddEmployee = () =>
@@ -58,13 +63,10 @@ export const useUpdateEmployeeDetails = () =>
 export const useGetSingleEmployeeDetails = (id: string) =>
   useQuery({
     queryKey: [EMPLOYEE_QUERY.employee, id],
-    queryFn: () => get({ url: `api/v1/employee/${id}/` }),
+    queryFn: () => get({ url: `api/v1/employee/${id}` }),
     refetchOnWindowFocus: false,
     staleTime: 5000,
     retry: 3,
-    select: (response) => {
-      return getValue(response, "employee");
-    },
   });
 
 export const useDeleteEmployee = () =>
@@ -81,20 +83,7 @@ export const useDeleteEmployee = () =>
     },
   });
 
-export const useGetEmployeeDetaisStatus = (status: boolean) => {
-  return useQuery({
-    queryKey: [EMPLOYEE_QUERY.employeeStatus, status],
-    queryFn: () =>
-      get({
-        url: `api/v1/employee/based-on-status?isActive=${status}`,
-      }),
-    refetchOnWindowFocus: false,
-    staleTime: 5000,
-    retry: 3,
-  });
-};
-
-export const useGetEmployeeBasedOnWorkstation = (workstation: boolean) => {
+export const useGetEmployeeBasedOnWorkstation = (workstation: string) => {
   return useQuery({
     queryKey: [EMPLOYEE_QUERY.workstation],
     queryFn: () =>

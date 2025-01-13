@@ -6,6 +6,8 @@ import {
   useAbsentEmployee,
   usePresentEmployee,
 } from "../../../hooks/attendance/attendance.hook";
+import PopupAttendance from "../../modal/attendance/PopupAttendance";
+import { useState } from "react";
 interface EmployeeProps {
   data: any[];
   showCheckBox?: boolean;
@@ -24,7 +26,7 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
   handleChange,
   checkedBoxes,
 }) => {
-  console.log(data);
+  const [open, setOpen] = useState(false);
   const { mutateAsync: presentEmp } = usePresentEmployee();
   const { mutateAsync: absentEmp } = useAbsentEmployee();
   const handleAbsent = async (selectedEmpid: any) => {
@@ -39,7 +41,7 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
 
       const res = {
         leaveType: "6695408aab9ca3987c142c2f",
-        duration: 1,
+
         startDate: formatdate,
         endDate: formatdate,
         employeeId: selectedEmpid,
@@ -90,11 +92,11 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
             <td className="text-sm text-start p-5">{getValue(item, "name")}</td>
 
             <td className="text-sm text-start p-5">
-              {getValue(item, "job.title")}
+              {getValue(item, "jobTitle")}
             </td>
 
             <td className="text-sm text-start p-5 max-w-md">
-              {getValue(item, "workStation.name")}
+              {getValue(item, "workStation")}
             </td>
 
             {showAction && (
@@ -121,13 +123,15 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
                       type="button"
                       data-modal-toggle="delete-user-modal"
                       className="bg-red-500 text-xs text-white flex items-center justify-center rounded-md py-2 w-16"
-                      onClick={() => handleAbsent(item?._id)}
+                      onClick={() => {
+                        handleAbsent(item?._id), setOpen(true);
+                      }}
                     >
                       absent
                     </button>
                   </PermissionWrapper>
 
-                  <PermissionWrapper
+                  {/* <PermissionWrapper
                     permissions={[
                       PERMISSION.MANAGE_EMPLOYEE,
                       PERMISSION.DELETE_EMPLOYEE,
@@ -143,12 +147,13 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
                     >
                       off
                     </button>
-                  </PermissionWrapper>
+                  </PermissionWrapper> */}
                 </div>
               </td>
             )}
           </tr>
         ))}
+      <PopupAttendance isOpen={open} setIsOpen={setOpen} />
     </>
   );
 };

@@ -45,33 +45,17 @@ const LeaveEmployeelistTable: React.FC<Props> = ({
               <CircleChart
                 available={available}
                 used={used}
-                firstColor="#3b82f6"
                 secondColor="#e5e7eb"
               />
             </td>
             <td className="text-sm text-start p-5">
-              <CircleChart
-                available={10}
-                used={5}
-                firstColor="#22c55e"
-                secondColor="#e5e7eb"
-              />
+              <CircleChart available={10} used={5} secondColor="#e5e7eb" />
             </td>
             <td className="text-sm text-start p-5">
-              <CircleChart
-                available={8}
-                used={5}
-                firstColor="#ef4444"
-                secondColor="#e5e7eb"
-              />
+              <CircleChart available={8} used={5} secondColor="#e5e7eb" />
             </td>
             <td className="text-sm text-start p-5">
-              <CircleChart
-                available={20}
-                used={15}
-                firstColor="#3b82f6"
-                secondColor="#e5e7eb"
-              />
+              <CircleChart available={20} used={15} secondColor="#e5e7eb" />
             </td>
             <td className="p-5">{getValue(item, "reason")}</td>
           </tr>
