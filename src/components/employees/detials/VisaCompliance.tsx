@@ -30,7 +30,7 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
           <span className="flex justify-between">
             <h2 className="text-sm text-primaryText">Passport</h2>
             <p className="text-xs text-primary">
-              Passport No.{getValue(data, "profile.passport.idNumber")}
+              Passport No.{getValue(data, "legalDocuments.passport.idNumber")}
             </p>
           </span>
           <div className="flex">
@@ -42,13 +42,17 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <span className=" text-sm w-[200px] whitespace-nowrap">
                   Issue Date :
                   <span className="text-secondaryText ">
-                    {formatDate(getValue(data, "profile.passport.issueDate"))}
+                    {formatDate(
+                      getValue(data, "legalDocuments.passport.issueDate")
+                    )}
                   </span>
                 </span>
                 <span className=" text-sm ">
                   Expiry Date :
                   <span className="text-sm text-secondaryText">
-                    {formatDate(getValue(data, "profile.passport.expiryDate"))}{" "}
+                    {formatDate(
+                      getValue(data, "legalDocuments.passport.expiryDate")
+                    )}{" "}
                   </span>
                 </span>
               </div>
@@ -56,7 +60,7 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <a
                   download={"passport"}
                   target="_blank"
-                  href={getValue(data, "profile.passport.documents[0]")}
+                  href={getValue(data, "legalDocuments.passport.documents[0]")}
                 >
                   <FaFileDownload className="text-primary w-10 h-auto" />
                 </a>
@@ -88,7 +92,10 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <a
                   download={"passport"}
                   target="_blank"
-                  href={getValue(data, "legalDocs.medicalDocs.documents[0]")}
+                  href={getValue(
+                    data,
+                    "legalDocuments.medicalApproval.documents[0]"
+                  )}
                 >
                   <FaFileDownload className="text-primary w-10 h-auto" />
                 </a>
@@ -121,7 +128,7 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <a
                   download={"passport"}
                   target="_blank"
-                  href={getValue(data, "legalDocs.visaDocs.documents[0]")}
+                  href={getValue(data, "legalDocuments.visa.documents[0]")}
                 >
                   <FaFileDownload className="text-primary w-10 h-auto" />
                 </a>
@@ -157,7 +164,10 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <a
                   download={"passport"}
                   target="_blank"
-                  href={getValue(data, "legal.medicalInsurance.documents[0]")}
+                  href={getValue(
+                    data,
+                    "legalDocuments.medicalInsurance.documents[0]"
+                  )}
                 >
                   <FaFileDownload className="text-primary w-10 h-auto" />
                 </a>
@@ -205,7 +215,10 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <a
                   download={"passport"}
                   target="_blank"
-                  href={getValue(data, "legalDocs.workPermit.documents[0]")}
+                  href={getValue(
+                    data,
+                    "legalDocuments.workPermit.documents[0]"
+                  )}
                 >
                   <FaFileDownload className="text-primary w-10 h-auto" />
                 </a>
@@ -223,7 +236,7 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 styles="text-xs bg-secondary rounded-3xl py-0 text-white px-5"
               />
               {"  "}Emirates ID No.{" "}
-              {getValue(data, "profile.emirateId.idNumber")}
+              {getValue(data, "legalDocuments.emirateId.idNumber")}
             </p>
           </span>
           <div className="flex">
@@ -235,13 +248,17 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <span className="text-sm w-[200px] whitespace-nowrap">
                   Issued Date:{" "}
                   <span className="text-secondaryText text-xs">
-                    {formatDate(getValue(data, "profile.emirateId.issueDate"))}
+                    {formatDate(
+                      getValue(data, "legalDocuments.emirateId.issueDate")
+                    )}
                   </span>
                 </span>
                 <span className=" test-sm w-[200px] whitespace-nowrap">
                   Expiry Date:{" "}
                   <span className="text-secondaryText text-xs">
-                    {formatDate(getValue(data, "profile.emirateId.expiryDate"))}
+                    {formatDate(
+                      getValue(data, "legalDocuments.emirateId.expiryDate")
+                    )}
                   </span>
                 </span>
               </div>
@@ -249,7 +266,7 @@ const VisaCompliance: React.FC<Props> = ({ data }) => {
                 <a
                   download={"passport"}
                   target="_blank"
-                  href={getValue(data, "profile.emirateId.documents[0]")}
+                  href={getValue(data, "legalDocuments.emirateId.documents[0]")}
                 >
                   <FaFileDownload className="text-primary w-10 h-auto" />{" "}
                 </a>

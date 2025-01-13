@@ -15,6 +15,7 @@ import PATH from "../../constants/path";
 import { checkIfEmpty } from "../../utils/validation";
 import { getYearMonthDay } from "../../utils/date";
 import TabContent4 from "../../components/employees/data/TabContent4";
+
 // import TabContent4 from "../../components/employees/data/TabContent4";
 
 type FormDataValue = string | number | boolean;
@@ -60,12 +61,18 @@ type EmployeeDetails = {
   joiningDate: string;
   entryPermit: DateDetails;
   client: string;
+  cv: any;
+  contract: any;
+  jobDetailsDoc: any;
 };
 
 const EditEmployee: React.FC = () => {
   const [passportFiles, setPassportFiles] = useState<File[]>([]);
   const [emiratesFiles, setEmiratesFiles] = useState<File[]>([]);
   const [entryPermitFiles, setEntryPermitFiles] = useState<File[]>([]);
+  const [cvFiles, setCvFiles] = useState<File[]>([]);
+  const [contractFiles, setContractFiles] = useState<File[]>([]);
+  const [jobDetaiisDocFiles, setJobDetaiisDocFiles] = useState<File[]>([]);
   const [joiningDate, setJoiningDate] = useState<DateType>({
     year: 2024,
     month: 7,
@@ -129,6 +136,9 @@ const EditEmployee: React.FC = () => {
     client: "",
     allowance: [],
     equipments: [],
+    cv: "",
+    contract: "",
+    jobDetailsDoc: "",
     entryPermit: {
       issueDate: `${entryPermitIssueDate?.year}-${entryPermitIssueDate?.month}-${entryPermitIssueDate?.day}`,
       expiryDate: `${entryPermitExpiryDate?.year}-${entryPermitExpiryDate?.month}-${entryPermitExpiryDate?.day}`,
@@ -201,16 +211,20 @@ const EditEmployee: React.FC = () => {
   const [highlights, setHighlights] = useState<Equipment[]>([]);
   const [allowances, setAllowances] = useState<Allowance[]>([]);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
+
+  const [singleEmployeeDetails, setSingleEmployeeDetails] = useState({});
   const tabs = [{ label: "1" }, { label: "2" }, { label: "3" }, { label: "4" }];
   const [currentTabIndex, setCurrentTabIndex] = useState(0);
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const [isActive, setIsActive] = useState(true);
   const { mutateAsync: updateEmployee, isPending } = useUpdateEmployeeDetails();
-  const { data: singleEmployeeDetails, isLoading } =
-    useGetSingleEmployeeDetails(id!);
+  const { data: singleEmployee, isLoading } = useGetSingleEmployeeDetails(id!);
   const { data: allCompanyData } = useGetAllCompany({ page: 1, limit: 100 });
 
+  useEffect(() => {
+    setSingleEmployeeDetails(singleEmployee?.response?.employeeDetails);
+  }, [singleEmployee]);
   const storeCompany: { label: string; value: string }[] = [];
   allCompanyData &&
     allCompanyData.companies.results.map((item: any) => {
@@ -294,17 +308,44 @@ const EditEmployee: React.FC = () => {
             formData.append("passportDocuments", file);
           }
         });
+        if (cvFiles.length > 0) {
+          cvFiles.forEach((file) => {
+            if (file instanceof File) {
+              formData.append("cv", file);
+            }
+          });
+        }
+
+        if (contractFiles.length > 0) {
+          contractFiles.forEach((file) => {
+            if (file instanceof File) {
+              formData.append("contract", file);
+            }
+          });
+        }
+
+        if (jobDetaiisDocFiles.length > 0) {
+          jobDetaiisDocFiles.forEach((file) => {
+            if (file instanceof File) {
+              formData.append("jobDetailsDoc", file);
+            }
+          });
+        }
+
         formData.append("emirateId", JSON.stringify(emirateData));
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const cleanedAllowances = allowances.map(({ _id, ...rest }) => rest);
-        cleanedAllowances.forEach((allowance) => {
-          formData.append("allowance[]", JSON.stringify(allowance));
-        });
+        const cleanedAllowances =
+          allowances && allowances.map(({ _id, ...rest }) => rest);
+        allowances &&
+          cleanedAllowances.forEach((allowance) => {
+            formData.append("allowance[]", JSON.stringify(allowance));
+          });
 
-        highlights.forEach((equipment) => {
-          formData.append("equipments[]", JSON.stringify(equipment));
-        });
+        highlights &&
+          highlights.forEach((equipment) => {
+            formData.append("equipments[]", JSON.stringify(equipment));
+          });
 
         if (!id) {
           return;
@@ -335,7 +376,7 @@ const EditEmployee: React.FC = () => {
         month: entryPermitIssueMonth,
         day: entryPermitIssueDay,
       } = getYearMonthDay(
-        getValue(singleEmployeeDetails, "profile.entryPermit.issueDate")
+        getValue(singleEmployeeDetails, "legalDocuments.entryPermit.issueDate")
       );
       setEntryPermitIssueDate({
         year: entryPermitIssueYear,
@@ -348,7 +389,7 @@ const EditEmployee: React.FC = () => {
         month: entryPermitExpiryMonth,
         day: entryPermitExpiryDay,
       } = getYearMonthDay(
-        getValue(singleEmployeeDetails, "profile.entryPermit.expiryDate")
+        getValue(singleEmployeeDetails, "legalDocuments.entryPermit.expiryDate")
       );
 
       // Set the entry permit expiry date
@@ -362,7 +403,7 @@ const EditEmployee: React.FC = () => {
         month: passportIssueMonth,
         day: passportIssueDay,
       } = getYearMonthDay(
-        getValue(singleEmployeeDetails, "profile.passport.issueDate")
+        getValue(singleEmployeeDetails, "legalDocuments.passport.issueDate")
       );
 
       setPassportIssueDate({
@@ -374,7 +415,9 @@ const EditEmployee: React.FC = () => {
         year: joiningYear,
         month: joiningMonth,
         day: joiningDay,
-      } = getYearMonthDay(getValue(singleEmployeeDetails, "joiningDate"));
+      } = getYearMonthDay(
+        getValue(singleEmployeeDetails, "personalDetails.joiningDate")
+      );
 
       setJoiningDate({
         year: joiningYear,
@@ -386,7 +429,7 @@ const EditEmployee: React.FC = () => {
         month: passportExpiryMonth,
         day: passportExpiryDay,
       } = getYearMonthDay(
-        getValue(singleEmployeeDetails, "profile.passport.expiryDate")
+        getValue(singleEmployeeDetails, "legalDocuments.passport.expiryDate")
       );
 
       setPassportExpiryDate({
@@ -400,7 +443,7 @@ const EditEmployee: React.FC = () => {
         month: emiratesIssueMonth,
         day: emiratesIssueDay,
       } = getYearMonthDay(
-        getValue(singleEmployeeDetails, "profile.emirateId.issueDate")
+        getValue(singleEmployeeDetails, "legalDocuments.emirateId.issueDate")
       );
       setEmiratesIssueDate({
         year: emiratesIssueYear,
@@ -413,7 +456,7 @@ const EditEmployee: React.FC = () => {
         month: emiratesExpiryMonth,
         day: emiratesExpiryDay,
       } = getYearMonthDay(
-        getValue(singleEmployeeDetails, "profile.emirateId.expiryDate")
+        getValue(singleEmployeeDetails, "legalDocuments.emirateId.expiryDate")
       );
 
       setEmiratesExpiryDate({
@@ -424,28 +467,83 @@ const EditEmployee: React.FC = () => {
 
       setEmployeeFormData((prevData) => ({
         ...prevData,
-        company: getValue(singleEmployeeDetails, "profile.company._id"),
-        companyBranch: getValue(singleEmployeeDetails, "profile.companyBranch"),
-        job: getValue(singleEmployeeDetails, "profile.job._id"),
-        workStation: getValue(singleEmployeeDetails, "profile.workStation._id"),
-        shift: getValue(singleEmployeeDetails, "profile.shift._id"),
-        name: singleEmployeeDetails.profile.name || "",
-        email: singleEmployeeDetails.profile.email || "",
-        contact: singleEmployeeDetails.profile.contact || "",
-        nationality: singleEmployeeDetails.profile.nationality || "",
-        gender: singleEmployeeDetails.profile.gender || "",
-        passportId: singleEmployeeDetails.profile.passportNumber || "",
-        emiratesId: singleEmployeeDetails.profile.emirateId.idNumber || "",
-        client: singleEmployeeDetails.profile.client || "",
-        entrypermitId: singleEmployeeDetails.profile.entrypermitId || "",
-        basicSalary: singleEmployeeDetails.profile.basicSalary || 0,
-        workingHours: singleEmployeeDetails.profile.workingHours || 0,
-        workingDays: singleEmployeeDetails.profile.workingDays || 0,
-        workType: getValue(singleEmployeeDetails, "profile.workType"),
-        allowance: singleEmployeeDetails.profile.allowance || [],
-        equipments: singleEmployeeDetails.profile.equipments || [],
+        company: getValue(
+          singleEmployeeDetails,
+          "employmentInformation.companyDetails._id"
+        ),
+        companyBranch: getValue(
+          singleEmployeeDetails,
+          "employmentInformation.companyDetails.branchName"
+        ),
+        job: getValue(
+          singleEmployeeDetails,
+          "employmentInformation.jobDetails._id"
+        ),
+        workStation: getValue(
+          singleEmployeeDetails,
+          "employmentInformation.workStationDetails._id"
+        ),
+        shift: getValue(
+          singleEmployeeDetails,
+          "employmentInformation.shiftDetails._id"
+        ),
+        name: getValue(singleEmployeeDetails, "personalDetails.name"),
+        email: getValue(singleEmployeeDetails, "personalDetails.email") || "",
+        contact:
+          getValue(singleEmployeeDetails, "personalDetails.contact") || "",
+        nationality:
+          getValue(singleEmployeeDetails, "personalDetails.nationality") || "",
+        gender: getValue(singleEmployeeDetails, "personalDetails.gender") || "",
+        passportId:
+          getValue(
+            singleEmployeeDetails,
+            " legalDocuments.passport.idNumber"
+          ) || "",
+        emiratesId:
+          getValue(
+            singleEmployeeDetails,
+            "legalDocuments.emirateId.idNumber"
+          ) || "",
+        client:
+          getValue(
+            singleEmployeeDetails,
+            "employmentInformation.clientDetails._id"
+          ) || "",
         entryPermitId:
-          singleEmployeeDetails?.profile?.entryPermit?.idNumber || "",
+          getValue(
+            singleEmployeeDetails,
+            "legalDocuments.entryPermit.idNumber"
+          ) || "",
+        basicSalary:
+          getValue(
+            singleEmployeeDetails,
+            "employmentInformation.workDetails.basicSalary"
+          ) || 0,
+        workingHours:
+          getValue(
+            singleEmployeeDetails,
+            "employmentInformation.workDetails.workingHours"
+          ) || 0,
+        workingDays:
+          getValue(
+            singleEmployeeDetails,
+            "employmentInformation.workDetails.workingDays"
+          ) || 0,
+
+        workType: getValue(
+          singleEmployeeDetails,
+          "employmentInformation.workDetails.workType"
+        ),
+        allowance: getValue(
+          singleEmployeeDetails,
+          "employmentInformation?.workDetails?.allowance"
+        ),
+        equipments:
+          getValue(
+            singleEmployeeDetails,
+            "employmentInformation?.workDetails?.equipments"
+          ) || [],
+
         passport: {
           issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
           expiryDate: `${passportExpiryDate.year}-${passportExpiryDate.month}-${passportExpiryDate.day}`,
@@ -461,51 +559,104 @@ const EditEmployee: React.FC = () => {
         },
         passportNumber: getValue(
           singleEmployeeDetails,
-          "profile.passport.idNumber"
+          "legalDocuments.passport.idNumber"
         ),
       }));
-      setHighlights(singleEmployeeDetails.profile.equipments);
-      setAllowances(singleEmployeeDetails.profile.allowance);
+      setHighlights(
+        getValue(
+          singleEmployeeDetails,
+          "employmentInformation?.workDetails?.equipments"
+        )
+      );
+      setAllowances(
+        getValue(
+          singleEmployeeDetails,
+          "employmentInformation?.workDetails?.allowance"
+        )
+      );
     }
-    setIsActive(getValue(singleEmployeeDetails, "profile.isActive"));
+    setIsActive(getValue(singleEmployeeDetails, "personalDetails.isActive"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleEmployeeDetails, isLoading]);
 
   useEffect(() => {
-    if (!checkIfEmpty(getValue(singleEmployeeDetails, "profile.profile"))) {
-      setSelectedImage(getValue(singleEmployeeDetails, "profile.profile"));
+    if (
+      !checkIfEmpty(getValue(singleEmployeeDetails, "personalDetails.profile"))
+    ) {
+      setSelectedImage(
+        getValue(singleEmployeeDetails, "personalDetails.profile")
+      );
     }
     if (
       !checkIfEmpty(
-        getValue(singleEmployeeDetails, "profile.passport.documents", [])
+        getValue(singleEmployeeDetails, "legalDocuments.passport.documents", [])
       )
     ) {
       setPassportFiles(
-        getValue(singleEmployeeDetails, "profile.passport.documents", [])
+        getValue(singleEmployeeDetails, "legalDocuments.passport.documents", [])
       );
     }
     if (
       !checkIfEmpty(
-        getValue(singleEmployeeDetails, "profile.emirateId.documents", [])
+        getValue(
+          singleEmployeeDetails,
+          "legalDocuments.emirateId.documents",
+          []
+        )
       )
     ) {
       setEmiratesFiles(
-        getValue(singleEmployeeDetails, "profile.emirateId.documents", [])
+        getValue(
+          singleEmployeeDetails,
+          "legalDocuments.emirateId.documents",
+          []
+        )
       );
     }
     if (
       !checkIfEmpty(
-        getValue(singleEmployeeDetails, "profile.passport.documents", [])
+        getValue(
+          singleEmployeeDetails,
+          "legalDocuments.entryPermit.documents",
+          []
+        )
       )
     ) {
       setEntryPermitFiles(
-        getValue(singleEmployeeDetails, "profile.entryPermit.documents", [])
+        getValue(
+          singleEmployeeDetails,
+          "legalDocuments.entryPermit.documents",
+          []
+        )
       );
+    }
+    if (
+      !checkIfEmpty(getValue(singleEmployeeDetails, "personalDetails.cv", []))
+    ) {
+      setCvFiles([getValue(singleEmployeeDetails, "personalDetails.cv", [])]);
+    }
+    if (
+      !checkIfEmpty(
+        getValue(singleEmployeeDetails, "personalDetails.jobDetailsDoc", [])
+      )
+    ) {
+      setJobDetaiisDocFiles([
+        getValue(singleEmployeeDetails, "personalDetails.jobDetailsDoc", []),
+      ]);
+    }
+    if (
+      !checkIfEmpty(
+        getValue(singleEmployeeDetails, "personalDetails.contract", [])
+      )
+    ) {
+      setContractFiles([
+        getValue(singleEmployeeDetails, "personalDetails.contract", []),
+      ]);
     }
   }, [singleEmployeeDetails]);
 
   // Update employeeFormData when date states change
-
+  console.log(passportFiles, cvFiles, jobDetaiisDocFiles, contractFiles);
   useEffect(() => {
     setEmployeeFormData((prevData) => ({
       ...prevData,
@@ -581,27 +732,24 @@ const EditEmployee: React.FC = () => {
         <TabContent3
           handleChange={handleChange}
           employeeFormData={employeeFormData}
-          highlights={highlights}
+          highlights={highlights || []}
           setHighlights={setHighlights}
-          allowances={allowances}
+          allowances={allowances || []}
           setAllowances={setAllowances}
         />
         <TabContent4
-          setSelectedImage={setSelectedImage}
-          selectedImage={selectedImage}
+          contractFiles={contractFiles}
+          setContractFiles={setContractFiles}
+          jobDetaiisDocFiles={jobDetaiisDocFiles}
+          setJobDetaiisDocFiles={setJobDetaiisDocFiles}
+          cvFiles={cvFiles}
+          setCvFiles={setCvFiles}
           handleChange={handleChange}
           employeeFormData={employeeFormData}
-          storeCompany={storeCompany}
-          selectedFiles={passportFiles}
-          setSelectedFiles={setPassportFiles}
           setEmiratesFiles={setEmiratesFiles}
           emiratesFiles={emiratesFiles}
-          onPassportIssueDateChange={handlePassportIssueDateChange}
-          onPassportExpiryDateChange={handlePassportExpiryDateChange}
           onEmiratesIssueDateChange={handleEmiratesIssueDateChange}
           onEmiratesExpiryDateChange={handleEmiratesExpiryDateChange}
-          passportIssuedDate={passportIssueDate}
-          passportExpiredDate={passportExpiryDate}
           emiratesIssuedDate={emiratesIssueDate}
           emiratesExpiredDate={emiratesExpiryDate}
         />

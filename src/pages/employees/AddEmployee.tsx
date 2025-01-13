@@ -90,7 +90,9 @@ const AddEmployee: React.FC = () => {
     emiratesId: "",
     client: "",
     entryPermitId: "",
-
+    cv: "",
+    contract: "",
+    jobDetailsDoc: "",
     passport: {
       issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
       expiryDate: `${passportExpiryDate.year}-${passportExpiryDate.month}-${passportExpiryDate.day}`,
@@ -166,7 +168,9 @@ const AddEmployee: React.FC = () => {
   }) => {
     setEmiratesExpiryDate(date);
   };
-
+  const [cvFiles, setCvFiles] = useState<File[]>([]);
+  const [contractFiles, setContractFiles] = useState<File[]>([]);
+  const [jobDetaiisDocFiles, setJobDetaiisDocFiles] = useState<File[]>([]);
   const [highlights, setHighlights] = useState<{ data: string }[]>([]);
   const [allowances, setAllowances] = useState<
     { title: string; amount: string }[]
@@ -208,7 +212,8 @@ const AddEmployee: React.FC = () => {
         formData.append("contact", employeeFormData.contact);
         formData.append("nationality", employeeFormData.nationality);
         formData.append("gender", employeeFormData.gender);
-        formData.append("visaId", employeeFormData.visaId);
+        formData.append("client", employeeFormData.client);
+
         formData.append(
           "basicSalary",
           Number(employeeFormData.basicSalary).toString()
@@ -222,6 +227,14 @@ const AddEmployee: React.FC = () => {
           Number(employeeFormData.workingDays).toString()
         );
         formData.append("workType", employeeFormData.workType);
+        formData.append("joiningDate", employeeFormData.joiningDate);
+
+        const entryPermitData = {
+          issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
+          expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
+          idNumber: employeeFormData.entryPermitId,
+        };
+        formData.append("entryPermit", JSON.stringify(entryPermitData));
 
         const passportData = {
           issueDate: `${passportIssueDate.year}-${passportIssueDate.month}-${passportIssueDate.day}`,
@@ -237,7 +250,9 @@ const AddEmployee: React.FC = () => {
           idNumber: employeeFormData.emiratesId,
         };
 
-        formData.append("emirateId", JSON.stringify(emirateData));
+        if (!checkIfEmpty(employeeFormData.emiratesId)) {
+          formData.append("emirateId", JSON.stringify(emirateData));
+        }
 
         highlights.forEach((equipment) => {
           formData.append(`equipments`, equipment.data);
@@ -246,7 +261,9 @@ const AddEmployee: React.FC = () => {
         allowances.forEach((allowance) => {
           formData.append(`allowance`, JSON.stringify(allowance));
         });
-
+        entryPermitFiles.forEach((file) => {
+          formData.append("entryPermitDocuments", file);
+        });
         emiratesFiles.forEach((file) => {
           formData.append("emirateIdDocuments", file);
         });
@@ -254,6 +271,23 @@ const AddEmployee: React.FC = () => {
         passportFiles.forEach((file) => {
           formData.append("passportDocuments", file);
         });
+        if (cvFiles.length > 0) {
+          cvFiles.forEach((file) => {
+            formData.append("cv", file);
+          });
+        }
+
+        if (contractFiles.length > 0) {
+          contractFiles.forEach((file) => {
+            formData.append("contract", file);
+          });
+        }
+
+        if (jobDetaiisDocFiles.length > 0) {
+          jobDetaiisDocFiles.forEach((file) => {
+            formData.append("jobDetailsDoc", file);
+          });
+        }
         const response = await addEmployee(formData);
         showSuccessMessage(getValue(response, "message"));
         navigate(`${PATH.employees}`);
@@ -324,21 +358,18 @@ const AddEmployee: React.FC = () => {
           setAllowances={setAllowances}
         />
         <TabContent4
-          setSelectedImage={setSelectedImage}
-          selectedImage={selectedImage}
+          contractFiles={contractFiles}
+          cvFiles={cvFiles}
+          setContractFiles={setContractFiles}
+          setCvFiles={setCvFiles}
+          jobDetaiisDocFiles={jobDetaiisDocFiles}
+          setJobDetaiisDocFiles={setJobDetaiisDocFiles}
           handleChange={handleChange}
           employeeFormData={employeeFormData}
-          storeCompany={storeCompany}
-          selectedFiles={passportFiles}
-          setSelectedFiles={setPassportFiles}
           setEmiratesFiles={setEmiratesFiles}
           emiratesFiles={emiratesFiles}
-          onPassportIssueDateChange={handlePassportIssueDateChange}
-          onPassportExpiryDateChange={handlePassportExpiryDateChange}
           onEmiratesIssueDateChange={handleEmiratesIssueDateChange}
           onEmiratesExpiryDateChange={handleEmiratesExpiryDateChange}
-          passportIssuedDate={passportIssueDate}
-          passportExpiredDate={passportExpiryDate}
           emiratesIssuedDate={emiratesIssueDate}
           emiratesExpiredDate={emiratesExpiryDate}
         />
