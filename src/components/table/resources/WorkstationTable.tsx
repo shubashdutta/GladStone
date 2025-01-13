@@ -34,45 +34,35 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
               <td className=" px-2 text-center p-5">
                 <input
                   type="checkbox"
-                  id={item?.workStationDetails?._id}
+                  id={item?._id}
                   className=" text-blue-600 transition duration-150 ease-in-out"
                   onClick={handleChange}
-                  checked={checkedBoxes.includes(item?.workStationDetails?._id)}
+                  checked={checkedBoxes.includes(item?._id)}
                 />
               </td>
             )}
             <td className="text-sm text-start p-5">{index + 1}</td>
             <td>
-              <Link
-                to={`/workstationEmployee/${getValue(
-                  item,
-                  "workStationDetails._id"
-                )}`}
-              >
+              <Link to={`/workstationEmployee/${getValue(item, "_id")}`}>
                 <td className="text-sm text-start p-5 max-w-lg">
-                  {getValue(item, "workStationDetails.name")}
+                  {getValue(item, "name")}
                 </td>
               </Link>
             </td>
 
-            <Link
-              to={`/workstationEmployee/${getValue(
-                item,
-                "workStationDetails._id"
-              )}`}
-            >
+            <Link to={`/workstationEmployee/${getValue(item, "_id")}`}>
               <td className="text-sm text-center p-5">
-                {getValue(item, "totalEmployees")}
+                {getValue(item, "employeeCount")}
               </td>
             </Link>
 
             <td className="text-sm text-start p-5 text-blue-500  max-w-lg">
               <a
-                href={`${getValue(item, "workStationDetails.location")}`}
+                href={`${getValue(item, "location")}`}
                 target="_blank"
                 className=""
               >
-                {getValue(item, "workStationDetails.name")}
+                {getValue(item, "name")}
               </a>
             </td>
 
@@ -91,7 +81,7 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
                       className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onEdit(getValue(item, "workStationDetails._id"));
+                        onEdit(getValue(item, "_id"));
                       }}
                     >
                       <FaRegEdit className="text-primary" />
@@ -110,7 +100,7 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
                       className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onDelete(getValue(item, "workStationDetails._id"));
+                        onDelete(getValue(item, "_id"));
                       }}
                     >
                       <RiDeleteBin6Line className="text-error" />

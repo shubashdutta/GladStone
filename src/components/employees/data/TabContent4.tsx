@@ -1,35 +1,21 @@
 import { FormProvider, useForm } from "react-hook-form";
 import InputTitle from "../../custom/InputTitle";
-import { Dispatch, SetStateAction } from "react";
 import CustomInputCheck from "../../form/CustomInputCheck";
-import {
-  useGetAllCompany,
-  useGetSpecificCompanyBranch,
-} from "../../../hooks/company.hook";
 import MultipleFile from "../../form/custom/CustomMultipleFiles";
 import PassportExpiryDateChange from "../../form/date/PassportExpiryDate";
 
 interface Props {
   required?: boolean;
-  selectedImage: File | null;
-  setSelectedImage: Dispatch<SetStateAction<File | null>>;
   handleChange: (name: string, value: string | number | boolean) => void;
   employeeFormData: Record<string, any>;
-  storeCompany: any;
-  selectedFiles?: any;
-  setSelectedFiles?: any;
   setEmiratesFiles?: any;
   emiratesFiles?: any;
-  onPassportIssueDateChange: (date: {
-    year: number;
-    month: number;
-    day: number;
-  }) => void;
-  onPassportExpiryDateChange: (date: {
-    year: number;
-    month: number;
-    day: number;
-  }) => void;
+  cvFiles?: any;
+  setCvFiles?: any;
+  contractFiles?: any;
+  setContractFiles?: any;
+  jobDetaiisDocFiles?: any;
+  setJobDetaiisDocFiles?: any;
   onEmiratesIssueDateChange: (date: {
     year: number;
     month: number;
@@ -40,8 +26,7 @@ interface Props {
     month: number;
     day: number;
   }) => void;
-  passportIssuedDate: { year: number; month: number; day: number };
-  passportExpiredDate: { year: number; month: number; day: number };
+
   emiratesIssuedDate: { year: number; month: number; day: number };
   emiratesExpiredDate: { year: number; month: number; day: number };
 }
@@ -49,45 +34,26 @@ interface Props {
 const TabContent4: React.FC<Props> = ({
   handleChange,
   employeeFormData,
-
   emiratesFiles,
   setEmiratesFiles,
-
   onEmiratesIssueDateChange,
   onEmiratesExpiryDateChange,
-
   emiratesIssuedDate,
   emiratesExpiredDate,
+  cvFiles,
+  setCvFiles,
+  contractFiles,
+  setContractFiles,
+  jobDetaiisDocFiles,
+  setJobDetaiisDocFiles,
 }) => {
   const methods = useForm();
-  const { data: allCompanyData } = useGetAllCompany({ page: 1, limit: 100 });
-
-  const storeCompany: any = [];
-  allCompanyData &&
-    allCompanyData?.companies?.results?.map((item: any) => {
-      const formatTourType = { label: item.companyName, value: item._id };
-      storeCompany.push(formatTourType);
-    });
-
-  const { data: allBranch } = useGetSpecificCompanyBranch({
-    id: employeeFormData.company!,
-    page: 1,
-    limit: 100,
-    search: "",
-  });
-
-  const storeBranch: any = [];
-  allBranch &&
-    allBranch?.companyBranches?.results?.map((item: any) => {
-      const formatTourType = { label: item.branchName, value: item._id };
-      storeBranch.push(formatTourType);
-    });
 
   return (
     <div>
       <FormProvider {...methods}>
-        <div className="w-full flex flex-col gap-5 p-6">
-          <div className="w-full flex flex-col gap-5">
+        <div className="w-full flex flex-col md:flex-row gap-5 p-6">
+          <div className="flex flex-col w-full md:w-1/2 gap-5">
             <div className="w-full">
               <InputTitle title="Emirates Id" />
               <CustomInputCheck
@@ -126,6 +92,35 @@ const TabContent4: React.FC<Props> = ({
                 <MultipleFile
                   selectedFiles={emiratesFiles}
                   setSelectedFiles={setEmiratesFiles}
+                />
+              </div>
+            </div>
+          </div>
+          <div className="w-full md:w-1/2 flex flex-col gap-5">
+            <div className="w-full">
+              <InputTitle title="Upload CV" />
+              <div className="w-full">
+                <MultipleFile
+                  selectedFiles={cvFiles}
+                  setSelectedFiles={setCvFiles}
+                />
+              </div>
+            </div>
+            <div className="w-full">
+              <InputTitle title="Upload Contract" />
+              <div className="w-full">
+                <MultipleFile
+                  selectedFiles={contractFiles}
+                  setSelectedFiles={setContractFiles}
+                />
+              </div>
+            </div>
+            <div className="w-full">
+              <InputTitle title="Upload Job Details File" />
+              <div className="w-full">
+                <MultipleFile
+                  selectedFiles={jobDetaiisDocFiles}
+                  setSelectedFiles={setJobDetaiisDocFiles}
                 />
               </div>
             </div>

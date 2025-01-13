@@ -61,7 +61,7 @@ const TabContent3: React.FC<Props> = ({
                     <InputTitle title="Allowances" />
                     <AddAllowance
                       setAllowances={setAllowances}
-                      allowances={allowances}
+                      allowances={allowances || []}
                     />
                   </div>
                 </div>

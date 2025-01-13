@@ -10,14 +10,15 @@ import Pagination from "../../components/pagination/CustomPagination";
 import EmployeeTable from "../../components/table/employees/EmployeesTable";
 import {
   useDeleteEmployee,
-  useGetEmployeeDetaisStatus,
+  useGetAllEmployee,
 } from "../../hooks/employee.hook";
 import PATH from "../../constants/path";
 import { useNavigate } from "react-router-dom";
-import { get } from "../../api/client";
 import { PERMISSION } from "../../config/permissions.config";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 const ActiveEmployee = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
   const [id, setId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [searchValue, setSearchValue] = useState("");
@@ -25,16 +26,19 @@ const ActiveEmployee = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [employeeData, setEmployeeData] = useState([]);
 
-  const { data: allEmployeesData, isLoading: employeeLoading } =
-    useGetEmployeeDetaisStatus(true);
-
-  const fetchSearchedEmployees = async () => {
-    const response = await get({
-      url: `api/v1/employee/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
-
-    setEmployeeData(getValue(response, "employees"));
-  };
+  const {
+    data: allEmployeesData,
+    isLoading: employeeLoading,
+    refetch: EmployeeRefetch,
+  } = useGetAllEmployee({
+    page: currentPage,
+    filter: {
+      isActive: true,
+      client: globalClient,
+      workStation: globalWorkstation,
+    },
+    searchQuery: searchQuery,
+  });
 
   useEffect(() => {
     if (!employeeLoading && allEmployeesData) {
@@ -55,11 +59,14 @@ const ActiveEmployee = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedEmployees();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+    EmployeeRefetch();
+  }, [
+    searchQuery,
+    EmployeeRefetch,
+    allEmployeesData,
+    globalClient,
+    globalWorkstation,
+  ]);
 
   const { mutateAsync: deleteClient, isPending: isDeleting } =
     useDeleteEmployee();
@@ -135,7 +142,7 @@ const ActiveEmployee = () => {
         fileName="Employee list"
         headers={exportHeaders}
         updated={filterData}
-        searchPlaceHolder={"Search ..."}
+        searchPlaceHolder={"Search Active Employees..."}
         onAddBtnClick={onAddBtnClick}
         showButton={true}
         buttonName="Add Employee"

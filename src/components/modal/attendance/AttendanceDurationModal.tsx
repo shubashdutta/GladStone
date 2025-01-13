@@ -1,14 +1,11 @@
 import { IoCloseSharp } from "react-icons/io5";
 import { useRef } from "react";
-
 import {
   FieldValues,
   FormProvider,
   SubmitHandler,
   useForm,
 } from "react-hook-form";
-import { useClickOutside } from "../../../hooks/useClickOutside";
-import { getValue } from "../../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
 import Transition from "../../../lib/Transition";
 import Button from "../../custom/Custombutton";
@@ -37,20 +34,23 @@ const AttendanceDurationModal: React.FC<AttendanceDurationProps> = ({
   const { formDate, setFormDate, toDate, setToDate } = useAuthContext();
   const modalContent = useRef<HTMLDivElement>(null);
   const methods = useForm();
-  useClickOutside(modalContent, visible, setVisible);
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       setFormDate(data.fromDate);
       setToDate(data.toDate);
-      showSuccessMessage("message");
+      showSuccessMessage("Duration set successfully.");
       setVisible(false);
       methods.reset();
     } catch (err) {
-      showErrorMessage(getValue(err, "message"));
+      showErrorMessage("An error occurred while setting the duration.");
     }
   };
 
+  // Ensure formDate and toDate are defined or fallback to current date
+  const currentDate = new Date();
+  const validFormDate = formDate ? new Date(formDate) : currentDate;
+  const validToDate = toDate ? new Date(toDate) : currentDate;
   return (
     <>
       <Transition
@@ -82,12 +82,12 @@ const AttendanceDurationModal: React.FC<AttendanceDurationProps> = ({
           ref={modalContent}
           className="bg-white  border border-transparent  overflow-auto max-w-xl w-full max-h-full rounded shadow-lg h-[400px] "
         >
-          <div className="relative bg-white rounded-lg  ">
-            <div className="flex items-start justify-between px-5 py-3 border-b rounded-t ">
+          <div className="relative bg-white rounded-lg">
+            <div className="flex items-start justify-between px-5 py-3 border-b rounded-t">
               <h3 className="text-xl font-semibold ">Select Duration</h3>
               <button
                 type="button"
-                className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center "
+                className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center"
                 data-modal-toggle="add-user-modal"
                 onClick={onClose}
               >
@@ -96,27 +96,29 @@ const AttendanceDurationModal: React.FC<AttendanceDurationProps> = ({
             </div>
             <FormProvider {...methods}>
               <form onSubmit={methods.handleSubmit(onSubmit)}>
-                <div className="w-full flex flex-col gap-5 p-6 ">
+                <div className="w-full flex flex-col gap-5 p-6">
                   <div className="flex gap-5">
                     <div className="flex flex-col gap-2">
-                      <span className="">Form Date</span>
+                      <span className="">From Date</span>
                       <CustomDatePicker
                         name="fromDate"
-                        defaultValue={formDate || new Date()}
+                        defaultValue={validFormDate}
+                        maxval={currentDate} // Set max date to today
                       />
                     </div>
                     <div className="flex flex-col gap-2">
                       <span>To Date</span>
                       <CustomDatePicker
                         name="toDate"
-                        defaultValue={toDate || new Date()}
+                        defaultValue={validToDate}
+                        maxval={currentDate} // Set max date to the "From Date"
                       />
                     </div>
                   </div>
-                  <div className="items-center  justify-center flex mt-10  ">
+                  <div className="items-center justify-center flex mt-10">
                     <Button
                       title="Confirm date"
-                      styles="bg-indigo-500 hover:bg-indigo-600 w-1/2 text-white "
+                      styles="bg-indigo-500 hover:bg-indigo-600 w-1/2 text-white"
                       disabled={isPending}
                     />
                   </div>

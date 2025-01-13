@@ -103,13 +103,14 @@ export const useGetAllWorkstationWithClient = ({
   page = 1,
   limit = 100,
   filter = null as string | null,
+  searchQuery = "",
 }) => {
   return useQuery({
     queryKey: [WORKSTATION_QUERY.workstationclient],
     queryFn: () => {
       const filterQuery = filter ? `{"client":"${filter}"}` : "";
 
-      const url = `api/v1/workstation/employee-count?limit=${limit}&page=${page}${
+      const url = `api/v1/workstation/employee-count?limit=${limit}&page=${page}&search=${searchQuery}${
         filterQuery ? `&filter=${encodeURIComponent(filterQuery)}` : ""
       }`;
 

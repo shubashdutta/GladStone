@@ -10,8 +10,10 @@ import { useCalendar } from "../../hooks/useCalender";
 import { format, subMonths, addMonths } from "date-fns";
 import { useGetAllEmployeeAttendanceCalender } from "../../hooks/attendance/attendance.hook";
 import PopupDeleteAttendance from "../modal/attendance/PopupDeleteAttendance";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 const WorkPlan = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
   const [masterChecked, setMasterChecked] = useState(false);
 
   const { weeks, currentDate, nextMonth, prevMonth } = useCalendar();
@@ -38,6 +40,8 @@ const WorkPlan = () => {
       dates: dates,
       refetchData: true,
       search: searchQuery,
+      client: globalClient,
+      workStation: globalWorkstation,
     });
 
   const handlePreMonths = () => {
@@ -53,7 +57,7 @@ const WorkPlan = () => {
   };
   useEffect(() => {
     refetchCalender();
-  }, [dates, searchQuery]);
+  }, [dates, searchQuery, globalClient, globalWorkstation]);
 
   useEffect(() => {
     const debounceSearchUser = debounceApi(
@@ -124,12 +128,12 @@ const WorkPlan = () => {
 
     // Find the leave entry that matches the end date
     const leaveEntry = leaveDay.find((leave: any) => {
-      const leaveEndDate = new Date(leave.endDate);
+      const leaveStartDate = new Date(leave.startDate);
       const currentDate = new Date(date);
       return (
-        leaveEndDate.getDate() === currentDate.getDate() &&
-        leaveEndDate.getMonth() === currentDate.getMonth() &&
-        leaveEndDate.getFullYear() === currentDate.getFullYear()
+        leaveStartDate.getDate() === currentDate.getDate() &&
+        leaveStartDate.getMonth() === currentDate.getMonth() &&
+        leaveStartDate.getFullYear() === currentDate.getFullYear()
       );
     });
     const isOnLeave = !!leaveEntry; // Convert to boolean
@@ -274,32 +278,35 @@ const WorkPlan = () => {
               </tr>
             </thead>
             <tbody>
-              {(calendar?.result?.data || [])?.map(
+              {(calendar?.result?.results || [])?.map(
                 (employee: any, index: any) => {
                   return (
                     <tr key={index}>
                       <td className="left-0 z-10 sticky bg-white px-2 p-5 text-center">
                         <input
                           type="checkbox"
-                          id={`${employee._id}`}
+                          id={`${employee.employee._id}`}
                           className="text-blue-600 transition duration-150 ease-in-out"
                           onChange={() =>
-                            !checkedBoxes.includes(employee._id)
-                              ? setCheckedBoxes([...checkedBoxes, employee._id])
+                            !checkedBoxes.includes(employee.employee._id)
+                              ? setCheckedBoxes([
+                                  ...checkedBoxes,
+                                  employee.employee._id,
+                                ])
                               : setCheckedBoxes(
                                   checkedBoxes.filter(
-                                    (id) => id !== employee._id
+                                    (id) => id !== employee.employee._id
                                   )
                                 )
                           }
-                          checked={checkedBoxes.includes(employee._id)}
+                          checked={checkedBoxes.includes(employee.employee._id)}
                         />
                       </td>
                       <td className="left-7 z-10 sticky bg-white w-10 text-center text-gray-900 text-sm">
                         {index + 1}
                       </td>
                       <td className="left-16 z-10 sticky bg-white p-2 text-gray-900 text-sm">
-                        {employee.employeeDetails.name}
+                        {employee.employee.name}
                       </td>
                       {/* {generateWorkPlan(employee?.workPlans) &&
                           generateWorkPlan(employee?.workPlans)?.map(
@@ -357,7 +364,9 @@ const WorkPlan = () => {
                                   }
                                   className={`flex flex-col text-xs font-normal h-10  rounded-md items-center justify-center gap-2 min-w-10 border border-red-200 ${
                                     employee.leaves.some((leave: any) => {
-                                      const leaveDate = new Date(leave.endDate);
+                                      const leaveDate = new Date(
+                                        leave.startDate
+                                      );
                                       return (
                                         leaveDate.getDate() ===
                                           day.date.getDate() &&

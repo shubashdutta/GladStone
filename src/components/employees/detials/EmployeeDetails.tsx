@@ -9,11 +9,15 @@ import { getValue } from "../../../utils/object";
 import { useGetSingleEmployeeDetails } from "../../../hooks/employee.hook";
 import DummyImage from "../../../assets/img_avatar.png";
 import CircleChart from "../../chart/CircleChart";
+import { useEffect, useState } from "react";
 
 const EmployeeDetails = () => {
   const { id } = useParams();
-  const { data: details } = useGetSingleEmployeeDetails(id!);
-
+  const [details, setDetails] = useState(null);
+  const { data: detail } = useGetSingleEmployeeDetails(id!);
+  useEffect(() => {
+    setDetails(detail?.response?.employeeDetails);
+  }, [detail, id]);
   const Tabs = [
     {
       label: "Personal Details",
@@ -40,56 +44,49 @@ const EmployeeDetails = () => {
           <div className="border shadow pt-5 px-12 rounded-xl min-w-[1000px]">
             <div className="flex justify-between pb-10">
               {/* user image and name post */}
-              <div className="flex gap-12 items-center">
+              <div className="flex gap-12 pt-5">
                 <div>
                   <img
-                    src={getValue(details, "profile.profile") || DummyImage}
+                    src={
+                      getValue(details, "personalDetails.profile") || DummyImage
+                    }
                     alt="image"
                     className="w-20 h-20 rounded-full "
                   />
                 </div>
                 <div>
                   <h4 className="text-xl font-semibold">
-                    {getValue(details, "profile.name")}
+                    {getValue(details, "personalDetails.name")}
                   </h4>
                   <p className="text-secondaryText text-base flex items-center gap-2">
-                    {getValue(details, "profile.company.companyName")}{" "}
+                    {getValue(
+                      details,
+                      "employmentInformation.companyDetails.companyName"
+                    )}{" "}
                     {/* <FaRegEdit className="text-primary" /> */}
                   </p>
                   <span className="text-sm">
-                    {getValue(details, "profile.job.title")}
+                    {getValue(
+                      details,
+                      "employmentInformation.jobDetails.title"
+                    )}
                   </span>
                 </div>
               </div>
               {/* leave */}
               <div className="pt-5 grid grid-cols-3 gap-5">
-                <div className="shadow-lg p-3 rounded-xl">
-                  <p className="text-base font-semibold mb-2">Total Leave</p>
-                  <CircleChart
-                    available={20}
-                    used={8}
-                    firstColor="#FF0000"
-                    secondColor="#E8E8E8"
-                  />
-                </div>
-                <div className="shadow-lg p-3 rounded-xl">
-                  <p className="text-base font-semibold mb-2">Sick Leave</p>
-                  <CircleChart
-                    available={3}
-                    used={12}
-                    firstColor="#22c55e"
-                    secondColor="#E8E8E8"
-                  />
-                </div>
-                <div className="shadow-lg p-3 rounded-xl">
-                  <p className="text-base font-semibold mb-2">Casual Leave</p>
-                  <CircleChart
-                    available={1}
-                    used={12}
-                    firstColor="#3b82f6"
-                    secondColor="#E8E8E8"
-                  />
-                </div>
+                {detail?.response?.leaveDetails?.map((items: any) => (
+                  <div className="shadow-lg p-3 rounded-xl">
+                    <p className="text-base font-semibold mb-2">
+                      {items.leaveType}
+                    </p>
+                    <CircleChart
+                      available={items.leaveAvailable}
+                      used={items.leaveUsed}
+                      secondColor="#E8E8E8"
+                    />
+                  </div>
+                ))}
 
                 {/* <p className="text-error text-base">
                   50 days due to home visit

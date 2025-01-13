@@ -16,7 +16,7 @@ const EmployementInformation: React.FC<Props> = ({ data }) => {
                     Job Title:
                   </td>
                   <td className="text-secondaryText text-lg px-4">
-                    {getValue(data, "profile.job.title")}
+                    {getValue(data, "employmentInformation.jobDetails.title")}
                   </td>
                 </tr>
                 <tr className="">
@@ -24,7 +24,10 @@ const EmployementInformation: React.FC<Props> = ({ data }) => {
                     Company:
                   </td>
                   <td className="text-secondaryText text-lg px-4">
-                    {getValue(data, "profile.company.companyName")}
+                    {getValue(
+                      data,
+                      "employmentInformation.companyDetails.companyName"
+                    )}
                   </td>
                 </tr>
                 <tr className="">
@@ -32,7 +35,10 @@ const EmployementInformation: React.FC<Props> = ({ data }) => {
                     Wokrstation:
                   </td>
                   <td className="text-secondaryText text-lg px-4">
-                    {getValue(data, "profile.workStation.name")}
+                    {getValue(
+                      data,
+                      "employmentInformation.workStationDetails.name"
+                    )}
                   </td>
                 </tr>
                 <tr className="">
@@ -40,7 +46,10 @@ const EmployementInformation: React.FC<Props> = ({ data }) => {
                     Job Description:
                   </td>
                   <td className="text-secondaryText text-lg text-justify px-4">
-                    {getValue(data, "profile.job.jobDescription")}
+                    {getValue(
+                      data,
+                      "employmentInformation.jobDetails.jobDescription"
+                    )}
                   </td>
                 </tr>
               </tbody>
@@ -56,7 +65,11 @@ const EmployementInformation: React.FC<Props> = ({ data }) => {
                     Working Hour
                   </td>
                   <td className="text-secondaryText text-lg ">
-                    {getValue(data, "profile.workingHours")} hrs. per day
+                    {getValue(
+                      data,
+                      "employmentInformation.workDetails.workingHours"
+                    )}{" "}
+                    hrs. per day
                   </td>
                 </tr>
                 <tr>
@@ -64,7 +77,11 @@ const EmployementInformation: React.FC<Props> = ({ data }) => {
                     Total Working Days
                   </td>
                   <td className="text-secondaryText text-lg ">
-                    {getValue(data, "profile.workingDays")} days per month
+                    {getValue(
+                      data,
+                      "employmentInformation.workDetails.workingDays"
+                    )}{" "}
+                    days per month
                   </td>
                 </tr>
                 <tr>
@@ -82,15 +99,17 @@ const EmployementInformation: React.FC<Props> = ({ data }) => {
               </tbody>
             </table>
           </div>
-          <div className="flex flex-col gap-1 p-8 bg-tableColor shadow-sm rounded-xl w-full">
+          <div className="flex flex-col gap-1 p-8 bg-tableColor shadow-sm rounded-xl w-full overflow-scroll">
             <h4 className="text-lg text-primaryText font-medium">
               Equipment & Accessories:
             </h4>
-            {getValue(data, "profile.equipments").map((item: any, index: any) => (
-              <span className="text-secondaryText text-lg" key={index}>
-                {item.replace(/['"]+/g, "")}
-              </span>
-            ))}
+            {getValue(data, "employmentInformation.workDetails.equipments").map(
+              (item: any, index: any) => (
+                <span className="text-secondaryText text-lg" key={index}>
+                  {item.replace(/['"]+/g, "")}
+                </span>
+              )
+            )}
           </div>
         </div>
       </div>

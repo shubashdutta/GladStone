@@ -6,9 +6,19 @@ import { useGetAllAttendance } from "../../hooks/attendance/attendance.hook";
 import Pagination from "../pagination/CustomPagination";
 import { getValue } from "../../utils/object";
 import { debounceApi } from "../../utils/debounce";
-import { get } from "../../api/client";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
+import { format } from "date-fns";
 
 const EmployeeAttendance = () => {
+  const { formDate, toDate, globalClient, globalWorkstation } =
+    useAuthContext();
+  const formattedFormDateDate = !formDate
+    ? format(new Date(), "yyyy-MM-dd")
+    : format(formDate, "yyyy-MM-dd");
+  const formattedToDate = !toDate
+    ? format(new Date(), "yyyy-MM-dd")
+    : format(toDate, "yyyy-MM-dd");
+
   const Header: TableHeader[] = [
     { title: "NAME" },
     { title: "WORK PLACE" },
@@ -19,28 +29,28 @@ const EmployeeAttendance = () => {
   ];
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
-
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [attendanceData, setAttendanceData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allAttendancesData, isLoading: attendanceLoading } =
-    useGetAllAttendance({
-      limit: 100,
-      page: currentPage,
-      refetchData,
-    });
+  const {
+    data: allAttendancesData,
+    isLoading: attendanceLoading,
+    refetch: refetchAttendance,
+  } = useGetAllAttendance({
+    limit: 100,
+    page: currentPage,
+    refetchData: false,
+    searchQuery: searchQuery,
 
-  const fetchSearchedAttendance = async () => {
-    const response = await get({
-      url: `api/v1/attendance/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
-
-    setAttendanceData(getValue(response, "attendances"));
-  };
-
+    filter: {
+      fromDate: formattedFormDateDate,
+      toDate: formattedToDate,
+      client: globalClient,
+      workStation: globalWorkstation,
+    },
+  });
   useEffect(() => {
     if (!attendanceLoading && allAttendancesData) {
       setAttendanceData(getValue(allAttendancesData, "attendances"));
@@ -60,13 +70,10 @@ const EmployeeAttendance = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedAttendance();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
+    refetchAttendance();
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+  }, [searchQuery, formDate, toDate, globalClient, globalWorkstation]);
 
   const onSearchChange = (val: string) => {
     setSearchValue(val);
@@ -96,10 +103,11 @@ const EmployeeAttendance = () => {
     { label: "CHECK OUT", key: "checkOut" },
     { label: "TOTAL HOUR", key: "totalHour" },
   ];
-  const exportData = allAttendancesData?.attendances?.results || [];
-  const filteredData = exportData.filter((item: any) =>
+  const exportData = getValue(allAttendancesData, "attendances.results", []);
+  const filteredData = exportData?.filter((item: any) =>
     checkedBoxes.includes(item._id)
   );
+
   return (
     <>
       <div>
@@ -112,6 +120,7 @@ const EmployeeAttendance = () => {
           searchPlaceHolder={"Search ..."}
           showButton={false}
           onSearchChange={onSearchChange}
+          showDuration={true}
         />
         <BaseTable
           showCheckBox={true}

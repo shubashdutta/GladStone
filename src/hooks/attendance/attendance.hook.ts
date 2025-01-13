@@ -13,13 +13,17 @@ export const useGetAllAttendance = ({
   page = 1,
   limit = 10,
   refetchData = false,
+  searchQuery = null as string | null,
+  filter = null as Record<string, any> | null,
 }) =>
   useQuery({
     queryKey: [ATTENDANCE_QUERY.attendance, limit, page, refetchData],
-    queryFn: () =>
-      get({
-        url: `api/v1/attendance/?page=${page}&limit=${limit}`,
-      }),
+    queryFn: () => {
+      const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
+      return get({
+        url: `api/v1/attendance/?page=${page}&limit=${limit}&search=${searchQuery}${filterQuery}`,
+      });
+    },
   });
 
 export const useGetSingleAttendanceDetails = (id: string) =>
@@ -65,7 +69,7 @@ export const useAbsentEmployee = () =>
   useMutation({
     mutationFn: (body: object) =>
       postWithToken({
-        url: "api/v1/attendance/mark-employee-absent",
+        url: "api/v1/attendance/mark-specific-employee-absent",
         body,
       }),
     onSuccess: (response) => {
@@ -85,14 +89,29 @@ export const useGetAllEmployeeAttendanceCalender = ({
   refetchData = false,
   dates = "",
   search = "",
-}) =>
-  useQuery({
+  client = null as string | null,
+  workStation = null as string | null,
+}) => {
+  const filterParams: Record<string, string> = { date: dates };
+
+  // Add `client` and `workstation` only if they are not null
+  if (client) {
+    filterParams.client = client;
+  }
+  if (workStation) {
+    filterParams.workStation = workStation;
+  }
+
+  const filterString = JSON.stringify(filterParams);
+
+  return useQuery({
     queryKey: [ATTENDANCE_QUERY.employee, limit, page, refetchData],
     queryFn: () =>
       get({
-        url: `api/v1/attendance/calendar/?page=${page}&limit=${limit}&filter={"date":"${dates}"}&search=${search} `,
+        url: `api/v1/attendance/calendar/?page=${page}&limit=${limit}&filter=${filterString}&search=${search}`,
       }),
   });
+};
 
 export const useDeleteAttendance = () =>
   useMutation({

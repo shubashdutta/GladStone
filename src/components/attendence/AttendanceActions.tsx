@@ -7,32 +7,32 @@ import Pagination from "../../components/pagination/CustomPagination";
 import { useGetAllEmployee } from "../../hooks/employee.hook";
 import PATH from "../../constants/path";
 import { useNavigate } from "react-router-dom";
-import { get } from "../../api/client";
 import { PERMISSION } from "../../config/permissions.config";
 import EmployeeActionTable from "../table/employees/EmployeeAttendanceActionTable";
 import { usePresentAllEmployee } from "../../hooks/attendance/attendance.hook";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 const AttendanceActions = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [employeeData, setEmployeeData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allEmployeesData, isLoading: employeeLoading } =
-    useGetAllEmployee({
-      limit: 100,
-      page: currentPage,
-      refetchData,
-    });
+  const {
+    data: allEmployeesData,
+    isLoading: employeeLoading,
+    refetch: employeeRefetch,
+  } = useGetAllEmployee({
+    limit: 100,
+    page: currentPage,
+    searchQuery: searchQuery,
+    filter: {
+      client: globalClient,
+      workStation: globalWorkstation,
+    },
+  });
   const { mutateAsync: markAllPresent } = usePresentAllEmployee();
-  const fetchSearchedEmployees = async () => {
-    const response = await get({
-      url: `api/v1/employee/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
-
-    setEmployeeData(getValue(response, "employees"));
-  };
 
   useEffect(() => {
     if (!employeeLoading && allEmployeesData) {
@@ -53,13 +53,9 @@ const AttendanceActions = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedEmployees();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
+    employeeRefetch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+  }, [searchQuery, globalClient, globalWorkstation]);
 
   const navigate = useNavigate();
 

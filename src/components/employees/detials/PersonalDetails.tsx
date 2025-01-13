@@ -17,7 +17,7 @@ const PersonalDetails: React.FC<Props> = ({ data }) => {
                   Full Name :
                 </td>
                 <td className="text-secondaryText text-sm">
-                  {getValue(data, "profile.name")}
+                  {getValue(data, "personalDetails.name")}
                 </td>
               </tr>
               {/* <tr className="">
@@ -32,7 +32,7 @@ const PersonalDetails: React.FC<Props> = ({ data }) => {
                   Nationality :
                 </td>
                 <td className="text-secondaryText text-base">
-                  {getValue(data, "profile.nationality")}
+                  {getValue(data, "personalDetails.nationality")}
                 </td>
               </tr>
               <tr className="">
@@ -40,21 +40,9 @@ const PersonalDetails: React.FC<Props> = ({ data }) => {
                   Gender :
                 </td>
                 <td className="text-secondaryText text-base">
-                  {getValue(data, "profile.gender")}
+                  {getValue(data, "personalDetails.gender")}
                 </td>
               </tr>
-              {/* <tr className="">
-                <td className="text-base text-primaryText font-medium">
-                  User Id
-                </td>
-                <td className="text-secondaryText text-base">Dawa Tamang</td>
-              </tr>
-              <tr className="">
-                <td className="text-base text-primaryText font-medium">
-                  Password
-                </td>
-                <td className="text-secondaryText text-base">dawa123</td>
-              </tr> */}
             </tbody>
           </table>
         </div>
@@ -67,7 +55,7 @@ const PersonalDetails: React.FC<Props> = ({ data }) => {
                   Contact Number
                 </td>
                 <td className="text-secondaryText text-base">
-                  {getValue(data, "profile.contact")}
+                  {getValue(data, "personalDetails.contact")}
                 </td>
               </tr>
               <tr className="">
@@ -75,22 +63,9 @@ const PersonalDetails: React.FC<Props> = ({ data }) => {
                   Email Address
                 </td>
                 <td className="text-secondaryText text-base">
-                  {getValue(data, "profile.email")}
+                  {getValue(data, "personalDetails.email")}
                 </td>
               </tr>
-              {/* <tr className="">
-                <td className="text-lg text-primaryText font-medium">
-                  {" "}
-                   Address
-                </td>
-                <td className="text-secondaryText text-lg">{getValue(data, "")}</td>
-              </tr> */}
-              {/* <tr className="">
-                <td className="text-lg text-primaryText font-medium">
-                  Current Address
-                </td>
-                <td className="text-secondaryText text-lg">Dubai,UAE</td>
-              </tr> */}
             </tbody>
           </table>
         </div>

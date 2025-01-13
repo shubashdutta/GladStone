@@ -10,7 +10,7 @@ import { debounceApi } from "../../utils/debounce";
 import Pagination from "../../components/pagination/CustomPagination";
 import {
   useDeleteWorkstation,
-  useGetAllWorkstationWithEmployee,
+  useGetAllWorkstationWithClient,
 } from "../../hooks/workstation.hook";
 import WorkstationTable from "../../components/table/resources/WorkstationTable";
 import AddWorkstationModal from "../../components/modal/resource/workstation/AddWorkstationModal";
@@ -28,32 +28,20 @@ const WorkStation = () => {
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [workStationData, setWorkstationData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allWorkStationData, isLoading: workStationLoading } =
-    useGetAllWorkstationWithEmployee({
-      limit: 100,
-      page: currentPage,
-      refetchData,
-    });
+  const {
+    data: allWorkStationData,
+
+    refetch: refetchWorkStations,
+  } = useGetAllWorkstationWithClient({
+    limit: 100,
+    page: currentPage,
+    searchQuery: searchQuery || "",
+  });
   const { data: allClientsData } = useGetAllClient({
     limit: 100,
     page: 1,
   });
-  const fetchSearchedWorkStations = async () => {
-    const response = await get({
-      url: `api/v1/workstation/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
-
-    setWorkstationData(getValue(response, "workstations.results"));
-  };
-
-  useEffect(() => {
-    if (!workStationLoading && allWorkStationData) {
-      setWorkstationData(getValue(allWorkStationData, "workstations"));
-    }
-  }, [allWorkStationData, workStationLoading]);
 
   useEffect(() => {
     const debounceSearchUser = debounceApi(
@@ -68,13 +56,10 @@ const WorkStation = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedWorkStations();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
+    refetchWorkStations();
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+  }, [searchQuery, refetchWorkStations]);
 
   const { mutateAsync: deleteClient, isPending: isDeleting } =
     useDeleteWorkstation();
@@ -185,10 +170,10 @@ const WorkStation = () => {
           checkedBoxes={checkedBoxes}
           setMasterChecked={setMasterChecked}
           setCheckedBoxes={setCheckedBoxes}
-          tableCheckedData={workStationData}
+          tableCheckedData={allWorkStationData}
           tableData={
             <WorkstationTable
-              data={workStationData}
+              data={allWorkStationData?.workstations?.results}
               checkedBoxes={checkedBoxes}
               masterChecked={masterChecked}
               onDelete={onDeleteClick}
@@ -199,7 +184,9 @@ const WorkStation = () => {
         />
         <Pagination
           handlePageChange={handlePageChange}
-          total={workStationData && getValue(workStationData, "totalPages")}
+          total={
+            allWorkStationData && getValue(allWorkStationData, "totalPages")
+          }
         />
       </div>
       <DeleteModal
@@ -219,7 +206,7 @@ const WorkStation = () => {
       />
       <UpdateWorkstationModal
         allClientsData={allClientsData}
-        visible={updateModal} 
+        visible={updateModal}
         onClose={onCloseClick}
         setVisible={setUpdateModal}
         title={"Update WorkStation"}

@@ -14,32 +14,38 @@ import {
 } from "../../hooks/employee.hook";
 import PATH from "../../constants/path";
 import { useNavigate } from "react-router-dom";
-import { get } from "../../api/client";
 import { PERMISSION } from "../../config/permissions.config";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 const AllEmployee = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
   const [id, setId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [employeeData, setEmployeeData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allEmployeesData, isLoading: employeeLoading } =
-    useGetAllEmployee({
-      limit: 100,
-      page: currentPage,
-      refetchData,
-    });
+  const {
+    data: allEmployeesData,
+    isLoading: employeeLoading,
+    refetch: EmployeeRefetch,
+  } = useGetAllEmployee({
+    page: currentPage,
+    searchQuery: searchQuery,
+    filter: {
+      client: globalClient,
+      workStation: globalWorkstation,
+    },
+  });
 
-  const fetchSearchedEmployees = async () => {
-    const response = await get({
-      url: `api/v1/employee/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
+  // const fetchSearchedEmployees = async () => {
+  //   const response = await get({
+  //     url: `api/v1/employee/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
+  //   });
 
-    setEmployeeData(getValue(response, "employees"));
-  };
+  //   setEmployeeData(getValue(response, "employees"));
+  // };
 
   useEffect(() => {
     if (!employeeLoading && allEmployeesData) {
@@ -60,13 +66,16 @@ const AllEmployee = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedEmployees();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
+    EmployeeRefetch();
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+  }, [
+    searchQuery,
+    EmployeeRefetch,
+    allEmployeesData,
+    globalClient,
+    globalWorkstation,
+  ]);
 
   const { mutateAsync: deleteClient, isPending: isDeleting } =
     useDeleteEmployee();
