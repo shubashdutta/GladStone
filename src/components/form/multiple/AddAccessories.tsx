@@ -16,9 +16,9 @@ const AddAccessories: React.FC<Props> = ({
   setHighlights,
   highlights,
 }) => {
+  console.log(highlights);
   const [newHighlight, setNewHighlight] = useState("");
   const [editIndex, setEditIndex] = useState<number | null>(null);
-
 
   const validationRules: {
     [key: string]: string | { value: RegExp; message: string };
@@ -37,7 +37,7 @@ const AddAccessories: React.FC<Props> = ({
   };
 
   const handleDeleteHighlight = (index: number) => {
-    const updatedHighlights = highlights.filter((_, i) => i !== index);
+    const updatedHighlights = highlights?.filter((_, i) => i !== index);
     setHighlights(updatedHighlights);
   };
 
@@ -47,7 +47,7 @@ const AddAccessories: React.FC<Props> = ({
   };
 
   const handleSaveEdit = () => {
-    if (editIndex !== null && newHighlight.trim() !== "") {
+    if (editIndex !== null && newHighlight?.trim() !== "") {
       const updatedHighlights = [...highlights];
       updatedHighlights[editIndex] = { data: newHighlight };
       setHighlights(updatedHighlights);
@@ -84,25 +84,28 @@ const AddAccessories: React.FC<Props> = ({
         </div>
       </div>
       <div className="w-full flex flex-col gap-5">
-        {highlights.map((item:any, index) => (
-          <div key={index} className="w-full justify-between flex gap-5 pt-5">
-            <div className="text-[#909090] text-sm">{item.data ? item.data : item}</div>
-            <div className="flex gap-2">
-              <div
-                className="h-10 w-10 bg-green-600 rounded-md flex items-center justify-center cursor-pointer"
-                onClick={() => handleDeleteHighlight(index)}
-              >
-                <FaTrash className="text-white" />
+        {Array.isArray(highlights) &&
+          highlights?.map((item: any, index) => (
+            <div key={index} className="w-full justify-between flex gap-5 pt-5">
+              <div className="text-[#909090] text-sm">
+                {item.data ? item.data : item}
               </div>
-              <div
-                className="h-10 w-10 bg-green-600 rounded-md flex items-center justify-center cursor-pointer"
-                onClick={() => handleEditHighlight(index)}
-              >
-                <FaEdit className="text-white" />
+              <div className="flex gap-2">
+                <div
+                  className="h-10 w-10 bg-green-600 rounded-md flex items-center justify-center cursor-pointer"
+                  onClick={() => handleDeleteHighlight(index)}
+                >
+                  <FaTrash className="text-white" />
+                </div>
+                <div
+                  className="h-10 w-10 bg-green-600 rounded-md flex items-center justify-center cursor-pointer"
+                  onClick={() => handleEditHighlight(index)}
+                >
+                  <FaEdit className="text-white" />
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import useExportToExcel from "../../hooks/export/useExport";
 import { useGetAllClient } from "../../hooks/client.hook";
 import { useAuthContext } from "../../hooks/contextConsumer.hook";
+import { useLocation } from "react-router-dom";
 
 interface CommonFilterProps {
   buttonName?: string;
@@ -76,6 +77,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
       page: 1,
       filter: globalClient,
     });
+  const location = useLocation();
   const { exportToExcel } = useExportToExcel();
 
   const [visible, setVisible] = useState(false);
@@ -100,7 +102,12 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
 
   useEffect(() => {
     refetchWorkstation();
+    setGlobalWorkstation(null);
   }, [globalClient, refetchWorkstation]);
+  useEffect(() => {
+    setGlobalClient("");
+    setGlobalWorkstation(null);
+  }, [location.pathname]);
   const handlExport = () => {
     exportToExcel({
       headers,
@@ -190,7 +197,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
               <div className="flex items-center">
                 <select
                   className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-2.5"
-                  defaultValue={globalClient}
+                  value={globalClient}
                   style={{
                     textOverflow: "ellipsis",
                     overflow: "hidden",
@@ -200,10 +207,8 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
                     setGlobalClient(e.target.value);
                   }}
                 >
-                  <option value="" disabled>
-                    select Client{" "}
-                  </option>
-                  {clientData.map((clients: any) => (
+                  <option value="">All Client </option>
+                  {clientData?.map((clients: any) => (
                     <option
                       key={clients.value}
                       value={clients.value}
@@ -222,7 +227,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
                 <div className="flex items-center">
                   <select
                     className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-2.5"
-                    defaultValue={globalWorkstation}
+                    value={globalWorkstation}
                     style={{
                       textOverflow: "ellipsis",
                       overflow: "hidden",
@@ -232,9 +237,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
                       setGlobalWorkstation(e.target.value);
                     }}
                   >
-                    <option value="" disabled>
-                      Select a workstation
-                    </option>
+                    <option value="">Select a workstation</option>
                     {workstationData?.map((workstation: any) => (
                       <option
                         key={workstation.value}
@@ -285,9 +288,9 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
           <PermissionWrapper permissions={permissions || []}>
             <div className="flex gap-3 justify-end items-center">
               <Button
-                title="Present"
+                title="Present All Employees"
                 type="button"
-                styles="bg-green-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 h-8"
+                styles="bg-green-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-auto h-8"
                 onClick={onPresentClick} // Trigger Present Function
               />
               {/* <Button

@@ -8,6 +8,7 @@ interface Props {
   defaultValue?: Date;
   style?: string;
   name: string; // Add a name prop
+  maxval?: Date;
 }
 
 const CustomDatePicker: React.FC<Props> = ({ defaultValue, style, name }) => {

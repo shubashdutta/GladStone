@@ -18,7 +18,7 @@ const MultipleFile: React.FC<Props> = ({
     register,
     formState: { errors },
   } = useFormContext();
-
+  console.log(selectedFiles);
   const fileInputRefs = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -72,9 +72,9 @@ const MultipleFile: React.FC<Props> = ({
         <span className="ml-2">Add Files</span>
       </button>
 
-      {selectedFiles.length > 0 && (
+      {selectedFiles?.length > 0 && (
         <ul className="list-disc mt-2">
-          {selectedFiles.map((file, index) => (
+          {selectedFiles?.map((file, index) => (
             <li
               key={index}
               className="flex justify-between items-center p-2 border rounded mt-1"
