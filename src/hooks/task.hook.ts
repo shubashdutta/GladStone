@@ -59,12 +59,26 @@ export const useGetSingleTaskDetails = (id: string) =>
       return getValue(response, "task");
     },
   });
-
 export const useDeleteTask = () =>
   useMutation({
     mutationFn: ({ id }: { id: string }) =>
       deleteApi({
         url: `api/v1/task/${id}`,
+      }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [TASKS_QUERY.task],
+      });
+      return response;
+    },
+  });
+
+export const useUpdateTaskStatus = () =>
+  useMutation({
+    mutationFn: ({ id, body }: { id: string; body: object }) =>
+      put({
+        url: `api/v1/task/change-status/${id}`,
+        body,
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({

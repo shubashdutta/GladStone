@@ -17,6 +17,7 @@ import { useNavigate } from "react-router-dom";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import StatusChangeModal from "../../components/modal/task/StatusChangeModal";
 
 const Tasks = () => {
   const [id, setId] = useState<string>("");
@@ -28,6 +29,7 @@ const Tasks = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [taskData, setTaskData] = useState([]);
   const [refetchData, setRefetchData] = useState(false);
+  const [updateStatus, setUpdateStatus] = useState(false);
 
   const { data: allTasksData, isLoading: taskLoading } = useGetAllTasks({
     limit: 10,
@@ -79,6 +81,7 @@ const Tasks = () => {
     { title: "TITLE" },
     { title: "ASSIGNED TO" },
     { title: "DUE DATE" },
+    { title: "STATUS" },
   ];
 
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
@@ -107,6 +110,10 @@ const Tasks = () => {
   };
   const onViewClick = (id: string) => {
     navigate(`${PATH.tasksDetails}/${id}`);
+  };
+  const onStatusChange = (id: string) => {
+    setId(id);
+    setUpdateStatus(true);
   };
 
   const onSearchChange = (val: string) => {
@@ -162,6 +169,7 @@ const Tasks = () => {
               onDelete={onDeleteClick}
               onEdit={onEditClick}
               onView={onViewClick}
+              onStatusClick={onStatusChange}
             />
           }
         />
@@ -190,6 +198,14 @@ const Tasks = () => {
         onClose={onCloseClick}
         setVisible={setUpdateModal}
         title={"Update Tasks"}
+        id={id}
+        methods={methods}
+      />
+      <StatusChangeModal
+        visible={updateStatus}
+        onClose={onCloseClick}
+        setVisible={setUpdateStatus}
+        title={"Change Status"}
         id={id}
         methods={methods}
       />
