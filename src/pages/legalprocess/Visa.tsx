@@ -22,8 +22,10 @@ import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
 import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 const Visa = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
   const [id, setId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -33,21 +35,29 @@ const Visa = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [visaData, setVisaData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allVisasData, isLoading: visaLoading } = useGetAllVisaProcess({
+  const {
+    data: allVisasData,
+    isLoading: visaLoading,
+    refetch: visaRefetch,
+  } = useGetAllVisaProcess({
     limit: 10,
     page: currentPage,
-    refetchData,
+    searchQuery: searchQuery,
+    filter: {
+      status: "pending",
+      client: globalClient,
+      workStation: globalWorkstation,
+    },
   });
 
-  const fetchSearchedVisa = async () => {
-    const response = await get({
-      url: `api/v1/process/visa-process/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
+  // const fetchSearchedVisa = async () => {
+  //   const response = await get({
+  //     url: `api/v1/process/visa-process/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
+  //   });
 
-    setVisaData(getValue(response, "visaProcess"));
-  };
+  //   setVisaData(getValue(response, "visaProcess"));
+  // };
 
   useEffect(() => {
     if (!visaLoading && allVisasData) {
@@ -68,13 +78,10 @@ const Visa = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedVisa();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
+    visaRefetch();
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+  }, [searchQuery, visaRefetch, globalClient, globalWorkstation]);
   const { mutateAsync: deleteClient, isPending: isDeleting } =
     useDeleteVisaProcess();
 
@@ -157,6 +164,7 @@ const Visa = () => {
   const pages = [
     { name: "Visa", path: `${PATH.visa}` },
     { name: "Visa Approved", path: `${PATH.visaApprove}` },
+    { name: "Visa Rejected", path: `${PATH.visaRejected}` },
   ];
 
   return (

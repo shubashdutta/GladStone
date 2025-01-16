@@ -4,12 +4,15 @@ import { queryClient } from "../../main";
 
 const MEDICALINSURANCE_QUERY = {
   medicalInsurance: "medicalInsurance",
+  medicalInsuranceDetails: "medicalInsuranceDetails",
 };
 
 export const useGetAllMedicalInsurance = ({
   page = 1,
   limit = 10,
   refetchData = false,
+  search = null as string | null,
+  filter = null as Record<string, any> | null,
 }) =>
   useQuery({
     queryKey: [
@@ -18,10 +21,12 @@ export const useGetAllMedicalInsurance = ({
       page,
       refetchData,
     ],
-    queryFn: () =>
-      get({
-        url: `api/v1/process/medical-insurance/?page=${page}&limit=${limit}`,
-      }),
+    queryFn: () => {
+      const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
+      return get({
+        url: `api/v1/process/medical-insurance/?page=${page}&limit=${limit}&search=${search}${filterQuery}`,
+      });
+    },
   });
 
 export const useAddMedicalInsurance = () =>
@@ -41,7 +46,7 @@ export const useAddMedicalInsurance = () =>
 
 export const useGetSingleMedicalInsuranceDetails = (id: string) =>
   useQuery({
-    queryKey: [MEDICALINSURANCE_QUERY.medicalInsurance, id],
+    queryKey: [MEDICALINSURANCE_QUERY.medicalInsuranceDetails, id],
     queryFn: () => get({ url: `api/v1/process/medical-insurance/${id}/` }),
     refetchOnWindowFocus: false,
     staleTime: 5000,

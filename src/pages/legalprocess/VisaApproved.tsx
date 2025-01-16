@@ -22,8 +22,10 @@ import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
 import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 import VisaApproveTable from "../../components/table/legalProcess/VisaApprovalTable";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 const VisaApproved = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
   const [id, setId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -33,21 +35,22 @@ const VisaApproved = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [visaData, setVisaData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allVisasData, isLoading: visaLoading } = useGetAllVisaProcess({
+  const {
+    data: allVisasData,
+    isLoading: visaLoading,
+    refetch: visaRefetch,
+  } = useGetAllVisaProcess({
     limit: 10,
     page: currentPage,
-    refetchData,
+
+    searchQuery: searchQuery,
+    filter: {
+      status: "approved",
+      client: globalClient,
+      workStation: globalWorkstation,
+    },
   });
-
-  const fetchSearchedVisa = async () => {
-    const response = await get({
-      url: `api/v1/process/visa-process/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
-
-    setVisaData(getValue(response, "visaProcess"));
-  };
 
   useEffect(() => {
     if (!visaLoading && allVisasData) {
@@ -68,13 +71,9 @@ const VisaApproved = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedVisa();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
+    visaRefetch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+  }, [searchQuery, visaRefetch, globalClient, globalWorkstation]);
   const { mutateAsync: deleteClient, isPending: isDeleting } =
     useDeleteVisaProcess();
 
@@ -108,9 +107,7 @@ const VisaApproved = () => {
     setVisible(true);
     setId(id);
   };
-  const onApplyBtnClick = () => {
-    setModalVisible(true);
-  };
+
   const onEditClick = (id: string) => {
     setId(id);
     setUpdateModal(true);
@@ -157,6 +154,7 @@ const VisaApproved = () => {
   const pages = [
     { name: "Visa", path: `${PATH.visa}` },
     { name: "Visa Approved", path: `${PATH.visaApprove}` },
+    { name: "Visa Rejected", path: `${PATH.visaRejected}` },
   ];
 
   return (
@@ -170,10 +168,7 @@ const VisaApproved = () => {
           onExportButton={onExport}
           searchPlaceHolder={"Search ..."}
           onSearchChange={onSearchChange}
-          showExtraButton={true}
           showSearch
-          extraButtonName="Apply Visa"
-          onExtraButtonCLick={onApplyBtnClick}
           permissions={[
             PERMISSION.MANAGE_LEGAL_PROCESS,
             PERMISSION.CREATE_LEGAL_PROCESS,

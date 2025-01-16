@@ -15,7 +15,6 @@ import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 import PATH from "../../constants/path";
 import {
   useDeleteLeave,
-  useGetAllLeaveRequest,
   useUpdateLeaveStatus,
 } from "../../hooks/leave/leaveRequest.hook";
 
@@ -26,8 +25,10 @@ import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
 import LeaveEmployeelistTable from "../../components/table/leave/LeaveEmployeelistTable";
 import { useGetAllEmployee } from "../../hooks/employee.hook";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 const LeaveEmployeeList = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
   const [id, setId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -38,34 +39,14 @@ const LeaveEmployeeList = () => {
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [leaveRequestData, setLeaveRequestData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allLeaveRequestsData, isLoading: leaveRequestLoading } =
-    useGetAllLeaveRequest({
-      limit: 10,
+  const { data: allEmployeesData, refetch: employeeRefetch } =
+    useGetAllEmployee({
+      limit: 100,
       page: currentPage,
-      refetchData,
+      searchQuery: searchQuery,
+      filter: { client: globalClient, workStation: globalWorkstation },
     });
-  const { data: allEmployeesData } = useGetAllEmployee({
-    limit: 100,
-    page: currentPage,
-    refetchData,
-  });
-
-  const fetchSearchedLeaveRequests = async () => {
-    const response = await get({
-      url: `api/v1/leave/request/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
-
-    setLeaveRequestData(getValue(response, "leaveRequests"));
-  };
-
-  useEffect(() => {
-    if (!leaveRequestLoading && allLeaveRequestsData) {
-      setLeaveRequestData(getValue(allLeaveRequestsData, "leaveRequests"));
-    }
-  }, [allLeaveRequestsData, leaveRequestLoading]);
 
   useEffect(() => {
     const debounceSearchUser = debounceApi(
@@ -80,13 +61,8 @@ const LeaveEmployeeList = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedLeaveRequests();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+    employeeRefetch();
+  }, [searchQuery, employeeRefetch, globalClient, globalWorkstation]);
   const { mutateAsync: deleteClient, isPending: isDeleting } = useDeleteLeave();
   const { mutateAsync: updateStatus, isPending: isStatusUpdating } =
     useUpdateLeaveStatus();
@@ -187,7 +163,9 @@ const LeaveEmployeeList = () => {
 
   const pages = [
     { name: "Leave Request", path: `${PATH.leaveRequest}` },
-    { name: "leave History", path: `${PATH.leaveHistory}` },
+    { name: "Leave  Approved", path: `${PATH.leaveRequestApproved}` },
+    { name: "Leave  Rejected", path: `${PATH.leaveRequestRejected}` },
+    // { name: "leave History", path: `${PATH.leaveHistory}` },
     { name: "Manage Leave", path: `${PATH.manageLeave}` },
     { name: "Leave Employee List", path: `${PATH.leaveEmployeelist}` },
   ];
@@ -234,7 +212,10 @@ const LeaveEmployeeList = () => {
         />
         <Pagination
           handlePageChange={handlePageChange}
-          total={leaveRequestData && getValue(leaveRequestData, "totalPages")}
+          total={
+            allEmployeesData &&
+            getValue(allEmployeesData, "employees.totalPages")
+          }
         />
       </div>
       <DeleteModal

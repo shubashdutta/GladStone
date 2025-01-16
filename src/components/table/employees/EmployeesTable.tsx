@@ -4,6 +4,7 @@ import { getValue } from "../../../utils/object";
 import { FaEye } from "react-icons/fa6";
 import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
+import { formatDate } from "../../../utils/date";
 interface EmployeeProps {
   data: any[];
   showCheckBox?: boolean;
@@ -51,16 +52,19 @@ const EmployeeTable: React.FC<EmployeeProps> = ({
               {getValue(item, "jobTitle")}
             </td>
             <td className="text-sm text-start p-5">
-              {getValue(item, "passportId")}
-            </td>
-            <td className="text-sm text-start p-5 max-w-md">
-              {getValue(item, "workStation")}
+              {formatDate(getValue(item, "joiningDate"), "yyyy-MM-DD")}
             </td>
             <td className="text-sm text-start p-5">
-              {getValue(item, "visaId")}
+              {getValue(item, "passportId")}
+            </td>
+            <td className="text-sm text-start p-5">
+              {getValue(item, "entryPermitId")}
             </td>
             <td className="text-sm text-start p-5">
               {getValue(item, "emirateId")}
+            </td>
+            <td className="text-sm text-start p-5 max-w-md">
+              {getValue(item, "workStation")}
             </td>
 
             {showAction && (

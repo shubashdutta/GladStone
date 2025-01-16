@@ -21,7 +21,9 @@ import MedicalApprovalStatusChangeModal from "../../components/modal/legalproces
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 const MedicalApproval = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
   const [id, setId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -31,22 +33,28 @@ const MedicalApproval = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [medicalApprovalData, setMedicalApprovalData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allMedicalApprovalsData, isLoading: medicalApprovalLoading } =
-    useGetAllMedicalApproval({
-      limit: 10,
-      page: currentPage,
-      refetchData,
-    });
+  const {
+    data: allMedicalApprovalsData,
+    isLoading: medicalApprovalLoading,
+    refetch: medicalApprovalRefetch,
+  } = useGetAllMedicalApproval({
+    limit: 10,
+    page: currentPage,
+    search: searchQuery,
+    filter: {
+      client: globalClient,
+      workStation: globalWorkstation,
+    },
+  });
 
-  const fetchSearchedMedicalApproval = async () => {
-    const response = await get({
-      url: `api/v1/process/medical-approval/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
+  // const fetchSearchedMedicalApproval = async () => {
+  //   const response = await get({
+  //     url: `api/v1/process/medical-approval/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
+  //   });
 
-    setMedicalApprovalData(getValue(response, "medicalApprovals"));
-  };
+  //   setMedicalApprovalData(getValue(response, "medicalApprovals"));
+  // };
 
   useEffect(() => {
     if (!medicalApprovalLoading && allMedicalApprovalsData) {
@@ -69,13 +77,9 @@ const MedicalApproval = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedMedicalApproval();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
+    medicalApprovalRefetch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+  }, [searchQuery, globalClient, globalWorkstation, medicalApprovalRefetch]);
   const navigate = useNavigate();
   const { mutateAsync: deleteClient, isPending: isDeleting } =
     useDeleteMedicalApproval();
@@ -171,10 +175,14 @@ const MedicalApproval = () => {
           checkedBoxes={checkedBoxes}
           setMasterChecked={setMasterChecked}
           setCheckedBoxes={setCheckedBoxes}
-          tableCheckedData={getValue(medicalApprovalData, "results") || []}
+          tableCheckedData={
+            getValue(allMedicalApprovalsData, "workPermits.results") || []
+          }
           tableData={
             <MedicalApprovalTable
-              data={getValue(medicalApprovalData, "results") || []}
+              data={
+                getValue(allMedicalApprovalsData, "workPermits.results") || []
+              }
               checkedBoxes={checkedBoxes}
               masterChecked={masterChecked}
               onDelete={onDeleteClick}

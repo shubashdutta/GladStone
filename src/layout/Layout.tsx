@@ -69,6 +69,9 @@ import WorkstationEmployeeDetails from "../components/table/resources/Workstatio
 import LeaveEmployeeList from "../pages/leave/LeaveEmployeeList";
 import VisaApproved from "../pages/legalprocess/VisaApproved";
 import ClientEmployee from "../pages/company/ClientEmployee";
+import VisaRejected from "../pages/legalprocess/VisaRejected";
+import LeaveRequestApproved from "../pages/leave/LeaveRequestApproved";
+import LeaveRequestRejected from "../pages/leave/LeaveReqestRejected";
 // import ManualSalary from "../pages/payroll/AddManualSalary";
 
 const Layout = () => {
@@ -186,6 +189,7 @@ const Layout = () => {
                 <Route path={PATH.others} element={<Others />} />
                 <Route path={PATH.visa} element={<Visa />} />
                 <Route path={PATH.visaApprove} element={<VisaApproved />} />
+                <Route path={PATH.visaRejected} element={<VisaRejected />} />
                 <Route
                   path={PATH.medicalApproval}
                   element={<MedicalApproval />}
@@ -215,6 +219,14 @@ const Layout = () => {
                 <Route path={PATH.shift} element={<Shifts />} />
 
                 <Route path={PATH.leaveRequest} element={<LeaveRequest />} />
+                <Route
+                  path={PATH.leaveRequestApproved}
+                  element={<LeaveRequestApproved />}
+                />
+                <Route
+                  path={PATH.leaveRequestRejected}
+                  element={<LeaveRequestRejected />}
+                />
                 <Route path={PATH.leaveHistory} element={<LeaveHistory />} />
                 <Route path={PATH.manageLeave} element={<ManageLeave />} />
                 <Route

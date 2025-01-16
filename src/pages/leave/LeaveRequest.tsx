@@ -24,8 +24,10 @@ import RejectModal from "../../components/modal/RejectModal";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 const LeaveRequest = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
   const [id, setId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -39,12 +41,20 @@ const LeaveRequest = () => {
   const [leaveRequestData, setLeaveRequestData] = useState([]);
   const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allLeaveRequestsData, isLoading: leaveRequestLoading } =
-    useGetAllLeaveRequest({
-      limit: 10,
-      page: currentPage,
-      refetchData,
-    });
+  const {
+    data: allLeaveRequestsData,
+    isLoading: leaveRequestLoading,
+    refetch: leaveRequestRefetch,
+  } = useGetAllLeaveRequest({
+    limit: 10,
+    page: currentPage,
+    refetchData,
+    filter: {
+      search: searchQuery,
+      client: globalClient,
+      workStation: globalWorkstation,
+    },
+  });
 
   const fetchSearchedLeaveRequests = async () => {
     const response = await get({
@@ -73,13 +83,14 @@ const LeaveRequest = () => {
   }, [searchValue]);
 
   useEffect(() => {
+    leaveRequestRefetch;
     if (searchQuery) {
       fetchSearchedLeaveRequests();
     } else {
       setRefetchData((prev) => !prev);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+  }, [searchQuery, globalClient, globalWorkstation]);
   const { mutateAsync: deleteClient, isPending: isDeleting } = useDeleteLeave();
   const { mutateAsync: updateStatus, isPending: isStatusUpdating } =
     useUpdateLeaveStatus();
@@ -183,7 +194,9 @@ const LeaveRequest = () => {
 
   const pages = [
     { name: "Leave Request", path: `${PATH.leaveRequest}` },
-    { name: "leave History", path: `${PATH.leaveHistory}` },
+    { name: "Leave  Approved", path: `${PATH.leaveRequestApproved}` },
+    { name: "Leave  Rejected", path: `${PATH.leaveRequestRejected}` },
+    // { name: "leave History", path: `${PATH.leaveHistory}` },
     { name: "Manage Leave", path: `${PATH.manageLeave}` },
     { name: "Leave Employee List", path: `${PATH.leaveEmployeelist}` },
   ];

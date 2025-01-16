@@ -26,7 +26,7 @@ const LeaveRequestDetails = () => {
                         Employee Name:
                       </th>
                       <td className="text-sm text-secondaryText">
-                        {getValue(details, "employee")}
+                        {getValue(details, "employee.name")}
                       </td>
                     </tr>
                     <tr className="">
@@ -34,7 +34,7 @@ const LeaveRequestDetails = () => {
                         leave Type :
                       </th>
                       <td className="text-sm text-secondaryText">
-                        {getValue(details, "leaveType")}
+                        {getValue(details, "leaveType.type")}
                       </td>
                     </tr>
                     <tr className="">

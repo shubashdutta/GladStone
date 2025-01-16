@@ -21,8 +21,10 @@ import WorkPermitStatusChangeModal from "../../components/modal/legalprocess/wor
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 const WorkPermit = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
   const [id, setId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -32,22 +34,28 @@ const WorkPermit = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [workPermitData, setWorkPermitData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allWorkPermitsData, isLoading: workPermitLoading } =
-    useGetAllworkPermitProcess({
-      limit: 10,
-      page: currentPage,
-      refetchData,
-    });
+  const {
+    data: allWorkPermitsData,
+    isLoading: workPermitLoading,
+    refetch: workPermitRefetch,
+  } = useGetAllworkPermitProcess({
+    limit: 10,
+    page: currentPage,
+    search: searchQuery,
+    filter: {
+      client: globalClient,
+      workstation: globalWorkstation,
+    },
+  });
 
-  const fetchSearchedWorkPermits = async () => {
-    const response = await get({
-      url: `api/v1/process/work-permit/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
+  // const fetchSearchedWorkPermits = async () => {
+  //   const response = await get({
+  //     url: `api/v1/process/work-permit/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
+  //   });
 
-    setWorkPermitData(getValue(response, "workPermits"));
-  };
+  //   setWorkPermitData(getValue(response, "workPermits"));
+  // };
 
   useEffect(() => {
     if (!workPermitLoading && allWorkPermitsData) {
@@ -68,13 +76,8 @@ const WorkPermit = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedWorkPermits();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+    workPermitRefetch();
+  }, [searchQuery, workPermitRefetch, globalClient, globalWorkstation]);
   const navigate = useNavigate();
   const { mutateAsync: deleteClient, isPending: isDeleting } =
     useDeleteworkPermitProcess();

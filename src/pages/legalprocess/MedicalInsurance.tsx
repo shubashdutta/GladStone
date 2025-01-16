@@ -19,8 +19,10 @@ import MedicalInsuranceStatusChangeModal from "../../components/modal/legalproce
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 const MedicalInsurance = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
   const [id, setId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -30,27 +32,25 @@ const MedicalInsurance = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [medicalInsuranceData, setMedicalInsuranceData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allMedicalInsurancesData, isLoading: medicalInsuranceLoading } =
-    useGetAllMedicalInsurance({
-      limit: 10,
-      page: currentPage,
-      refetchData,
-    });
-
-  const fetchSearchedEmployees = async () => {
-    const response = await get({
-      url: `api/v1/process/medical-insurance/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
-
-    setMedicalInsuranceData(getValue(response, "medicalInsurances"));
-  };
+  const {
+    data: allMedicalInsurancesData,
+    isLoading: medicalInsuranceLoading,
+    refetch: medicalInsuranceRefetch,
+  } = useGetAllMedicalInsurance({
+    limit: 10,
+    page: currentPage,
+    search: searchQuery,
+    filter: {
+      client: globalClient,
+      workStation: globalWorkstation,
+    },
+  });
 
   useEffect(() => {
     if (!medicalInsuranceLoading && allMedicalInsurancesData) {
       setMedicalInsuranceData(
-        getValue(allMedicalInsurancesData, "medicalInsurances")
+        getValue(allMedicalInsurancesData, "workPermits")
       );
     }
   }, [allMedicalInsurancesData, medicalInsuranceLoading]);
@@ -68,13 +68,9 @@ const MedicalInsurance = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedEmployees();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
+    medicalInsuranceRefetch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+  }, [searchQuery, medicalInsuranceRefetch, globalClient, globalWorkstation]);
   const navigate = useNavigate();
   const { mutateAsync: deleteClient, isPending: isDeleting } =
     useDeleteMedicalInsurance();
@@ -144,7 +140,6 @@ const MedicalInsurance = () => {
     const currentPage = data.selected + 1;
     setCurrentPage(currentPage);
   };
-
   return (
     <>
       <div className="px-8">
@@ -171,10 +166,14 @@ const MedicalInsurance = () => {
           checkedBoxes={checkedBoxes}
           setMasterChecked={setMasterChecked}
           setCheckedBoxes={setCheckedBoxes}
-          tableCheckedData={getValue(medicalInsuranceData, "results") || []}
+          tableCheckedData={
+            getValue(allMedicalInsurancesData, "workPermits.results") || []
+          }
           tableData={
             <MedicalInsuranceTable
-              data={getValue(medicalInsuranceData, "results") || []}
+              data={
+                getValue(allMedicalInsurancesData, "workPermits.results") || []
+              }
               checkedBoxes={checkedBoxes}
               masterChecked={masterChecked}
               onDelete={onDeleteClick}

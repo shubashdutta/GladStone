@@ -11,7 +11,7 @@ import { useAuthContext } from "../../../hooks/contextConsumer.hook";
 import { removeCookie } from "../../../utils/cookie";
 import { AUTH_COOKIE_CONFIG } from "../../../constants/common";
 import { getValue } from "../../../utils/object";
-/* import useClickOutside from "../../../hooks/useClickOutside"; */
+import { useClickOutside } from "../../../hooks/useClickOutside";
 interface IuserDropDownProps {
   img: string;
   name: string;
@@ -20,6 +20,7 @@ interface IuserDropDownProps {
 }
 const UserDropDown: React.FC<IuserDropDownProps> = ({ img, userProfile }) => {
   const profileRef = useRef(null);
+  const ignoreClickRef = useRef(null);
   const [isopen, setIsOpen] = useState(false);
   const { setIsLoggedIn } = useAuthContext();
   const onLogoutClick = () => {
@@ -28,7 +29,8 @@ const UserDropDown: React.FC<IuserDropDownProps> = ({ img, userProfile }) => {
     removeCookie(AUTH_COOKIE_CONFIG.userAccessToken);
     removeCookie(AUTH_COOKIE_CONFIG.userRefreshToken);
   };
-  /*   useClickOutside(profileRef, () => setIsOpen(false)); */
+  useClickOutside(profileRef, isopen, setIsOpen, [ignoreClickRef]);
+
   return (
     <div
       ref={profileRef}
@@ -46,13 +48,13 @@ const UserDropDown: React.FC<IuserDropDownProps> = ({ img, userProfile }) => {
         <>
           <div
             className={
-              "absolute overflow-hidden  top-full transition-all right-0 mt-2 shadow-2xl w-[250px] p-5  bg-white rounded-lg z-50 " +
+              "absolute overflow-hidden  top-full transition-all right-0 mt-2 shadow-2xl w-[250px] p-2  bg-white rounded-lg z-50 " +
               (isopen ? "block " : "hidden")
             }
           >
             <div
               className={
-                "bg-white text-black p-2 rounded-md flex flex-col items-center z-50  "
+                "bg-white text-black p-1 rounded-md flex flex-col items-center z-50  w-auto overflow-hidden "
               }
             >
               <div className="w-24 h-24 rounded-full overflow-hidden mb-5">
@@ -62,22 +64,34 @@ const UserDropDown: React.FC<IuserDropDownProps> = ({ img, userProfile }) => {
                   alt=""
                 />
               </div>
-              <p className="whitespace-nowrap pr-4 text-sm md:text-xl ">
+              <p className=" pr-4 text-sm md:text-xl ">
                 {userProfile?.name
                   ? userProfile?.name
                   : userProfile?.role?.label}
               </p>
-              <div className="text-gray-500 my-3 flex flex-col gap-3">
-                <p className=" pr-4 text-xs md:text-sm cursor-pointer flex items-center gap-3 text-wrap">
-                  {" "}
-                  <CiMail className="text-primary" size={20} />
-                  {userProfile?.email}
-                </p>
-                <p className=" pr-4 text-xs md:text-sm cursor-pointer flex items-center gap-3">
+              <div
+                ref={ignoreClickRef}
+                className="text-gray-500 my-3 flex flex-col gap-3 break-words w-full "
+              >
+                <div className="pr-4 text-xs md:text-sm cursor-pointer flex  gap-3 break-words text-wrap w-full">
+                  <div>
+                    <CiMail className="text-primary mt-1" size={20} />
+                  </div>
+                  <span
+                    style={{
+                      wordBreak: "break-all",
+                    }}
+                  >
+                    {" "}
+                    {userProfile?.email}
+                  </span>
+                </div>
+
+                <span className=" pr-4 text-xs md:text-sm cursor-pointer flex items-center gap-3">
                   {" "}
                   <img src={phone} className="text-primary h-5 w-5" />
                   971-58983
-                </p>
+                </span>
                 <p className=" pr-4 text-xs md:text-sm cursor-pointer flex items-center gap-3">
                   <TbBriefcase2 className="text-primary font-light" size={20} />
                   {getValue(userProfile, "role.label")}

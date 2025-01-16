@@ -2,10 +2,7 @@ import { getValue } from "../../../utils/object";
 import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
 import { formatDate } from "../../../utils/date";
-import {
-  useAbsentEmployee,
-  usePresentEmployee,
-} from "../../../hooks/attendance/attendance.hook";
+import { usePresentEmployee } from "../../../hooks/attendance/attendance.hook";
 import PopupAttendance from "../../modal/attendance/PopupAttendance";
 import { useState } from "react";
 interface EmployeeProps {
@@ -28,29 +25,10 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
 }) => {
   const [open, setOpen] = useState(false);
   const { mutateAsync: presentEmp } = usePresentEmployee();
-  const { mutateAsync: absentEmp } = useAbsentEmployee();
-  const handleAbsent = async (selectedEmpid: any) => {
-    try {
-      const selectedDay = new Date();
 
-      const selectedDays = formatDate(selectedDay, "YYYY-MM-DD");
-      const currentTime = new Date().toLocaleTimeString("en-GB", {
-        hour12: false,
-      });
-      const formatdate = `${selectedDays}T${currentTime}`;
+  const [selectEmployee, setSelectEmployee] = useState<string>("");
+  const selectedDays = formatDate(new Date(), "YYYY-MM-DD");
 
-      const res = {
-        leaveType: "6695408aab9ca3987c142c2f",
-
-        startDate: formatdate,
-        endDate: formatdate,
-        employeeId: selectedEmpid,
-      };
-      await absentEmp(res);
-
-      close();
-    } catch (error) {}
-  };
   const handlePresent = async (selectedEmpid: any) => {
     try {
       const selectedDay = new Date();
@@ -124,7 +102,7 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
                       data-modal-toggle="delete-user-modal"
                       className="bg-red-500 text-xs text-white flex items-center justify-center rounded-md py-2 w-16"
                       onClick={() => {
-                        handleAbsent(item?._id), setOpen(true);
+                        setOpen(true), setSelectEmployee(item?._id);
                       }}
                     >
                       absent
@@ -153,7 +131,13 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
             )}
           </tr>
         ))}
-      <PopupAttendance isOpen={open} setIsOpen={setOpen} />
+      <PopupAttendance
+        isOpen={open}
+        setIsOpen={setOpen}
+        selectedEmpid={selectEmployee}
+        hidePresent={true}
+        selectedDay={selectedDays}
+      />
     </>
   );
 };

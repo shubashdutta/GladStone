@@ -4,19 +4,24 @@ import { queryClient } from "../../main";
 
 const MEDICALAPPROVAL_QUERY = {
   medicalApproval: "medicalApproval",
+  medicalApprovalDetails: "medicalApprovalDetails",
 };
 
 export const useGetAllMedicalApproval = ({
   page = 1,
   limit = 10,
   refetchData = false,
+  search = null as string | null,
+  filter = null as Record<string, any> | null,
 }) =>
   useQuery({
     queryKey: [MEDICALAPPROVAL_QUERY.medicalApproval, limit, page, refetchData],
-    queryFn: () =>
-      get({
-        url: `api/v1/process/medical-approval/?page=${page}&limit=${limit}`,
-      }),
+    queryFn: () => {
+      const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
+      return get({
+        url: `api/v1/process/medical-approval/?page=${page}&limit=${limit}${filterQuery}&search=${search}`,
+      });
+    },
   });
 
 export const useAddMedicalApproval = () =>
@@ -36,7 +41,7 @@ export const useAddMedicalApproval = () =>
 
 export const useGetSingleMedicalApprovalDetails = (id: string) =>
   useQuery({
-    queryKey: [MEDICALAPPROVAL_QUERY.medicalApproval, id],
+    queryKey: [MEDICALAPPROVAL_QUERY.medicalApprovalDetails, id],
     queryFn: () => get({ url: `api/v1/process/medical-approval/${id}/` }),
     refetchOnWindowFocus: false,
     staleTime: 5000,

@@ -20,7 +20,6 @@ export const leaveOptions = [
   { value: "Home Visit Leave", label: "Home Visit Leave" },
 ];
 
-
 export const chartData = [
   {
     name: "Jan 1",
@@ -140,6 +139,6 @@ export const expenseOptions = [
   { value: "Government Fees", label: "Government Fees" },
   { value: "Services Fees", label: "Services Fees" },
 ];
-export const StatusOptions = [
-  { value: "approved", label: "Approved" },
-];
+export const StatusOptions = [{ value: "approved", label: "Approved" }];
+
+export const TaskStatusOptions = [{ value: "Completed", label: "Completed" }];

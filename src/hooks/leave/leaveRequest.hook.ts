@@ -11,13 +11,16 @@ export const useGetAllLeaveRequest = ({
   page = 1,
   limit = 10,
   refetchData = false,
+  filter = null as Record<string, any> | null,
 }) =>
   useQuery({
     queryKey: [LEAVE_QUERY.leave, limit, page, refetchData],
-    queryFn: () =>
-      get({
-        url: `api/v1/leave/request/?page=${page}&limit=${limit}`,
-      }),
+    queryFn: () => {
+      const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
+      return get({
+        url: `api/v1/leave/request/?page=${page}&limit=${limit}${filterQuery}`,
+      });
+    },
   });
 
 export const useGetAllLeave = ({ page = 1, limit = 10, refetchData = false }) =>
