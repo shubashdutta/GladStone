@@ -12,18 +12,23 @@ export const useGetAllworkPermitProcess = ({
   page = 1,
   limit = 10,
   refetchData = false,
+  search = null as string | null,
+  filter = null as Record<string, any> | null,
 }) =>
   useQuery({
     queryKey: [
       WORKPERMITPROCESS_QUERY.workPermitProcess,
       limit,
       page,
+
       refetchData,
     ],
-    queryFn: () =>
-      get({
-        url: `api/v1/process/work-permit/?page=${page}&limit=${limit}`,
-      }),
+    queryFn: () => {
+      const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
+      return get({
+        url: `api/v1/process/work-permit/?page=${page}&limit=${limit}${filterQuery}&search=${search}`,
+      });
+    },
   });
 
 export const useAddworkPermitProcess = () =>

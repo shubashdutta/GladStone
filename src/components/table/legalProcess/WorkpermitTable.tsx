@@ -34,8 +34,8 @@ const WorkPermitTable: React.FC<WorkPermitProps> = ({
   return (
     <>
       {data &&
-        data.map((item) => (
-          <tr key={item?.id} className="bg-[#f7f9fd] odd:bg-white  ">
+        data.map((item, index) => (
+          <tr key={index} className="bg-[#f7f9fd] odd:bg-white  ">
             {showCheckBox && (
               <td className="  text-center p-5">
                 <input
@@ -49,22 +49,23 @@ const WorkPermitTable: React.FC<WorkPermitProps> = ({
             )}
 
             <td className="font-medium text-sm text-start p-5 ">
-              {getValue(item, "appliedFor.name")}
+              {getValue(item, "employee.name")}
             </td>
             <td className="text-sm text-start p-5">
-              {getValue(item, "appliedBy._id")}
+              {getValue(item, "employee._id")}
             </td>
             <td className="text-start p-5">
-              <span className=" text-sm">{getValue(item, "appliedBy.name")}</span>
+              <span className=" text-sm">
+                {getValue(item, "supervisor.name")}
+              </span>
             </td>
             <td className="text-sm text-start p-5">
-              {formatDate(getValue(item, "appliedDate"))}
+              {formatDate(getValue(item, "workPermitDetails.appliedDate"))}
             </td>
 
             <td className="text-sm text-start p-5">
-              {getValue(item, "priority")}
+              {getValue(item, "workPermitDetails.priority")}
             </td>
-         
 
             {showAction && (
               <td className="w-full h-full flex justify-start items-center p-6 hover:cursor-pointer">
