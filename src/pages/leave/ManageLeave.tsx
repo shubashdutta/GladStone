@@ -89,7 +89,9 @@ const ManageLeave = () => {
 
   const pages = [
     { name: "Leave Request", path: `${PATH.leaveRequest}` },
-    { name: "leave History", path: `${PATH.leaveHistory}` },
+    { name: "Leave  Approved", path: `${PATH.leaveRequestApproved}` },
+    { name: "Leave  Rejected", path: `${PATH.leaveRequestRejected}` },
+    // { name: "leave History", path: `${PATH.leaveHistory}` },
     { name: "Manage Leave", path: `${PATH.manageLeave}` },
     { name: "Leave Employee List", path: `${PATH.leaveEmployeelist}` },
   ];
