@@ -74,7 +74,7 @@ const UpdateVisaModal: React.FC<UpdateVisaModalProps> = ({
 
   const { mutateAsync: updateVisaProcess } = useUpdateVisaProcessDetails();
   const { data: details } = useGetSingleVisaProcessDetails(id!);
- 
+
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const resData = {
@@ -144,7 +144,6 @@ const UpdateVisaModal: React.FC<UpdateVisaModalProps> = ({
                       <div className="w-full">
                         <InputTitle title="Applied Date" />
                         <StartDate
-                
                           defaultValue={getValue(details, "appliedDate")}
                         />
                       </div>
@@ -154,7 +153,7 @@ const UpdateVisaModal: React.FC<UpdateVisaModalProps> = ({
                           options={storeEmployees || []}
                           name="appliedfor"
                           placeHolder="Select Employee"
-                          defaultValue={getValue(details, "appliedFor._id")}
+                          defaultValue={getValue(details, "employee._id")}
                         />
                       </div>
                       <div className="w-full">

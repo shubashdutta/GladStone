@@ -34,8 +34,8 @@ const VisaApproveTable: React.FC<VisaProps> = ({
   return (
     <>
       {data &&
-        data.map((item) => (
-          <tr key={item?.id} className="bg-[#f7f9fd] odd:bg-white  ">
+        data.map((item, index) => (
+          <tr key={index} className="bg-[#f7f9fd] odd:bg-white  ">
             {showCheckBox && (
               <td className="  text-center p-5">
                 <input
@@ -49,24 +49,22 @@ const VisaApproveTable: React.FC<VisaProps> = ({
             )}
 
             <td className="font-medium text-sm text-start p-5 ">
-              {getValue(item, "appliedFor.name")}
+              {getValue(item, "employee.client.name")}
             </td>
             <td className="text-start p-5">
-              <span className=" text-sm">
-                {getValue(item, "appliedBy._id")}
-              </span>
+              <span className=" text-sm">{getValue(item, "employee._id")}</span>
             </td>
 
             <td className="font-medium text-sm text-start p-5 ">
-              {getValue(item, "appliedBy.name")}
+              {getValue(item, "employee.name")}
             </td>
 
             <td className="text-sm text-start p-5">
-              {formatDate(getValue(item, "appliedDate"))}
+              {formatDate(getValue(item, "visaDetails.appliedDate"))}
             </td>
 
             <td className="text-sm text-start p-5">
-              {getValue(item, "priority")}
+              {getValue(item, "visaDetails.priority")}
             </td>
 
             {showAction && (
@@ -78,7 +76,7 @@ const VisaApproveTable: React.FC<VisaProps> = ({
                     className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                     onClick={(e) => {
                       e.stopPropagation();
-                      onView(getValue(item, "_id"));
+                      onView(getValue(item, "employee._id"));
                     }}
                   >
                     <FaEye className="text-primary" />
@@ -96,7 +94,7 @@ const VisaApproveTable: React.FC<VisaProps> = ({
                       className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onEdit(getValue(item, "_id"));
+                        onEdit(getValue(item, "employee._id"));
                       }}
                     >
                       <FaRegEdit className="text-primary" />
@@ -115,7 +113,7 @@ const VisaApproveTable: React.FC<VisaProps> = ({
                       className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onStatusClick(getValue(item, "_id"));
+                        onStatusClick(getValue(item, "employee._id"));
                       }}
                     >
                       <LuRefreshCw className="text-primary" />
@@ -134,7 +132,7 @@ const VisaApproveTable: React.FC<VisaProps> = ({
                       className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onDelete(getValue(item, "_id"));
+                        onDelete(getValue(item, "employee._id"));
                       }}
                     >
                       <RiDeleteBin6Line className="text-error" />

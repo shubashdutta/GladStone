@@ -10,13 +10,17 @@ export const useGetAllVisaProcess = ({
   page = 1,
   limit = 10,
   refetchData = false,
+  searchQuery = null as string | null,
+  filter = null as Record<string, any> | null,
 }) =>
   useQuery({
     queryKey: [VISAPROCESS_QUERY.visaProcess, limit, page, refetchData],
-    queryFn: () =>
-      get({
-        url: `api/v1/process/visa-process/?page=${page}&limit=${limit}`,
-      }),
+    queryFn: () => {
+      const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
+      return get({
+        url: `api/v1/process/visa-process/?page=${page}&limit=${limit}&Search=${searchQuery}${filterQuery}`,
+      });
+    },
   });
 
 export const useAddVisaProcess = () =>
