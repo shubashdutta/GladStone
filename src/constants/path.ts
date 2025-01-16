@@ -34,6 +34,7 @@ const PATH = {
   legalprocess: "/legalprocess",
   visa: "/Visa",
   visaApprove: "/visaApprove",
+  visaRejected: "/visaRejected",
   workPermit: "/workPermit",
   medicalApproval: "/medicalApproval",
   medicalInsurance: "/medicalInsurance",
@@ -51,6 +52,8 @@ const PATH = {
 
   shiftrequest: "/shiftrequest",
   leave: "/leave",
+  leaveRequestApproved: "/leaveRequestApproved",
+  leaveRequestRejected: "/leaveRequestRejected",
   leaverequestdetails: "/leavedetails",
   reports: "/reports",
   settings: "/settings",
