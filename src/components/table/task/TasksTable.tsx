@@ -4,6 +4,7 @@ import { getValue } from "../../../utils/object";
 import { formatDate } from "../../../utils/date";
 import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
+import { FiRefreshCw } from "react-icons/fi";
 interface EmployeesProps {
   data: any[];
   showCheckBox?: boolean;
@@ -14,6 +15,7 @@ interface EmployeesProps {
   onDelete: (_id: string) => unknown;
   onEdit: (_id: string) => unknown;
   onView: (_id: string) => unknown;
+  onStatusClick: (_id: string) => unknown;
 }
 const TaskTable: React.FC<EmployeesProps> = ({
   data,
@@ -23,6 +25,7 @@ const TaskTable: React.FC<EmployeesProps> = ({
   onDelete,
   onEdit,
   onView,
+  onStatusClick,
   checkedBoxes,
 }) => {
   return (
@@ -50,6 +53,9 @@ const TaskTable: React.FC<EmployeesProps> = ({
             </td>
             <td className="text-sm text-start p-5">
               {formatDate(getValue(item, "dueDate"))}
+            </td>
+            <td className="text-sm text-start p-5">
+              {getValue(item, "status")}
             </td>
             {/*   <td className="text-sm text-start p-5   w-[300px]">{item.description}</td> */}
             {showAction && (
@@ -83,6 +89,24 @@ const TaskTable: React.FC<EmployeesProps> = ({
                       }}
                     >
                       <FaRegEdit className="text-primary" />
+                    </button>
+                  </PermissionWrapper>
+                  <PermissionWrapper
+                    permissions={[
+                      PERMISSION.MANAGE_TASK,
+                      PERMISSION.UPDATE_TASK,
+                    ]}
+                  >
+                    <button
+                      type="button"
+                      data-modal-toggle="delete-user-modal"
+                      className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onStatusClick(getValue(item, "_id"));
+                      }}
+                    >
+                      <FiRefreshCw className="text-primary" />
                     </button>
                   </PermissionWrapper>
 
