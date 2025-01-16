@@ -27,7 +27,7 @@ const LeaveEmployeelistTable: React.FC<Props> = ({
     <>
       {data &&
         data.map((item, index) => (
-          <tr key={item?.id} className="bg-[#F7F9FD] odd:bg-white  ">
+          <tr key={index} className="bg-[#F7F9FD] odd:bg-white  ">
             {showCheckBox && (
               <td className=" px-2 text-center p-5">
                 <input

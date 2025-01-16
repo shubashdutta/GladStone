@@ -13,6 +13,7 @@ interface Props {
   onView: (_id: string) => unknown;
   onApprove: (_id: string, status: string) => unknown;
   onReject: (_id: string, status: string) => unknown;
+  showStatus?: boolean;
 }
 const LeaveRequestTable: React.FC<Props> = ({
   data,
@@ -24,6 +25,7 @@ const LeaveRequestTable: React.FC<Props> = ({
   checkedBoxes,
   onApprove,
   onReject,
+  showStatus,
 }) => {
   return (
     <>
@@ -54,27 +56,30 @@ const LeaveRequestTable: React.FC<Props> = ({
             {/* <td className="text-sm text-start p-5">
               {getValue(item, "isPaidLeave") ? "Yes" : "No"}
             </td> */}
-
-            <td className="text-sm text-start p-5">
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onApprove(getValue(item, "_id"), "approved");
-                }}
-                className="px-4 py-2 rounded-md bg-green-500 text-white hover:bg-green-600 transition duration-300"
-              >
-                Approve
-              </button>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onReject(getValue(item, "_id"), "rejected");
-                }}
-                className="ml-4 px-4 py-2 rounded-md bg-red-500 text-white hover:bg-red-600 transition duration-300"
-              >
-                Reject
-              </button>
-            </td>
+            {showStatus ? (
+              <td className="p-5">{getValue(item, "status")}</td>
+            ) : (
+              <td className="text-sm text-start p-5">
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onApprove(getValue(item, "_id"), "approved");
+                  }}
+                  className="px-4 py-2 rounded-md bg-green-500 text-white hover:bg-green-600 transition duration-300"
+                >
+                  Approve
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onReject(getValue(item, "_id"), "rejected");
+                  }}
+                  className="ml-4 px-4 py-2 rounded-md bg-red-500 text-white hover:bg-red-600 transition duration-300"
+                >
+                  Reject
+                </button>
+              </td>
+            )}
 
             {showAction && (
               <td className="w-full h-full flex justify-start items-center p-6 hover:cursor-pointer">
