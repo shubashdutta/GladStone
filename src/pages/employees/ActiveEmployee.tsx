@@ -76,12 +76,12 @@ const ActiveEmployee = () => {
     { title: "NAME" },
     { title: "CONTACT" },
     { title: "JOB TITLE" },
+    { title: "JOINING DATE" },
     { title: "PASSPORT NO" },
-    { title: "WORK STATION" },
-    { title: "VISA ID" },
+    { title: "ENTRY PRMIT ID" },
     { title: "EMIRATE ID" },
+    { title: "WORK STATION" },
   ];
-
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
   const onCloseClick = () => {
@@ -124,10 +124,14 @@ const ActiveEmployee = () => {
   const exportHeaders = [
     { label: "NAME", key: "name" },
     { label: "CONTACT", key: "contact" },
-    { label: "JOB TITLE", key: "job.title" },
-    { label: "PASSPORT NO", key: "passport.idNumber" },
-    { label: "WORK STATION", key: "workStation.name" },
-    { label: "VISA ID", key: "visaId" },
+    { label: "JOB TITLE", key: "jobTitle" },
+    { label: "PASSPORT NO", key: "passportId" },
+    { label: "EMIRATE NO", key: "emirateId" },
+    { label: "ENTRY PERMIT NO ", key: "entryPermitId" },
+    { label: "JOINING DATE", key: "joiningDate" },
+    { label: "COMPANY", key: "company" },
+    { label: "CLIENT", key: "client" },
+    { label: "WORK STATION", key: "workStation" },
   ];
   const exportData = allEmployeesData?.employees?.results || [];
   const filterData = exportData.filter((item: any) =>
