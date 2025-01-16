@@ -81,11 +81,11 @@ const WorkPlan = () => {
     { label: "Present Day", key: "attendances" },
     { label: "Leaves Day", key: "leaves" },
   ];
-  const exportData = calendar?.result?.data || [];
+  const exportData = calendar?.result?.results || [];
 
   const updated = exportData?.map((data: any) => ({
     ...data,
-    name: data?.employeeDetails?.name || "",
+    name: data?.employee?.name || "",
     attendances:
       data?.attendances
         ?.map((att: any) => format(att?.checkIn, "yyyy-MM-dd"))

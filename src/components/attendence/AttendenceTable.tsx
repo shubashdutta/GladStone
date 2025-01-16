@@ -97,8 +97,8 @@ const EmployeeAttendance = () => {
   };
   const exportHeaders = [
     { label: "NAME", key: "employee.name" },
-    { label: "WORK PLACE", key: "employee.workStation.name" },
-    { label: "JOB TITLE", key: "employee.job.title" },
+    { label: "WORK PLACE", key: "workStation.name" },
+    { label: "JOB TITLE", key: "job.title" },
     { label: "CHECK IN", key: "checkIn" },
     { label: "CHECK OUT", key: "checkOut" },
     { label: "TOTAL HOUR", key: "totalHour" },

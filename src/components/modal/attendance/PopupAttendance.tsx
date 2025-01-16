@@ -6,14 +6,7 @@ import {
   useAbsentEmployee,
   usePresentEmployee,
 } from "../../../hooks/attendance/attendance.hook";
-interface PopupProps {
-  isOpen: boolean;
-  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  selectedWorkplan?: any;
-  selectedDay?: any;
-  selectedEmpid?: any;
-  isinLeave?: boolean;
-}
+
 import InputTitle from "../../custom/InputTitle";
 import { useGetAllLeave } from "../../../hooks/leave/leaveRequest.hook";
 import { useState } from "react";
@@ -25,11 +18,21 @@ import {
 } from "react-hook-form";
 import { showErrorMessage } from "../../../utils/toast";
 
+interface PopupProps {
+  isOpen: boolean;
+  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  selectedWorkplan?: any;
+  selectedDay?: any;
+  selectedEmpid?: any;
+  isinLeave?: boolean;
+  hidePresent?: boolean;
+}
 const PopupAttendance = ({
   isOpen,
   setIsOpen,
   selectedDay,
   selectedEmpid,
+  hidePresent,
 }: PopupProps) => {
   // const {
   //   register,
@@ -139,7 +142,7 @@ const PopupAttendance = ({
                 </DialogTitle>
 
                 <div className="flex flex-col gap-2 w-full items-center justify-center">
-                  {!confirmLeave && (
+                  {!confirmLeave && !hidePresent && (
                     <button
                       className="w-52 bg-green-500 text-white rounded-md p-2"
                       onClick={() => handlePresent()}
