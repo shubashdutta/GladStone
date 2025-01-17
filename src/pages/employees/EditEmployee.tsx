@@ -273,7 +273,7 @@ const EditEmployee: React.FC = () => {
 
         const passportData = {
           ...employeeFormData.passport,
-          idNumber: employeeFormData.passportNumber,
+          idNumber: employeeFormData.passportId,
           documents: passportFiles,
         };
 
