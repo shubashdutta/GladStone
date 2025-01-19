@@ -230,11 +230,7 @@ const TabContent1: React.FC<Props> = ({
                     type="text"
                     name="passportId"
                     placeHolder="Passport Number"
-                    defaultValue={
-                      employeeFormData.passportId ||
-                      employeeFormData.passportNumber ||
-                      ""
-                    }
+                    defaultValue={employeeFormData.passportId || ""}
                     onChange={(value) => handleChange("passportId", value)}
                     required
                   />
