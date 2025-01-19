@@ -16,7 +16,7 @@ import Tasks from "../pages/task/Tasks";
 import Others from "../pages/others/Others";
 import PayRoll from "../pages/payroll/PayRoll";
 import Departments from "../pages/resources/Departments";
-import Shifts from "../pages/shifts/Shifts";
+import Shifts from "../pages/overtime/Shifts";
 import EmployeeAttendance from "../pages/attendence/Attendencepage";
 import Tawjeeh from "../pages/resources/Tawjeeh";
 import WorkStation from "../pages/company/workstation";
@@ -72,6 +72,9 @@ import ClientEmployee from "../pages/company/ClientEmployee";
 import VisaRejected from "../pages/legalprocess/VisaRejected";
 import LeaveRequestApproved from "../pages/leave/LeaveRequestApproved";
 import LeaveRequestRejected from "../pages/leave/LeaveReqestRejected";
+import Overtime from "../pages/overtime/Overtime";
+import Supervisor from "../pages/staff/Supervisor";
+import Fine from "../pages/overtime/Fine";
 // import ManualSalary from "../pages/payroll/AddManualSalary";
 
 const Layout = () => {
@@ -184,8 +187,10 @@ const Layout = () => {
                   path={`${PATH.updateRoles}/:id`}
                   element={<UpdateRoles />}
                 />
-
+                <Route path={PATH.overtime} element={<Overtime />} />
+                <Route path={PATH.fine} element={<Fine />} />
                 <Route path={PATH.staff} element={<Staff />} />
+                <Route path={PATH.supervisor} element={<Supervisor />} />
                 <Route path={PATH.others} element={<Others />} />
                 <Route path={PATH.visa} element={<Visa />} />
                 <Route path={PATH.visaApprove} element={<VisaApproved />} />
