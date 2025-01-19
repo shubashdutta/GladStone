@@ -20,6 +20,7 @@ import PATH from "./path";
 import { LiaUserTagSolid } from "react-icons/lia";
 import { CiSettings } from "react-icons/ci";
 import { PERMISSION } from "../config/permissions.config";
+
 // import { CiSettings } from "react-icons/ci";
 
 export const SIDE_BAR_ITEMS = [
@@ -61,10 +62,27 @@ export const SIDE_BAR_ITEMS = [
   },
 
   {
-    title: "Shift",
+    title: "Shift / Overtime",
     icon: <FaUsers className="text-2xl text-[#dde5f6]" />,
     link: PATH.shift,
     permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.VIEW_SHIFT],
+    children: [
+      {
+        title: "Shift",
+        link: PATH.shift,
+        permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.MANAGE_SHIFT],
+      },
+      {
+        title: "Overtime",
+        link: PATH.overtime,
+        permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.MANAGE_SHIFT],
+      },
+      {
+        title: "Fine",
+        link: PATH.fine,
+        permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.MANAGE_SHIFT],
+      },
+    ],
   },
   {
     title: "Company",
@@ -127,10 +145,22 @@ export const SIDE_BAR_ITEMS = [
     permissions: [PERMISSION.MANAGE_ROLE, PERMISSION.VIEW_ROLE],
   },
   {
-    title: "Staff / Permissions",
+    title: "Staff / Supervisor",
     icon: <BsFillPeopleFill className="text-2xl text-[#dde5f6]" />,
     link: PATH.staff,
     permissions: [PERMISSION.MANAGE_STAFF, PERMISSION.VIEW_STAFF],
+    children: [
+      {
+        title: "Staff",
+        link: PATH.staff,
+        permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.MANAGE_SHIFT],
+      },
+      {
+        title: "Supervisor",
+        link: PATH.supervisor,
+        permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.MANAGE_SHIFT],
+      },
+    ],
   },
   {
     title: "Tasks",
