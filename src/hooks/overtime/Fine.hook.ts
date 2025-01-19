@@ -4,6 +4,7 @@ import { queryClient } from "../../main";
 
 const FINE_QUERY = {
   fine: "fine",
+  fineDetails: "fineDetails",
 };
 
 export const useGetAllFine = ({
@@ -46,16 +47,15 @@ export const useUpdateFineDetails = () =>
         body,
       }),
     onSuccess: (response) => {
-      queryClient.invalidateQueries({
-        queryKey: [FINE_QUERY.fine],
-      });
+      queryClient.invalidateQueries({ queryKey: [FINE_QUERY.fine] });
+      queryClient.invalidateQueries({ queryKey: [FINE_QUERY.fineDetails] });
       return response;
     },
   });
 
 export const useGetSingleFineDetails = (id: string) =>
   useQuery({
-    queryKey: [FINE_QUERY.fine, id],
+    queryKey: [FINE_QUERY.fineDetails, id],
     queryFn: () => get({ url: `api/v1/fine/${id}/` }),
     refetchOnWindowFocus: true,
     staleTime: 5000,

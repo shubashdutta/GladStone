@@ -9,13 +9,11 @@ import { useForm } from "react-hook-form";
 import { debounceApi } from "../../utils/debounce";
 import Pagination from "../../components/pagination/CustomPagination";
 import { PERMISSION } from "../../config/permissions.config";
-
 import { exportToCSV } from "../../utils/export";
-import { useDeleteSupervisor } from "../../hooks/supervisor/supervisor.hook";
 import Loader from "../../utils/loader/Loader";
 import AddFineModal from "./modal/AddFineModal";
 import UpdateFineModal from "./modal/UpdateFineModal";
-import { useGetAllFine } from "../../hooks/overtime/Fine.hook";
+import { useDeleteFine, useGetAllFine } from "../../hooks/overtime/Fine.hook";
 import FineTable from "./partial/FineTable";
 
 const Fine = () => {
@@ -49,8 +47,7 @@ const Fine = () => {
     };
   }, [searchValue]);
 
-  const { mutateAsync: deleteSupervisor, isPending: isDeleting } =
-    useDeleteSupervisor();
+  const { mutateAsync: deleteFine, isPending: isDeleting } = useDeleteFine();
 
   const methods = useForm();
 
@@ -93,7 +90,7 @@ const Fine = () => {
 
   const onClientDelete = async () => {
     try {
-      const response = await deleteSupervisor({
+      const response = await deleteFine({
         id: id,
       });
       showSuccessMessage(getValue(response, "message"));

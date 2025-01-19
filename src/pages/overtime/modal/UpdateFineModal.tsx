@@ -7,7 +7,6 @@ import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
 import Transition from "../../../lib/Transition";
 import { useGetAllEmployee } from "../../../hooks/employee.hook";
 import InputTitle from "../../../components/custom/InputTitle";
-import CustomSelect from "../../../components/form/custom/CustomSelect";
 import CustomInput from "../../../components/custom/CustomInput";
 import Button from "../../../components/custom/Custombutton";
 import {
@@ -60,7 +59,7 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const resData = {
-        employee: data.employee,
+        employee: details?.fine?.employee?._id,
         amount: data.amount,
         reason: data.reason,
       };
@@ -123,12 +122,12 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
                     <div className="flex flex-col  gap-5">
                       <div className="w-full">
                         <InputTitle title="Employee" />
-                        <CustomSelect
-                          options={storeEmployee || []}
-                          name="employee"
-                          placeHolder="Select Employee"
-                          defaultValue={details?.fine?.employee?._id}
-                        />
+                        <p
+                          className={`w-full outline-none py-2 px-4 border-[1px] rounded-md border-[#CACACA] text-sm  text-slate-500 `}
+                        >
+                          {" "}
+                          {details?.fine?.employee?.name}
+                        </p>
                       </div>
 
                       <div className="w-full">
