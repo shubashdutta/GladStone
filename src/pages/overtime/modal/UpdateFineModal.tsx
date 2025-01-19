@@ -73,7 +73,6 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
     }
   };
 
-  console.log(details?.fine?.employee?._id);
   return (
     <>
       <Transition
