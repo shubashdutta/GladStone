@@ -98,7 +98,6 @@ const Company = () => {
     { label: "COMPANYCONTACT.NO", key: "companyPhoneNumber" },
   ];
   const exportData = allCompaniesData?.companies?.results || [];
-  console.log({ exportData: exportData });
   const filteredData = exportData
     ? exportData?.filter((item: any) => checkedBoxes.includes(item._id))
     : exportData;
