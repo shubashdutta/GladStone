@@ -59,7 +59,7 @@ const UpdateSupervisorModal: React.FC<UpdateStaffModalProps> = ({
   const storeEmployee: any = [];
   allEmployee &&
     allEmployee?.employees?.results?.map((item: any) => {
-      const formatTourType = { label: item.name, value: item.name };
+      const formatTourType = { label: item.name, value: item._id };
       storeEmployee.push(formatTourType);
     });
 
@@ -95,11 +95,11 @@ const UpdateSupervisorModal: React.FC<UpdateStaffModalProps> = ({
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const resData = {
-        name: data.employee,
+        name: details?._id,
         email: data.email,
         role: data.role,
         client: data.client,
-        workStation: data.workStation,
+        workStation: data.workstation,
       };
       const response = await updateSupervisor({ id: id, body: resData });
       showSuccessMessage(getValue(response, "message"));
@@ -160,12 +160,12 @@ const UpdateSupervisorModal: React.FC<UpdateStaffModalProps> = ({
                     <div className="flex flex-col  gap-5">
                       <div className="w-full">
                         <InputTitle title="Employee" />
-                        <CustomSelect
-                          options={storeEmployee || []}
-                          name="employee"
-                          placeHolder="Select Employee"
-                          defaultValue={getValue(details, "_id")}
-                        />
+
+                        <p
+                          className={`w-full outline-none py-2 px-4 border-[1px] rounded-md border-[#CACACA] text-sm  text-slate-500 `}
+                        >
+                          {details?.name}
+                        </p>
                       </div>
                       <div className="w-full">
                         <InputTitle title="Client" />

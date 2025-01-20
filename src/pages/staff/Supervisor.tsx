@@ -118,11 +118,12 @@ const Supervisor = () => {
   };
 
   const exportHeaders = [
-    { label: "Name", key: "name" },
-    { label: "Role", key: "role.label" },
-    { label: "Email", key: "email" },
+    { label: "NAME", key: "name" },
+    { label: "EMAIL", key: "email" },
+    { label: "CLIENT", key: "client.name" },
+    { label: "WORKSTATION", key: "workStation.name" },
   ];
-  const exportData = allSupervisorData?.staffs?.results || [];
+  const exportData = allSupervisorData?.supervisors?.results || [];
   const filterData = exportData?.filter((item: any) =>
     checkedBoxes.includes(item._id)
   );
