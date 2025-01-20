@@ -8,7 +8,6 @@ import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 import { useForm } from "react-hook-form";
 import { debounceApi } from "../../utils/debounce";
 import Pagination from "../../components/pagination/CustomPagination";
-import VendorTable from "../../components/table/company/VendorTable";
 import {
   useDeleteVendor,
   useGetAllVendor,
@@ -19,6 +18,7 @@ import { useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
+import VendorTable from "./table/VendorTable";
 
 const Vendor = () => {
   const [id, setId] = useState<string>("");
