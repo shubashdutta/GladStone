@@ -1,8 +1,8 @@
 import { MdEmail } from "react-icons/md";
 import { FaPhoneAlt, FaUser } from "react-icons/fa";
 import { IoLocationOutline } from "react-icons/io5";
-import { getValue } from "../../utils/object";
-import { useGetSingleCompanyDetails } from "../../hooks/company.hook";
+import { getValue } from "../../../utils/object";
+import { useGetSingleCompanyDetails } from "../../../hooks/company.hook";
 
 interface Props {
   id: string | undefined;

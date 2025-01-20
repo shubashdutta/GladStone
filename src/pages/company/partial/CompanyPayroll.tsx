@@ -1,26 +1,26 @@
 import { useEffect, useState } from "react";
-import CommonFilter from "../../components/filter/CommonFilter";
-import BaseTable, { TableHeader } from "../../components/table/BaseTable";
-import Heading from "../../components/table/Heading";
-import { getValue } from "../../utils/object";
-import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
-import { debounceApi } from "../../utils/debounce";
-import Pagination from "../../components/pagination/CustomPagination";
-import DeleteModal from "../../components/modal/DeleteModal";
-import PayRollTable from "../../components/table/payroll/PayRollTable";
+import CommonFilter from "../../../components/filter/CommonFilter";
+import BaseTable, { TableHeader } from "../../../components/table/BaseTable";
+import Heading from "../../../components/table/Heading";
+import { getValue } from "../../../utils/object";
+import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
+import { debounceApi } from "../../../utils/debounce";
+import Pagination from "../../../components/pagination/CustomPagination";
+import DeleteModal from "../../../components/modal/DeleteModal";
+import PayRollTable from "../../../components/table/payroll/PayRollTable";
 import {
   useDeletePayroll,
   useGetAllPayroll,
-} from "../../hooks/payroll/monthlyPayroll.hook";
-import UpdatePayrollDataModal from "../../components/modal/payroll/UpdatePayrollData";
+} from "../../../hooks/payroll/monthlyPayroll.hook";
+import UpdatePayrollDataModal from "../../../components/modal/payroll/UpdatePayrollData";
 import { useForm } from "react-hook-form";
-import StatusChangeModal from "../../components/modal/payroll/StatusChangeModal";
+import StatusChangeModal from "../../../components/modal/payroll/StatusChangeModal";
 import { useNavigate } from "react-router-dom";
-import PATH from "../../constants/path";
-import { PERMISSION } from "../../config/permissions.config";
-import { get } from "../../api/client";
+import PATH from "../../../constants/path";
+import { PERMISSION } from "../../../config/permissions.config";
+import { get } from "../../../api/client";
 
-const CompanyPayroll = () => {
+const CompanyPayroll = ({ details }: { details: any }) => {
   const [clientId, setClientId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [updateVisible, setUpdateVisible] = useState(false);
