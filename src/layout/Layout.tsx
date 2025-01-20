@@ -16,7 +16,7 @@ import Tasks from "../pages/task/Tasks";
 import Others from "../pages/others/Others";
 import PayRoll from "../pages/payroll/PayRoll";
 import Departments from "../pages/resources/Departments";
-import Shifts from "../pages/shifts/Shifts";
+import Shifts from "../pages/overtime/Shifts";
 import EmployeeAttendance from "../pages/attendence/Attendencepage";
 import Tawjeeh from "../pages/resources/Tawjeeh";
 import WorkStation from "../pages/company/workstation";
@@ -31,10 +31,10 @@ import Branch from "../pages/company/CompanyBranch";
 import ClientBranch from "../pages/company/ClinetBranch";
 import Role from "../pages/roles/Role";
 import Staff from "../pages/staff/Staff";
-import CompanyDetails from "../pages/company/details/CompanyDetails";
-import JobDetails from "../pages/company/details/JobDetails";
-import VendorDetails from "../pages/company/details/VendorDetails";
-import ClientDetails from "../pages/company/details/ClientDetails";
+import CompanyDetails from "../pages/company/detials/CompanyDetails";
+import JobDetails from "../pages/company/detials/JobDetails";
+import VendorDetails from "../pages/company/detials/VendorDetails";
+import ClientDetails from "../pages/company/detials/ClientDetails";
 import MedicalInsuranceDetails from "../pages/legalprocess/details/MedicalInsuranceDetails";
 import MedicalApprovalDetails from "../pages/legalprocess/details/MedicalApprovalDetails";
 import WorkPermitDetails from "../pages/legalprocess/details/WorkPermitDetails";
@@ -60,8 +60,8 @@ import ExpensesDetails from "../pages/finance/Details/ExpensesDetails";
 import PayrollDetails from "../pages/payroll/PayrollDetails";
 import LeaveRequestDetails from "../pages/leave/LeaveRequestDetails";
 import ApprovedAndRejectedSalaryRequest from "../pages/payroll/ApprovedRejectedSalary";
-import CompanyBranchDetails from "../pages/company/details/CompanyBranchDetails";
-import ClientBranchDetails from "../pages/company/details/ClientBranchDetails";
+import CompanyBranchDetails from "../pages/company/detials/CompanyBranchDetails";
+import ClientBranchDetails from "../pages/company/detials/ClientBranchDetails";
 import ChangePassword from "../pages/settings/ChangePassword";
 import ChangePasswordAccount from "../pages/settings/ChangePasswordAccount";
 import PasswordBank from "../pages/passwordBank/PasswordBank";
@@ -72,6 +72,9 @@ import ClientEmployee from "../pages/company/ClientEmployee";
 import VisaRejected from "../pages/legalprocess/VisaRejected";
 import LeaveRequestApproved from "../pages/leave/LeaveRequestApproved";
 import LeaveRequestRejected from "../pages/leave/LeaveReqestRejected";
+import Overtime from "../pages/overtime/Overtime";
+import Supervisor from "../pages/staff/Supervisor";
+import Fine from "../pages/overtime/Fine";
 // import ManualSalary from "../pages/payroll/AddManualSalary";
 
 const Layout = () => {
@@ -184,8 +187,10 @@ const Layout = () => {
                   path={`${PATH.updateRoles}/:id`}
                   element={<UpdateRoles />}
                 />
-
+                <Route path={PATH.overtime} element={<Overtime />} />
+                <Route path={PATH.fine} element={<Fine />} />
                 <Route path={PATH.staff} element={<Staff />} />
+                <Route path={PATH.supervisor} element={<Supervisor />} />
                 <Route path={PATH.others} element={<Others />} />
                 <Route path={PATH.visa} element={<Visa />} />
                 <Route path={PATH.visaApprove} element={<VisaApproved />} />

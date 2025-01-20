@@ -12,9 +12,9 @@ interface EmployeeProps {
   handleChange?: (e: any) => void;
   checkedBoxes: string[];
   masterChecked: boolean;
-  onDelete: (_id: string) => unknown;
-  onEdit: (_id: string) => unknown;
-  onView: (_id: string) => unknown;
+  onDelete?: (_id: string) => unknown;
+  onEdit?: (_id: string) => unknown;
+  onView?: (_id: string) => unknown;
 }
 const EmployeeTable: React.FC<EmployeeProps> = ({
   data,
@@ -55,14 +55,18 @@ const EmployeeTable: React.FC<EmployeeProps> = ({
               {formatDate(getValue(item, "joiningDate"), "yyyy-MM-DD")}
             </td>
             <td className="text-sm text-start p-5">
-              {getValue(item, "passportId")}
+              {getValue(item, "passportId") ||
+                getValue(item, "passport.idNumber")}
             </td>
             <td className="text-sm text-start p-5">
-              {getValue(item, "entryPermitId")}
+              {getValue(item, "entryPermitId") ||
+                getValue(item, "entryPermit.idNumber")}
             </td>
             <td className="text-sm text-start p-5">
-              {getValue(item, "emirateId")}
+              {getValue(item, "emirateId") ||
+                getValue(item, "emirateId.idNumber")}
             </td>
+
             <td className="text-sm text-start p-5 max-w-md">
               {getValue(item, "workStation")}
             </td>
@@ -76,7 +80,7 @@ const EmployeeTable: React.FC<EmployeeProps> = ({
                     className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                     onClick={(e) => {
                       e.stopPropagation();
-                      onView(getValue(item, "_id"));
+                      onView && onView(getValue(item, "_id"));
                     }}
                   >
                     <FaEye className="text-primary" />
@@ -94,7 +98,7 @@ const EmployeeTable: React.FC<EmployeeProps> = ({
                       className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onEdit(getValue(item, "_id"));
+                        onEdit && onEdit(getValue(item, "_id"));
                       }}
                     >
                       <FaRegEdit className="text-primary" />
@@ -113,7 +117,7 @@ const EmployeeTable: React.FC<EmployeeProps> = ({
                       className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onDelete(getValue(item, "_id"));
+                        onDelete && onDelete(getValue(item, "_id"));
                       }}
                     >
                       <RiDeleteBin6Line className="text-error" />

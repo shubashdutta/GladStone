@@ -9,12 +9,12 @@ import Pagination from "../../components/pagination/CustomPagination";
 import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 import { Outlet, useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
-import ClientBranchTable from "../../components/table/company/branch/ClinetBranchTable";
 import { useGetAllClientBranch } from "../../hooks/client.hook";
 import AddClientBranchModal from "../../components/modal/company/companyList/branch/AddClientBranchModal";
 import UpdateClientBranchModal from "../../components/modal/company/companyList/branch/UpdateClientBranchModal";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
+import ClientBranchTable from "./table/branch/ClinetBranchTable";
 
 const ClientBranch = () => {
   const [id, setId] = useState<string>("");

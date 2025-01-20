@@ -494,11 +494,11 @@ const EditEmployee: React.FC = () => {
         nationality:
           getValue(singleEmployeeDetails, "personalDetails.nationality") || "",
         gender: getValue(singleEmployeeDetails, "personalDetails.gender") || "",
-        passportId:
-          getValue(
-            singleEmployeeDetails,
-            " legalDocuments.passport.idNumber"
-          ) || "",
+
+        passportId: getValue(
+          singleEmployeeDetails,
+          "legalDocuments.passport.idNumber"
+        ),
         emiratesId:
           getValue(
             singleEmployeeDetails,
@@ -557,10 +557,6 @@ const EditEmployee: React.FC = () => {
           issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
           expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
         },
-        passportNumber: getValue(
-          singleEmployeeDetails,
-          "legalDocuments.passport.idNumber"
-        ),
       }));
       setHighlights(
         getValue(
@@ -656,7 +652,6 @@ const EditEmployee: React.FC = () => {
   }, [singleEmployeeDetails]);
 
   // Update employeeFormData when date states change
-  console.log(passportFiles, cvFiles, jobDetaiisDocFiles, contractFiles);
   useEffect(() => {
     setEmployeeFormData((prevData) => ({
       ...prevData,

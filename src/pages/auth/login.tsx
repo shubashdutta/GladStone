@@ -10,7 +10,7 @@ import { useLoginAccount } from "../../hooks/auth.hook";
 import { useAuthContext } from "../../hooks/contextConsumer.hook";
 import { setCookie } from "../../utils/cookie";
 import { getValue } from "../../utils/object";
-import { showSuccessMessage } from "../../utils/toast";
+import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 
 interface IFormInput {
   email: string;
@@ -50,7 +50,7 @@ const Login = () => {
       showSuccessMessage(getValue(response, "message"));
       navigate(`${PATH.dashboard}`);
     } catch (err) {
-      showSuccessMessage(getValue(err, "message"));
+      showErrorMessage(getValue(err, "message"));
     }
   };
 
@@ -67,9 +67,7 @@ const Login = () => {
           <p className="md:block pb-4 font-bold text-3xl text-white md:text-black">
             Welcome back
           </p>
-          <p className="md:block hidden text-xs">
-            Login with your Credentials
-          </p>
+          <p className="md:block hidden text-xs">Login with your Credentials</p>
 
           <form
             onSubmit={handleSubmit(onSubmit)}

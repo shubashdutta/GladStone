@@ -8,52 +8,39 @@ import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 import { useForm } from "react-hook-form";
 import { debounceApi } from "../../utils/debounce";
 import Pagination from "../../components/pagination/CustomPagination";
-import {
-  useDeleteWorkstation,
-  useGetAllWorkstationWithEmployee,
-} from "../../hooks/workstation.hook";
-import WorkstationTable from "../../components/table/resources/WorkstationTable";
-import AddWorkstationModal from "../../components/modal/resource/workstation/AddWorkstationModal";
-import UpdateWorkstationModal from "../../components/modal/resource/workstation/UpdateWorkstationModal";
-import { get } from "../../api/client";
 import { PERMISSION } from "../../config/permissions.config";
-import { exportToWorkstationCSV } from "../../utils/exportWorkstationCSV";
-import { useGetAllClient } from "../../hooks/client.hook";
+import { exportToCSV } from "../../utils/export";
+import AddOvertimeModal from "./modal/AddOvertimeModal";
+import {
+  useDeleteOvertime,
+  useGetAllOvertime,
+} from "../../hooks/overtime/overtime.hook";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
+import OvertimeTable from "./partial/OvertimeTable";
+import UpdateOvertimeModal from "./modal/UpdateOvertimeModal";
 
-const CompanyWorkStation = () => {
-  const [id, setId] = useState<string>("");
+const Overtime = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
+  const [clientId, setClientId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
+
   const [updateModal, setUpdateModal] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [workStationData, setWorkstationData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allWorkStationData, isLoading: workStationLoading } =
-    useGetAllWorkstationWithEmployee({
-      limit: 100,
+  const { data: allOvertimeData, isFetching: overtimeFetching } =
+    useGetAllOvertime({
+      limit: 10,
       page: currentPage,
-      refetchData,
-    });
-  const { data: allClientsData } = useGetAllClient({
-    limit: 100,
-    page: 1,
-  });
-  const fetchSearchedWorkStations = async () => {
-    const response = await get({
-      url: `api/v1/workstation/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
 
-    setWorkstationData(getValue(response, "workstations.results"));
-  };
-
-  useEffect(() => {
-    if (!workStationLoading && allWorkStationData) {
-      setWorkstationData(getValue(allWorkStationData, "workstations"));
-    }
-  }, [allWorkStationData, workStationLoading]);
+      filter: {
+        client: globalClient,
+        workStation: globalWorkstation,
+      },
+      search: searchQuery,
+    });
 
   useEffect(() => {
     const debounceSearchUser = debounceApi(
@@ -67,58 +54,18 @@ const CompanyWorkStation = () => {
     };
   }, [searchValue]);
 
-  useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedWorkStations();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
-
-  const { mutateAsync: deleteClient, isPending: isDeleting } =
-    useDeleteWorkstation();
+  const { mutateAsync: deleteOvertime, isPending: isDeleting } =
+    useDeleteOvertime();
 
   const methods = useForm();
 
-  const Header: TableHeader[] = [
-    { title: "NAME" },
-    { title: "EMPLOYEES" },
-    { title: "LOCATION" },
-  ];
+  const Header: TableHeader[] = [{ title: "OVERTIME NAME" }, { title: "RATE" }];
 
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
 
   const onExport = async () => {
-    try {
-      const data = await get({
-        url: `api/v1/workstation/employee-data?page=1&limit=${100}`,
-      });
-      const fields = [
-        "name",
-        "contact",
-        "email",
-        "nationality",
-        "gender",
-        "workstation.name",
-        "totalEmployees",
-      ];
-
-      const filteredData =
-        checkedBoxes.length > 0
-          ? getValue(data, "workstations").filter((workstation: any) =>
-              checkedBoxes.includes(workstation.workStationDetails._id)
-            )
-          : getValue(data, "workstations");
-
-      exportToWorkstationCSV(filteredData, "Workstations Data", fields);
-
-      // Clear the checkboxes after export
-      setCheckedBoxes([]);
-    } catch (error) {
-      console.error("Error exporting data:", error);
-    }
+    exportToCSV(getValue(allOvertimeData, "shifts.results"), "Shifts Data");
   };
 
   const onCloseClick = () => {
@@ -128,13 +75,14 @@ const CompanyWorkStation = () => {
   };
   const onDeleteClick = async (id: string) => {
     setVisible(true);
-    setId(id);
+    setClientId(id);
   };
   const onAddBtnClick = () => {
     setModalVisible(true);
   };
+
   const onEditClick = (id: string) => {
-    setId(id);
+    setClientId(id);
     setUpdateModal(true);
   };
   // const onViewClick = (id: string) => {
@@ -147,8 +95,8 @@ const CompanyWorkStation = () => {
 
   const onClientDelete = async () => {
     try {
-      const response = await deleteClient({
-        id: id,
+      const response = await deleteOvertime({
+        id: clientId,
       });
       showSuccessMessage(getValue(response, "message"));
       setVisible(false);
@@ -165,30 +113,31 @@ const CompanyWorkStation = () => {
   return (
     <>
       <div className="px-8">
-        <Heading heading={"Workstation"} />
+        <Heading heading={"OverTime"} />
         <CommonFilter
-          showSearch
           showExportButton
           onExportButton={onExport}
           searchPlaceHolder={"Search ..."}
           onAddBtnClick={onAddBtnClick}
           showButton={true}
-          buttonName="Add WorkStation"
+          buttonName="Add OverTime"
+          showSearch={true}
           onSearchChange={onSearchChange}
-          permissions={[PERMISSION.MANAGE_VENDOR, PERMISSION.CREATE_VENDOR]}
+          permissions={[PERMISSION.MANAGE_SHIFT, PERMISSION.CREATE_SHIFT]}
         />
         <BaseTable
           showCheckBox={true}
-          showOrder={true}
+          showOrder={false}
           masterChecked={masterChecked}
           tableHeaders={Header}
           checkedBoxes={checkedBoxes}
           setMasterChecked={setMasterChecked}
           setCheckedBoxes={setCheckedBoxes}
-          tableCheckedData={workStationData}
+          tableCheckedData={getValue(allOvertimeData, "shifts.results", [])}
           tableData={
-            <WorkstationTable
-              data={workStationData}
+            <OvertimeTable
+              isFetching={overtimeFetching}
+              data={getValue(allOvertimeData, "shifts.results", [])}
               checkedBoxes={checkedBoxes}
               masterChecked={masterChecked}
               onDelete={onDeleteClick}
@@ -199,7 +148,10 @@ const CompanyWorkStation = () => {
         />
         <Pagination
           handlePageChange={handlePageChange}
-          total={workStationData && getValue(workStationData, "totalPages")}
+          total={
+            allOvertimeData &&
+            getValue(allOvertimeData, "allOvertimeData.shifts.totalPages")
+          }
         />
       </div>
       <DeleteModal
@@ -208,26 +160,26 @@ const CompanyWorkStation = () => {
         setVisible={setVisible}
         isPending={isDeleting}
         handleDelete={onClientDelete}
-        title="Delete WorkStation"
+        title="Delete Overtime"
       />
-      <AddWorkstationModal
-        allClientsData={allClientsData}
+      <AddOvertimeModal
         visible={modalVisible}
         onClose={onCloseClick}
         setVisible={setModalVisible}
-        title={"Add WorkStation"}
+        title={"Add Overtime"}
+        id={clientId}
       />
-      <UpdateWorkstationModal
-        allClientsData={allClientsData}
+
+      <UpdateOvertimeModal
         visible={updateModal}
         onClose={onCloseClick}
         setVisible={setUpdateModal}
-        title={"Update WorkStation"}
-        id={id}
+        title={"Update Overtime"}
+        id={clientId}
         methods={methods}
       />
     </>
   );
 };
 
-export default CompanyWorkStation;
+export default Overtime;

@@ -12,13 +12,13 @@ import Pagination from "../../components/pagination/CustomPagination";
 import { useDeleteCompany, useGetAllCompany } from "../../hooks/company.hook";
 import AddCompanyModal from "../../components/modal/company/companyList/AddCompanyModal";
 import UpdateCompanyModal from "../../components/modal/company/companyList/UpdateCompanyModal";
-import CompanyTable from "../../components/table/company/CompanyTable";
 import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 import PATH from "../../constants/path";
 import { useNavigate } from "react-router-dom";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import CompanyTable from "./table/CompanyTable";
 
 const Company = () => {
   const [id, setId] = useState<string>("");
@@ -98,7 +98,6 @@ const Company = () => {
     { label: "COMPANYCONTACT.NO", key: "companyPhoneNumber" },
   ];
   const exportData = allCompaniesData?.companies?.results || [];
-  console.log({ exportData: exportData });
   const filteredData = exportData
     ? exportData?.filter((item: any) => checkedBoxes.includes(item._id))
     : exportData;

@@ -88,7 +88,7 @@ const PayrollTable: React.FC<ShiftsProps> = ({
               ).toFixed(2)}
             </td>
             <td className="font-medium text-sm text-start p-5 ">
-              {getValue(item, "netSalary").toFixed(2)}
+              {getValue(item, "netSalary")?.toFixed(2)}
             </td>
             <td className="font-medium text-sm text-start p-5 ">
               <div className="px-3 py-1 rounded-full text-primary bg-status  flex items-center gap-2">

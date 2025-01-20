@@ -14,9 +14,9 @@ interface Props {
   handleChange?: (e: any) => void;
   checkedBoxes: string[];
   masterChecked: boolean;
-  onDelete: (_id: string) => unknown;
-  onEdit: (_id: string) => unknown;
-  onView: (_id: string) => unknown;
+  onDelete?: (_id: string) => unknown;
+  onEdit?: (_id: string) => unknown;
+  onView?: (_id: string) => unknown;
 }
 
 const ClientTable: React.FC<Props> = ({
@@ -72,7 +72,7 @@ const ClientTable: React.FC<Props> = ({
                     className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                     onClick={(e) => {
                       e.stopPropagation();
-                      onView(getValue(item, "_id"));
+                      onView && onView(getValue(item, "_id"));
                     }}
                   >
                     <FaEye className="text-primary" />
@@ -89,7 +89,7 @@ const ClientTable: React.FC<Props> = ({
                       className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onEdit(getValue(item, "_id"));
+                        onEdit && onEdit(getValue(item, "_id"));
                       }}
                     >
                       <FaRegEdit className="text-primary" />
@@ -108,7 +108,7 @@ const ClientTable: React.FC<Props> = ({
                       className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onDelete(getValue(item, "_id"));
+                        onDelete && onDelete(getValue(item, "_id"));
                       }}
                     >
                       <RiDeleteBin6Line className="text-error" />

@@ -14,12 +14,12 @@ import AddCompanyBranchModal from "../../components/modal/company/companyList/br
 import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 import { Outlet, useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
-import CompanyBranchTable from "../../components/table/company/branch/CompanyBranchTable";
 import UpdateCompanyBranchModal from "../../components/modal/company/companyList/branch/UpdateCompanyBranchModel";
 import DeleteModal from "../../components/modal/DeleteModal";
 import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
+import CompanyBranchTable from "./table/branch/CompanyBranchTable";
 
 const Branch = () => {
   const [id, setId] = useState<string>("");

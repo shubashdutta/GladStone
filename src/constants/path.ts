@@ -24,6 +24,7 @@ const PATH = {
   login: "/login",
 
   staff: "/staff",
+  supervisor: "/supervisor",
   income: "/income",
   incomeDetails: "/incomedetails",
   expenses: "/expenses",
@@ -61,6 +62,8 @@ const PATH = {
   changePassword: "/changePassword",
   changePasswordAccount: "/changePasswordAccount",
   others: "/others",
+  overtime: "/overtime",
+  fine: "/fine",
 
   role: "/role",
   roles: "/roles",
