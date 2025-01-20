@@ -8,7 +8,7 @@ import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 
 import CommonFilter from "../../components/filter/CommonFilter";
 import { useGetAllClientEmployee } from "../../hooks/client.hook";
-import ClientEmployeeTable from "../../components/table/company/client/ClientEmployeeTable";
+import ClientEmployeeTable from "./table/client/ClientEmployeeTable";
 
 const ClientEmployee = () => {
   const { id } = useParams();
