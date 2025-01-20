@@ -66,11 +66,10 @@ const EmployeeTable: React.FC<EmployeeProps> = ({
               {getValue(item, "emirateId") ||
                 getValue(item, "emirateId.idNumber")}
             </td>
-            {item?.workstation ? (
-              <td className="text-sm text-start p-5 max-w-md">
-                {getValue(item, "workStation")}
-              </td>
-            ) : null}
+
+            <td className="text-sm text-start p-5 max-w-md">
+              {getValue(item, "workStation")}
+            </td>
 
             {showAction && (
               <td className="w-full h-full flex justify-start items-center p-6 hover:cursor-pointer">
