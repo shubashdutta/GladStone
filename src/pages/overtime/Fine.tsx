@@ -171,7 +171,7 @@ const Fine = () => {
         setVisible={setVisible}
         isPending={isDeleting}
         handleDelete={onClientDelete}
-        title="Delete Staff"
+        title="Delete Fine"
       />
       <AddFineModal
         visible={modalVisible}
