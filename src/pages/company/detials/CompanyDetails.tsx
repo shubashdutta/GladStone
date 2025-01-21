@@ -29,7 +29,7 @@ const CompanyDetails = () => {
     },
     {
       label: "Payroll Management",
-      content: <CompanyPayroll details={details} />,
+      content: <CompanyPayroll />,
     },
   ];
   return (

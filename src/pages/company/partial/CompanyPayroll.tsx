@@ -20,7 +20,7 @@ import PATH from "../../../constants/path";
 import { PERMISSION } from "../../../config/permissions.config";
 import { get } from "../../../api/client";
 
-const CompanyPayroll = ({ details }: { details: any }) => {
+const CompanyPayroll = () => {
   const [clientId, setClientId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [updateVisible, setUpdateVisible] = useState(false);
