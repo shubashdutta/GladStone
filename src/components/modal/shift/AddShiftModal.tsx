@@ -14,7 +14,7 @@ import Transition from "../../../lib/Transition";
 import InputTitle from "../../custom/InputTitle";
 import CustomInput from "../../form/custom/CustomInput";
 import Button from "../../custom/Custombutton";
-import { useAddShift } from "../../../hooks/shifts.hook";
+import { useAddShift } from "../../../hooks/shift/shifts.hook";
 
 export interface Props {
   role: string;
