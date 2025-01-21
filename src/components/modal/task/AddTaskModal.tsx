@@ -116,11 +116,11 @@ const AddTaskModal: React.FC<AddTaskModalProps> = ({
           className="bg-white  border border-transparent  overflow-auto max-w-xl w-full max-h-full rounded shadow-lg"
         >
           <div className="relative bg-white rounded-lg shadow ">
-            <div className="flex items-start justify-between p-5 border-b rounded-t ">
-              <h3 className="text-xl font-semibold ">{title}</h3>
+            <div className="flex items-start justify-center px-5 py-2 border-b rounded-t bg-primary ">
+              <h3 className="text-sm font-semibold text-white ">{title}</h3>
               <button
                 type="button"
-                className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center "
+                className="text-white bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-xs  ml-auto inline-flex items-center absolute right-0 top-0 "
                 data-modal-toggle="add-user-modal"
                 onClick={onClose}
               >
@@ -147,40 +147,42 @@ const AddTaskModal: React.FC<AddTaskModalProps> = ({
                           placeHolder="Description"
                         />
                       </div>
-                      <div className="w-full">
-                        <InputTitle title="Assign Staff" />
-                        <CustomSelect
-                          name="assignedTo"
-                          options={storeStaffs}
-                          placeHolder="Assign To Staff"
-                        />
+                      <div className="flex gap-5 ">
+                        <div className="w-1/2">
+                          <CustomSelect
+                            name="assignedTo"
+                            options={storeStaffs}
+                            placeHolder="Assign To Staff"
+                          />
+                        </div>
+                        <div className="w-1/2">
+                          <StartDate />
+                        </div>
                       </div>
-                      <div className="w-full">
-                        <InputTitle title="Due Date" />
-                        <StartDate />
-                      </div>
-                      <div className="w-full">
-                        <InputTitle title="Priority" />
-                        <CustomSelect
-                          name="priority"
-                          options={priorityOptions}
-                          placeHolder="priority"
-                        />
-                      </div>
-                      <div className="w-full">
-                        <InputTitle title="files" />
-                        <MultipleFile
-                          selectedFiles={selectedFiles}
-                          setSelectedFiles={setSelectedFiles}
-                        />
+                      <div className="grid grid-cols-2 gap-5">
+                        <div className="w-full">
+                          <InputTitle title="Priority" />
+                          <CustomSelect
+                            name="priority"
+                            options={priorityOptions}
+                            placeHolder="priority"
+                          />
+                        </div>
+                        <div className="w-full">
+                          <InputTitle title="files" />
+                          <MultipleFile
+                            selectedFiles={selectedFiles}
+                            setSelectedFiles={setSelectedFiles}
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div className="items-center p-6 border-t border-gray-200 rounded-b ">
+                <div className="items-center p-2 border-t border-gray-200 rounded-b ">
                   <Button
                     title={title}
-                    styles="bg-indigo-500 hover:bg-indigo-600 w-full text-white"
+                    styles="bg-primary hover:bg-primary-600 w-full text-white text-xs"
                     disabled={isPending}
                   />
                 </div>
