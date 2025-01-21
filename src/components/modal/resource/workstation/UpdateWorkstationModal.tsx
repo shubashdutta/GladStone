@@ -60,6 +60,9 @@ const UpdateWorkstationModal: React.FC<UpdateWorkstationModalProps> = ({
         name: data.name,
         client: data.client,
         location: data.location,
+        latitude: data.latitude,
+        longitude: data.longitude,
+        validRadius: data.validRadius,
       };
       const response = await updateClient({ body: resData, id: id });
       showSuccessMessage(getValue(response, "message"));
@@ -117,33 +120,68 @@ const UpdateWorkstationModal: React.FC<UpdateWorkstationModalProps> = ({
               <form onSubmit={methods.handleSubmit(onSubmit)}>
                 <div className="w-full flex flex-col gap-5 p-6">
                   <div className="flex flex-col gap-5">
-                    <div className="flex flex-col   gap-5">
-                      <div className="w-full">
-                        <InputTitle title="Client" />
-                        <CustomSelect
-                          options={clientOptions || []}
-                          name="client"
-                          placeHolder={"Select Client"}
-                          defaultValue={getValue(details, "client")}
-                        />
+                    <div className="flex flex-col gap-5">
+                      <div className="flex flex-row gap-5 w-full">
+                        <div className="w-1/2">
+                          <InputTitle title="Client" />
+                          <CustomSelect
+                            options={clientOptions || []}
+                            name="client"
+                            placeHolder={"Select Client"}
+                            defaultValue={getValue(details, "client")}
+                          />
+                        </div>
+                        <div className="w-1/2">
+                          <InputTitle title="Workstation Name" />
+                          <CustomInput
+                            type="text"
+                            name="name"
+                            defaultValue={getValue(details, "name")}
+                            placeHolder="Location"
+                          />
+                        </div>
                       </div>
-                      <div className="w-full">
-                        <InputTitle title="Workstation Name" />
-                        <CustomInput
-                          type="text"
-                          name="name"
-                          defaultValue={getValue(details, "name")}
-                          placeHolder="Location"
-                        />
+
+                      <div className="flex flex-row gap-5 w-full">
+                        <div className="w-1/2">
+                          <InputTitle title="Location URL" />
+                          <CustomInput
+                            type="text"
+                            name="location"
+                            placeHolder="Location Url"
+                            defaultValue={getValue(details, "location")}
+                          />
+                        </div>
+                        <div className="w-1/2">
+                          <InputTitle title="latitude" />
+                          <CustomInput
+                            type="string"
+                            name="latitude"
+                            placeHolder="latitude"
+                            defaultValue={getValue(details, "latitude")}
+                          />
+                        </div>
                       </div>
-                      <div className="w-full">
-                        <InputTitle title="Location URL" />
-                        <CustomInput
-                          type="text"
-                          name="location"
-                          placeHolder="Location Url"
-                          defaultValue={getValue(details, "location")}
-                        />
+
+                      <div className="flex flex-row gap-5 w-full">
+                        <div className="w-1/2">
+                          <InputTitle title="longitude" />
+                          <CustomInput
+                            type="string"
+                            name="longitude"
+                            placeHolder="longitude"
+                            defaultValue={getValue(details, "longitude")}
+                          />
+                        </div>
+                        <div className="w-1/2">
+                          <InputTitle title="Valid Radius" />
+                          <CustomInput
+                            type="string"
+                            name="validRadius"
+                            placeHolder="Valid Radius"
+                            defaultValue={getValue(details, "validRadius")}
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
