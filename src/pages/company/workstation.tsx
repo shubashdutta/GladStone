@@ -70,6 +70,9 @@ const WorkStation = () => {
     { title: "NAME" },
     { title: "EMPLOYEES" },
     { title: "LOCATION" },
+    { title: "LATITUDE" },
+    { title: "LONGITUDE" },
+    { title: "RADIUS" },
   ];
 
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);

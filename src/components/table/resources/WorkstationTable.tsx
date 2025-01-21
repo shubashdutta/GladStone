@@ -25,6 +25,7 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
   onEdit,
   checkedBoxes,
 }) => {
+  console.log(data);
   return (
     <>
       {Array.isArray(data) &&
@@ -64,6 +65,15 @@ const WorkstationTable: React.FC<WorkstationProps> = ({
               >
                 {getValue(item, "name")}
               </a>
+            </td>
+            <td className="text-sm text-start p-5  max-w-lg">
+              {item?.latitude}
+            </td>
+            <td className="text-sm text-start p-5  max-w-lg">
+              {getValue(item, "longitude")}
+            </td>
+            <td className="text-sm text-start p-5  max-w-lg">
+              {getValue(item, "validRadius")}
             </td>
 
             {showAction && (
