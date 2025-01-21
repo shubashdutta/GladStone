@@ -20,6 +20,7 @@ import PATH from "./path";
 import { LiaUserTagSolid } from "react-icons/lia";
 import { CiSettings } from "react-icons/ci";
 import { PERMISSION } from "../config/permissions.config";
+import { Children } from "react";
 
 // import { CiSettings } from "react-icons/ci";
 
@@ -130,6 +131,24 @@ export const SIDE_BAR_ITEMS = [
     icon: <FaUsers className="text-2xl text-[#dde5f6]" />,
     link: PATH.employees,
     permissions: [PERMISSION.MANAGE_EMPLOYEE, PERMISSION.VIEW_EMPLOYEE],
+
+    children: [
+      {
+        title: "General Employee",
+        link: PATH.employees,
+        permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.MANAGE_SHIFT],
+      },
+      {
+        title: "Supervisor",
+        link: PATH.supervisor,
+        permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.MANAGE_SHIFT],
+      },
+      {
+        title: "Manager",
+        link: PATH.staff,
+        permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.MANAGE_SHIFT],
+      },
+    ],
   },
   {
     title: "Attendence",
@@ -149,18 +168,6 @@ export const SIDE_BAR_ITEMS = [
     icon: <BsFillPeopleFill className="text-2xl text-[#dde5f6]" />,
     link: PATH.staff,
     permissions: [PERMISSION.MANAGE_STAFF, PERMISSION.VIEW_STAFF],
-    children: [
-      {
-        title: "Staff",
-        link: PATH.staff,
-        permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.MANAGE_SHIFT],
-      },
-      {
-        title: "Supervisor",
-        link: PATH.supervisor,
-        permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.MANAGE_SHIFT],
-      },
-    ],
   },
   {
     title: "Tasks",
