@@ -8,7 +8,7 @@ import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 import { useForm } from "react-hook-form";
 import { debounceApi } from "../../utils/debounce";
 import Pagination from "../../components/pagination/CustomPagination";
-import { useDeleteShift, useGetAllShift } from "../../hooks/shifts.hook";
+import { useDeleteShift, useGetAllShift } from "../../hooks/shift/shifts.hook";
 import ShiftTable from "../../components/table/resources/ShiftTable";
 import AddShiftsModal from "../../components/modal/shift/AddShiftModal";
 import UpdateShiftModal from "../../components/modal/shift/UpdateShiftModal";
