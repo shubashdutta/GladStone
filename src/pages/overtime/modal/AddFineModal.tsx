@@ -136,7 +136,7 @@ const AddFineModal: React.FC<AddFineModalProps> = ({
                         />
                       </div>
                       <div className="w-full">
-                        <InputTitle title="Amount" />
+                        <InputTitle title="Reason" />
                         <CustomInput
                           name="reason"
                           placeHolder="Enter reason"
