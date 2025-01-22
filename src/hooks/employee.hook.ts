@@ -97,13 +97,24 @@ export const useGetEmployeeBasedOnWorkstation = (workstation: string) => {
   });
 };
 
-export const useGetEmployeeBasedOnLeave = ({ page = 1, limit = 10 }) => {
+export const useGetEmployeeBasedOnLeave = ({
+  page = 1,
+  limit = 10,
+  search = "",
+  filter = null as Record<string, any> | null,
+}) => {
   return useQuery({
     queryKey: [EMPLOYEE_QUERY.leave],
-    queryFn: () =>
-      get({
-        url: `api/v1/employee/calculate-remaining-leave/?page=${page}&limit=${limit}}`,
-      }),
+
+    queryFn: () => {
+      const filterQuery = filter
+        ? `&filter=${encodeURIComponent(JSON.stringify(filter))}`
+        : "";
+      return get({
+        url: `api/v1/employee/calculate-remaining-leave/?page=${page}&limit=${limit}&search=${search}${filterQuery}`,
+      });
+    },
+
     refetchOnWindowFocus: false,
     staleTime: 5000,
     retry: 3,

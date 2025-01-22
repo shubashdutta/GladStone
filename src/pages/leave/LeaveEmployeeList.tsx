@@ -45,8 +45,8 @@ const LeaveEmployeeList = () => {
     useGetEmployeeBasedOnLeave({
       limit: 100,
       page: currentPage,
-      // search: searchQuery,
-      // filter: { client: globalClient, workStation: globalWorkstation },
+      search: searchQuery,
+      filter: { client: globalClient, workStation: globalWorkstation },
     });
 
   useEffect(() => {
