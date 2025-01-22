@@ -24,8 +24,9 @@ import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
 import LeaveEmployeelistTable from "../../components/table/leave/LeaveEmployeelistTable";
-import { useGetAllEmployee } from "../../hooks/employee.hook";
+import { useGetEmployeeBasedOnLeave } from "../../hooks/employee.hook";
 import { useAuthContext } from "../../hooks/contextConsumer.hook";
+import { ILeaveEmployeeLeaveDetail } from "../../interface/leave/leaveEmployee.interface";
 
 const LeaveEmployeeList = () => {
   const { globalClient, globalWorkstation } = useAuthContext();
@@ -41,10 +42,10 @@ const LeaveEmployeeList = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
 
   const { data: allEmployeesData, refetch: employeeRefetch } =
-    useGetAllEmployee({
+    useGetEmployeeBasedOnLeave({
       limit: 100,
       page: currentPage,
-      searchQuery: searchQuery,
+      search: searchQuery,
       filter: { client: globalClient, workStation: globalWorkstation },
     });
 
@@ -68,15 +69,18 @@ const LeaveEmployeeList = () => {
     useUpdateLeaveStatus();
 
   const methods = useForm();
+  const storeHeaders =
+    allEmployeesData?.response?.results[0]?.leaveDetails?.map(
+      (item: ILeaveEmployeeLeaveDetail) => {
+        return item?.leaveType;
+      }
+    ) || [];
 
   const Header: TableHeader[] = [
-    { title: "EMPLOYEE NAME" },
-    { title: "SICK LEAVE" },
-    { title: "CASUAL LEAVE" },
-    { title: "UNPAID LEAVE" },
-    { title: "HALF LEAVE" },
-    { title: "EARNDED LEAVE" },
+    { title: "EmployeeName" },
+    ...storeHeaders?.map((item: string) => ({ title: item })),
   ];
+
   const navigate = useNavigate();
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
@@ -189,17 +193,16 @@ const LeaveEmployeeList = () => {
         <BaseTable
           showCheckBox={true}
           showOrder={true}
+          showAction={false}
           masterChecked={masterChecked}
           tableHeaders={Header}
           checkedBoxes={checkedBoxes}
           setMasterChecked={setMasterChecked}
           setCheckedBoxes={setCheckedBoxes}
-          tableCheckedData={
-            getValue(allEmployeesData, "employees.results") || []
-          }
+          tableCheckedData={getValue(allEmployeesData, "response.results")}
           tableData={
             <LeaveEmployeelistTable
-              data={getValue(allEmployeesData, "employees.results") || []}
+              data={getValue(allEmployeesData, "response.results")}
               checkedBoxes={checkedBoxes}
               masterChecked={masterChecked}
               onDelete={onDeleteClick}

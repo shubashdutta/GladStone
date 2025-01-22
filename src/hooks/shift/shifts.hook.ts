@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { deleteApi, get, post, put } from "../api/client";
-import { queryClient } from "../main";
-import { getValue } from "../utils/object";
+import { deleteApi, get, post, put } from "../../api/client";
+import { queryClient } from "../../main";
+import { getValue } from "../../utils/object";
 
 const SHIFT_QUERY = {
   shift: "shift",

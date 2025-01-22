@@ -61,6 +61,9 @@ const AddWorkstationModal: React.FC<AddWorkstationModalProps> = ({
         name: data.name,
         client: data.client,
         location: data.location,
+        latitude: data.latitude,
+        longitude: data.longitude,
+        validRadius: data.validRadius,
       };
       const response = await addWorkstation(resData);
       showSuccessMessage(getValue(response, "message"));
@@ -118,30 +121,62 @@ const AddWorkstationModal: React.FC<AddWorkstationModalProps> = ({
               <form onSubmit={methods.handleSubmit(onSubmit)}>
                 <div className="w-full flex flex-col gap-5 p-6">
                   <div className="flex flex-col gap-5">
-                    <div className="flex flex-col   gap-5">
-                      <div className="w-full">
-                        <InputTitle title="Client" />
-                        <CustomSelect
-                          options={clientOptions || []}
-                          name="client"
-                          placeHolder={"Select Client"}
-                        />
+                    <div className="flex flex-col gap-5">
+                      <div className="flex flex-row gap-5 w-full">
+                        <div className="w-1/2">
+                          <InputTitle title="Client" />
+                          <CustomSelect
+                            options={clientOptions || []}
+                            name="client"
+                            placeHolder={"Select Client"}
+                          />
+                        </div>
+                        <div className="w-1/2">
+                          <InputTitle title="Workstation Name" />
+                          <CustomInput
+                            type="text"
+                            name="name"
+                            placeHolder="Location"
+                          />
+                        </div>
                       </div>
-                      <div className="w-full">
-                        <InputTitle title="Workstation Name" />
-                        <CustomInput
-                          type="text"
-                          name="name"
-                          placeHolder="Workstation Name"
-                        />
+
+                      <div className="flex flex-row gap-5 w-full">
+                        <div className="w-1/2">
+                          <InputTitle title="Location URL" />
+                          <CustomInput
+                            type="text"
+                            name="location"
+                            placeHolder="Location Url"
+                          />
+                        </div>
+                        <div className="w-1/2">
+                          <InputTitle title="latitude" />
+                          <CustomInput
+                            type="string"
+                            name="latitude"
+                            placeHolder="latitude"
+                          />
+                        </div>
                       </div>
-                      <div className="w-full">
-                        <InputTitle title="Location URL" />
-                        <CustomInput
-                          type="text"
-                          name="location"
-                          placeHolder="Location Url"
-                        />
+
+                      <div className="flex flex-row gap-5 w-full">
+                        <div className="w-1/2">
+                          <InputTitle title="longitude" />
+                          <CustomInput
+                            type="string"
+                            name="longitude"
+                            placeHolder="longitude"
+                          />
+                        </div>
+                        <div className="w-1/2">
+                          <InputTitle title="Valid Radius" />
+                          <CustomInput
+                            type="string"
+                            name="validRadius"
+                            placeHolder="Valid Radius"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>

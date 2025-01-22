@@ -6,7 +6,7 @@ import { BiClipboard } from "react-icons/bi";
 //   BsFillPeopleFill,
 // } from "react-icons/bs";
 
-import { BsFillPeopleFill, BsCashStack } from "react-icons/bs";
+import { BsCashStack } from "react-icons/bs";
 import { FaUsers } from "react-icons/fa";
 import { FaUserCheck } from "react-icons/fa";
 
@@ -162,12 +162,12 @@ export const SIDE_BAR_ITEMS = [
     link: PATH.role,
     permissions: [PERMISSION.MANAGE_ROLE, PERMISSION.VIEW_ROLE],
   },
-  {
-    title: "Staff / Supervisor",
-    icon: <BsFillPeopleFill className="text-2xl text-[#dde5f6]" />,
-    link: PATH.staff,
-    permissions: [PERMISSION.MANAGE_STAFF, PERMISSION.VIEW_STAFF],
-  },
+  // {
+  //   title: "Staff / Supervisor",
+  //   icon: <BsFillPeopleFill className="text-2xl text-[#dde5f6]" />,
+  //   link: PATH.staff,
+  //   permissions: [PERMISSION.MANAGE_STAFF, PERMISSION.VIEW_STAFF],
+  // },
   {
     title: "Tasks",
     icon: <BiClipboard className="text-2xl text-[#dde5f6] " />,

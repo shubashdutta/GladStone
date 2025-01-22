@@ -4,7 +4,7 @@ import CustomInputCheck from "../../form/CustomInputCheck";
 import CustomSelect from "../../form/custom/CustomSelect"; // Adjusted import
 import { useGetAllJobs } from "../../../hooks/jobs.hook";
 import { useGetAllWorkstationWithClient } from "../../../hooks/workstation.hook";
-import { useGetAllShift } from "../../../hooks/shifts.hook";
+import { useGetAllShift } from "../../../hooks/shift/shifts.hook";
 import { workTypeOptions } from "../../../constants/option";
 import { FaToggleOff, FaToggleOn } from "react-icons/fa6";
 import { useGetAllClient } from "../../../hooks/client.hook";

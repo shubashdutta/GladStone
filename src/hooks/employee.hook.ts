@@ -7,6 +7,7 @@ export const EMPLOYEE_QUERY = {
   calender: "calender",
   employeeStatus: "employeeStatus",
   workstation: "workstation",
+  leave: "leave",
 };
 
 export const useGetAllEmployee = ({
@@ -90,6 +91,30 @@ export const useGetEmployeeBasedOnWorkstation = (workstation: string) => {
       get({
         url: `api/v1/employee/based-on-workstation?workStation=${workstation}`,
       }),
+    refetchOnWindowFocus: false,
+    staleTime: 5000,
+    retry: 3,
+  });
+};
+
+export const useGetEmployeeBasedOnLeave = ({
+  page = 1,
+  limit = 10,
+  search = "",
+  filter = null as Record<string, any> | null,
+}) => {
+  return useQuery({
+    queryKey: [EMPLOYEE_QUERY.leave],
+
+    queryFn: () => {
+      const filterQuery = filter
+        ? `&filter=${encodeURIComponent(JSON.stringify(filter))}`
+        : "";
+      return get({
+        url: `api/v1/employee/calculate-remaining-leave/?page=${page}&limit=${limit}&search=${search}${filterQuery}`,
+      });
+    },
+
     refetchOnWindowFocus: false,
     staleTime: 5000,
     retry: 3,

@@ -11,7 +11,7 @@ import { useClickOutside } from "../../../../hooks/useClickOutside";
 import {
   useAddAssignShift,
   useGetAllShift,
-} from "../../../../hooks/shifts.hook";
+} from "../../../../hooks/shift/shifts.hook";
 import { getValue } from "../../../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../../../utils/toast";
 import Transition from "../../../../lib/Transition";
