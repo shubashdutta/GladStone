@@ -4,32 +4,19 @@ export interface IShiftChangeRequestsRoot {
 }
 
 export interface IShiftChangeRequests {
-  totalPages: number;
-  totalCount: number;
-  currentPage: number;
   results: IShiftChangeRequestsResult[];
+  totalPages: number;
+  currentPage: number;
+  totalCount: number;
 }
 
 export interface IShiftChangeRequestsResult {
   _id: string;
-  employee: IShiftChangeRequestsEmployee;
-  shift: Shift;
+  employeeName: string;
+  passportId: string;
+  currentShift: string;
+  desiredShift: string;
+  startDate: string;
+  workStation: string;
   status: string;
-  isDeleted: boolean;
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
-
-export interface IShiftChangeRequestsEmployee {
-  _id: string;
-  name: string;
-  email: string;
-}
-
-export interface Shift {
-  _id: string;
-  name: string;
-  startTime: string;
-  endTime: string;
 }

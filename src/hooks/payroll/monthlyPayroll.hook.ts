@@ -2,6 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../main";
 import { deleteApi, get, post, put } from "../../api/client";
 import { getValue } from "../../utils/object";
+import { showSuccessMessage } from "../../utils/toast";
 
 const PAYROLL_QUERY = {
   payroll: "payroll",
@@ -11,13 +12,17 @@ export const useGetAllPayroll = ({
   page = 1,
   limit = 10,
   refetchData = false,
+  searchQuery = null as string | null,
+  filter = null as Record<string, any> | null,
 }) =>
   useQuery({
     queryKey: [PAYROLL_QUERY.payroll, limit, page, refetchData],
-    queryFn: () =>
-      get({
-        url: `api/v1/payroll/?page=${page}&limit=${limit}`,
-      }),
+    queryFn: () => {
+      const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
+      return get({
+        url: `api/v1/payroll/?page=${page}&limit=${limit}&search=${searchQuery}${filterQuery} `,
+      });
+    },
   });
 
 export const useAddPayroll = () =>
@@ -89,6 +94,51 @@ export const useDeletePayroll = () =>
       queryClient.invalidateQueries({
         queryKey: [PAYROLL_QUERY.payroll],
       });
+      return response;
+    },
+  });
+
+export const useGenerateMonthlyPayroll = () =>
+  useMutation({
+    mutationFn: () =>
+      post({
+        url: "api/v1/payroll",
+      }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [PAYROLL_QUERY.payroll],
+      });
+      showSuccessMessage(response?.message);
+      return response;
+    },
+  });
+export const useGenerateSpecificMonthlyPayroll = () =>
+  useMutation({
+    mutationFn: (body: object) =>
+      post({
+        url: "api/v1/payroll/generate",
+        body,
+      }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [PAYROLL_QUERY.payroll],
+      });
+      showSuccessMessage(response?.message);
+      return response;
+    },
+  });
+export const useGenerateSpecificEmployeePayroll = () =>
+  useMutation({
+    mutationFn: (body: object) =>
+      post({
+        url: "api/v1/payroll/generate-specific-employee",
+        body,
+      }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [PAYROLL_QUERY.payroll],
+      });
+      showSuccessMessage(response?.message);
       return response;
     },
   });

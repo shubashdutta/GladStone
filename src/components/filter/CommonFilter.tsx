@@ -9,32 +9,7 @@ import useExportToExcel from "../../hooks/export/useExport";
 import { useGetAllClient } from "../../hooks/client.hook";
 import { useAuthContext } from "../../hooks/contextConsumer.hook";
 import { useLocation } from "react-router-dom";
-
-interface CommonFilterProps {
-  buttonName?: string;
-  extraButtonName?: string;
-  searchPlaceHolder: string;
-  onAddBtnClick?: () => void;
-  showExtraButton?: boolean;
-  showButton?: boolean;
-  showRadioButton?: boolean;
-  onExtraButtonCLick?: () => void;
-  onSearchChange?: (val: string) => void;
-  searchValue?: string;
-  showSearch?: boolean;
-  permissions?: string[];
-  showExportButton?: boolean;
-  onExportButton?: () => void;
-  updated?: any;
-  headers?: any[];
-  showCSV?: boolean;
-  fileName?: string;
-  onPresentClick?: () => void;
-  onAbsentClick?: () => void;
-  onOffClick?: () => void;
-  showWorkstation?: boolean;
-  showDuration?: boolean;
-}
+import { CommonFilterProps } from "../../interface/commonFilter.interface";
 
 const CommonFilter: React.FC<CommonFilterProps> = ({
   buttonName,
@@ -56,7 +31,6 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
   showCSV,
   fileName = "gladstone",
   onPresentClick,
-
   showDuration,
   showWorkstation = true,
 }) => {
@@ -131,18 +105,12 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
       <div className=" px-5 py-5 flex md:justify-between gap-10 ">
         <div className="flex  space-x-5">
           {showCSV && (
-            // <CSVLink
-            //   data={updated}
-            //   headers={headers}
-            //   filename={fileName || "gladstone.csv"}
-            // >
             <div
               className="bg-white border border-[#bfc2c8] px-3 py-2 rounded-lg mt-1"
               onClick={handlExport}
             >
               <LuUpload className="text-2xl text-secondaryText " />
             </div>
-            // </CSVLink>
           )}
           {showExportButton && (
             <Button
@@ -156,20 +124,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
               }}
             />
           )}
-          {/* <Button
-            title=""
-            component={<FaFilter className="text-2xl text-secondaryText" />}
-            type="button"
-            styles="border px-3 py-2 rounded-xl border-[#bfc2c8] bg-white"
-          /> */}
-          {/* <label className="text-sm lg:min-w-96 mx-9 flex items-center border shadow px-3 py-0 rounded-xl bg-white">
-            <CiSearch className="text-2xl text-[#868fa0] " />
-            <input
-              type="text"
-              placeholder={searchPlaceHolder}
-              className="bg-transparent md:w-full p-2 rounded-md outline-none placeholder-text-black placeholder:text-md  md:h-auto text-md w-[300px]"
-            />
-          </label> */}
+
           {showSearch && (
             <form className="lg:pr-3" action="#" method="GET">
               <label htmlFor="users-search" className="sr-only">

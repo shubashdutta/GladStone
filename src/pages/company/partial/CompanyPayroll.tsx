@@ -7,7 +7,6 @@ import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
 import { debounceApi } from "../../../utils/debounce";
 import Pagination from "../../../components/pagination/CustomPagination";
 import DeleteModal from "../../../components/modal/DeleteModal";
-import PayRollTable from "../../../components/table/payroll/PayRollTable";
 import {
   useDeletePayroll,
   useGetAllPayroll,
@@ -19,6 +18,7 @@ import { useNavigate } from "react-router-dom";
 import PATH from "../../../constants/path";
 import { PERMISSION } from "../../../config/permissions.config";
 import { get } from "../../../api/client";
+import PayrollTable from "../../payroll/partial/PayrollTable";
 
 const CompanyPayroll = () => {
   const [clientId, setClientId] = useState<string>("");
@@ -216,7 +216,7 @@ const CompanyPayroll = () => {
           setCheckedBoxes={setCheckedBoxes}
           tableCheckedData={getValue(payrollData, "results", [])}
           tableData={
-            <PayRollTable
+            <PayrollTable
               data={getValue(payrollData, "results", [])}
               onStatusClick={onStatusClick}
               checkedBoxes={checkedBoxes}

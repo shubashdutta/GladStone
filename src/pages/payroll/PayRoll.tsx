@@ -7,9 +7,9 @@ import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 import { debounceApi } from "../../utils/debounce";
 import Pagination from "../../components/pagination/CustomPagination";
 import DeleteModal from "../../components/modal/DeleteModal";
-import PayRollTable from "../../components/table/payroll/PayRollTable";
 import {
   useDeletePayroll,
+  useGenerateMonthlyPayroll,
   useGetAllPayroll,
 } from "../../hooks/payroll/monthlyPayroll.hook";
 import UpdatePayrollDataModal from "../../components/modal/payroll/UpdatePayrollData";
@@ -18,9 +18,14 @@ import StatusChangeModal from "../../components/modal/payroll/StatusChangeModal"
 import { useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
 import { PERMISSION } from "../../config/permissions.config";
-import { get } from "../../api/client";
+import PayrollTable from "./partial/PayrollTable";
+import SpecificMonth from "./modal/SpecificMonth";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
+import { formatDate } from "../../utils/date";
 
 const Payroll = () => {
+  const { globalClient, globalWorkstation, toDate, formDate } =
+    useAuthContext();
   const [clientId, setClientId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [updateVisible, setUpdateVisible] = useState(false);
@@ -29,22 +34,30 @@ const Payroll = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [payrollData, setPayrollData] = useState([]);
-  const [refetchData, setRefetchData] = useState(false);
 
-  const { data: allPayrollsData, isLoading: payrollLoading } = useGetAllPayroll(
-    {
-      limit: 100,
-      page: currentPage,
-      refetchData,
-    }
-  );
+  const [specificMonth, setSpecificMonth] = useState<boolean>(false);
 
-  const fetchSearchedPayrolls = async () => {
-    const response = await get({
-      url: `api/v1/payroll/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
-    });
+  const toDateFormat = toDate && formatDate(toDate, "YYYY-MM-DD");
+  const fromDateFormat = formDate && formatDate(formDate, "YYYY-MM-DD");
+  const {
+    data: allPayrollsData,
+    isLoading: payrollLoading,
+    refetch: payrollRefetch,
+  } = useGetAllPayroll({
+    limit: 100,
+    page: currentPage,
+    searchQuery: searchQuery,
+    filter: {
+      client: globalClient,
+      workStation: globalWorkstation,
+      toDate: toDateFormat,
+      fromDate: fromDateFormat,
+    },
+  });
+  const { mutateAsync: generateMonthlyPayroll } = useGenerateMonthlyPayroll();
 
-    setPayrollData(getValue(response, "advanceSalaries"));
+  const handlePayroll = () => {
+    generateMonthlyPayroll();
   };
 
   useEffect(() => {
@@ -66,13 +79,8 @@ const Payroll = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    if (searchQuery) {
-      fetchSearchedPayrolls();
-    } else {
-      setRefetchData((prev) => !prev);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+    payrollRefetch();
+  }, [searchQuery, globalClient, globalWorkstation, toDate, formDate]);
   const methods = useForm();
 
   const navigate = useNavigate();
@@ -82,17 +90,30 @@ const Payroll = () => {
 
   const Header: TableHeader[] = [
     { title: "NAME" },
+    { title: "COMPANY" },
+    { title: "CLIENT" },
     { title: "WORKSTATION" },
-    { title: "SALARY MONTH" },
+    { title: "CATEGORY" },
     { title: "WORKING DAYS" },
+    { title: "DAILY WORKING HOURS" },
+    { title: "TOTAL WORKING HOURS" },
+    { title: "RATE PER DAY" },
+    { title: "RATE PER HOUR" },
+    { title: "SALARY MONTH" },
+    { title: "TOTAL WORKING DAYS" },
+    { title: "WORKING HOUR" },
+    { title: "GROSS SALARY" },
     { title: "OVER TIME" },
     { title: "BASIC SALARY" },
+    { title: "LEAVE DAYS" },
     { title: "ALLOWANCE" },
-    { title: "ABSENCE DAYS" },
-    { title: "FINE" },
     { title: "ADVANCE" },
-    { title: "PERDAY RATE" },
+    { title: "FINE" },
+    // { title: "PERDAY RATE" },
+
+    // { title: "WORKING HOURS" },
     { title: "NET SALARY" },
+    { title: "PREPARED BY" },
     { title: "STATUS" },
   ];
 
@@ -161,20 +182,29 @@ const Payroll = () => {
   };
   const exportHeaders = [
     { label: "NAME", key: "employee.name" },
-    { label: "WORKSTATION", key: "workStation" },
-    { label: "SALARY MONTH", key: "salaryMonth" },
-    { label: "SALARY GENERATED MONTH", key: "generatedDate" },
+    { label: "COMPANY", key: "company.name" },
+    { label: "CLIENT", key: "client.name" },
+    { label: "WORKSTATION", key: "workStation.name" },
+    { label: "CATEGORY", key: "category" },
     { label: "WORKING DAYS", key: "workingDays" },
-    { label: "OVER TIME", key: "extraHours" },
+    { label: "DAILY WORKING HOURS", key: "workingHours" },
+    { label: "TOTAL WORKING HOURS", key: "totalWorkingHours" },
+    { label: "RATE PER DAY", key: "dailyRate" },
+    { label: "RATE PER HOUR", key: "hourlyRate" },
+    { label: "SALARY MONTH", key: "salaryMonth" },
+    { label: "TOTAL WORKING DAYS", key: "totalWorkingDays" },
+    { label: "WORKING HOUR", key: "workingHour" },
+    { label: "GROSS SALARY", key: "totalGrossSalary" },
+    { label: "OVER TIME", key: "overTimeAmount" },
     { label: "BASIC SALARY", key: "basicSalary" },
-    { label: "ALLOWANCE", key: "allowance" },
-    { label: "ABSENCE DAYS", key: "absenceDays" },
+    { label: "LEAVE DAYS", key: "leaveTaken" },
+    { label: "ALLOWANCE", key: "totalAllowanceAmount" },
+    { label: "ADVANCE", key: "advanceSalaryAmount" },
     { label: "FINE", key: "fine" },
-    { label: "ADVANCE", key: "advanceSalary" },
-    { label: "PERDAY RATE", key: "perDayRate" },
     { label: "NET SALARY", key: "netSalary" },
-    { label: "STATUS", key: "status" },
+    { label: "PREPARED BY", key: "generatedBy" },
   ];
+
   const exportData = allPayrollsData?.advanceSalaries?.results || [];
 
   const updated = exportData?.map((item: any) => {
@@ -200,10 +230,14 @@ const Payroll = () => {
           headers={exportHeaders}
           fileName={"Payroll Data"}
           searchPlaceHolder={"Search ..."}
-          onAddBtnClick={() => {}}
-          showButton={false}
-          buttonName="Add Payroll"
+          onAddBtnClick={() => handlePayroll()}
+          showButton={true}
+          showExtraButton={true}
+          extraButtonName="monthly Payroll"
+          buttonName="Current Payroll"
+          onExtraButtonCLick={() => setSpecificMonth(true)}
           onSearchChange={onSearchChange}
+          showDuration={true}
           permissions={[PERMISSION.MANAGE_PAYROLL, PERMISSION.CREATE_PAYROLL]}
         />
         <BaseTable
@@ -214,10 +248,10 @@ const Payroll = () => {
           checkedBoxes={checkedBoxes}
           setMasterChecked={setMasterChecked}
           setCheckedBoxes={setCheckedBoxes}
-          tableCheckedData={getValue(payrollData, "results", [])}
+          tableCheckedData={getValue(allPayrollsData, "payrolls.results", [])}
           tableData={
-            <PayRollTable
-              data={getValue(payrollData, "results", [])}
+            <PayrollTable
+              data={getValue(allPayrollsData, "payrolls.results", [])}
               onStatusClick={onStatusClick}
               checkedBoxes={checkedBoxes}
               masterChecked={masterChecked}
@@ -257,6 +291,7 @@ const Payroll = () => {
           id={clientId}
           methods={methods}
         />
+        <SpecificMonth isOpen={specificMonth} setIsOpen={setSpecificMonth} />
       </div>
     </>
   );
