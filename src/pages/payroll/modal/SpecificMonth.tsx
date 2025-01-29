@@ -1,0 +1,124 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+import { CgClose } from "react-icons/cg";
+
+import {
+  FieldValues,
+  FormProvider,
+  SubmitHandler,
+  useForm,
+} from "react-hook-form";
+import { showErrorMessage } from "../../../utils/toast";
+import InputTitle from "../../../components/custom/InputTitle";
+import CustomDatePicker from "../../../components/custom/datepicker/CstomDatePicker";
+import { useGenerateSpecificMonthlyPayroll } from "../../../hooks/payroll/monthlyPayroll.hook";
+import { formatDate } from "../../../utils/date";
+import SpecificEmployeePayroll from "./SpecificEmployeePayroll";
+import { useState } from "react";
+
+interface PopupProps {
+  isOpen: boolean;
+  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  selectedWorkplan?: any;
+  selectedDay?: any;
+  selectedEmpid?: any;
+  isinLeave?: boolean;
+  hidePresent?: boolean;
+}
+const SpecificMonth = ({ isOpen, setIsOpen }: PopupProps) => {
+  const { mutateAsync: generatePayroll } = useGenerateSpecificMonthlyPayroll();
+  const methods = useForm();
+  const [openEmployee, setOpenEmployee] = useState(false);
+  const onSubmit: SubmitHandler<FieldValues> = async (data) => {
+    try {
+      const convertDate = formatDate(data.monthlyPayroll, "YYYY-MM-DD");
+      const res = {
+        date: convertDate,
+      };
+      await generatePayroll(res);
+      close();
+      methods.reset();
+    } catch (err) {
+      showErrorMessage("An error occurred while setting the duration.");
+    }
+  };
+
+  const close = () => {
+    setIsOpen(false);
+  };
+  const handleModal = () => {
+    setIsOpen(false); // Close the current modal
+    setOpenEmployee(true);
+  };
+  return (
+    <>
+      {isOpen && (
+        <Dialog
+          open={isOpen}
+          as="div"
+          className="relative z-20 focus:outline-none transition-all"
+          onClose={close}
+        >
+          <div className="z-10 fixed inset-0 flex justify-center bg-black/12 bg-black/40 backdrop-blur-sm w-full overflow-y-auto">
+            <div className="flex justify-center items-center p-4 w-full min-h-full">
+              <DialogPanel
+                className={`w-full m-6 max-w-md rounded-xl transition-all duration-75 ease-out  bg-surface px-2 pb-6`}
+              >
+                <div className="px-10">
+                  <DialogTitle className="flex justify-center items-center m-0 pt-10 pb-10 rounded-t-lg w-full">
+                    <h1 className="m-auto font-medium text-center text-xl">
+                      Generate Payroll
+                    </h1>
+                    <button
+                      onClick={close}
+                      className="pt-1 md:pt-2 pr-1 md:pr-2"
+                    >
+                      <CgClose className="text-xl" />
+                    </button>
+                  </DialogTitle>
+
+                  <div className="flex flex-col gap-2 w-full items-center justify-center">
+                    <div>
+                      <FormProvider {...methods}>
+                        <form onSubmit={methods.handleSubmit(onSubmit)}>
+                          <div className="w-52">
+                            <InputTitle title=" Generate Payroll Monthly" />
+
+                            <CustomDatePicker
+                              name="monthlyPayroll"
+                              defaultValue={new Date()}
+                            />
+                          </div>
+
+                          <button
+                            className="w-52 bg-red-500 text-white rounded-md p-2 my-2"
+                            type="submit"
+                          >
+                            Generate
+                          </button>
+                        </form>
+                      </FormProvider>
+                      <button
+                        className="w-52 bg-primary text-white rounded-md p-2 my-2"
+                        onClick={handleModal}
+                      >
+                        Employee Payroll
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </DialogPanel>
+            </div>
+          </div>
+        </Dialog>
+      )}
+
+      <SpecificEmployeePayroll
+        isOpen={openEmployee}
+        setIsOpen={setOpenEmployee}
+      />
+    </>
+  );
+};
+
+export default SpecificMonth;
