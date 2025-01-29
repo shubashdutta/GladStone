@@ -1,19 +1,23 @@
-# Stage Build
-FROM node:lts as builder
-WORKDIR /app
-COPY package*.json yarn.lock ./
-RUN yarn 
-#RUN yarn add react-csv
+FROM node:20.18-alpine3.20 AS build
+
+WORKDIR /admin-panel
+
+COPY package.json .
+
+RUN npm install
 
 COPY . .
 
-COPY env.staging .env
-RUN yarn build
+RUN npm run build
 
-# Stage Run Nginx
-FROM nginx:latest
-COPY --from=builder /app/dist /usr/share/nginx/html
-COPY ./nginx/default.conf /etc/nginx/conf.d/default.conf
+# Start with a new image, this time using NGINX stable version on Alpine Linux
+FROM nginx:stable-alpine
 
-EXPOSE 80
+# Copy the build artifacts from the previous build stage to NGINX's HTML directory
+COPY --from=build /admin-panel/dist /usr/share/nginx/html
+
+# Copy nginx configuration file to the appropriate directory
+COPY nginx.conf /etc/nginx/nginx.conf
+
+# Start NGINX
 CMD ["nginx", "-g", "daemon off;"]
