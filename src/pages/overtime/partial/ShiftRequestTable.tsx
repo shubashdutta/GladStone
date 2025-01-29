@@ -2,7 +2,7 @@ import { FaRegEdit } from "react-icons/fa";
 
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { getValue } from "../../../utils/object";
-import { formatDate, formatTime } from "../../../utils/date";
+import { formatDate } from "../../../utils/date";
 import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
 import { IShiftChangeRequestsResult } from "../../../interface/shift/shiftChangeRequest.interface";
