@@ -3,7 +3,7 @@ import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
 import { formatDate } from "../../../utils/date";
 import { usePresentEmployee } from "../../../hooks/attendance/attendance.hook";
-import PopupAttendance from "../../modal/attendance/PopupAttendance";
+import PopupAttendance from "../../../components/modal/attendance/PopupAttendance";
 import { useState } from "react";
 interface EmployeeProps {
   data: any[];
@@ -33,15 +33,15 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
     try {
       const selectedDay = new Date();
       const selectedDays = formatDate(selectedDay, "YYYY-MM-DD");
-      const currentTime = new Date().toLocaleTimeString("en-GB", {
-        hour12: false,
-      });
-      const formatdate = `${selectedDays}T${currentTime}`;
+      // const currentTime = new Date().toLocaleTimeString("en-GB", {
+      //   hour12: false,
+      // });
+      // const formatdate = `${selectedDays}T${currentTime}`;
       // This will print the formatted date to the console
       const res = {
-        checkIn: formatdate,
-        checkOut: formatdate,
-        employeeId: selectedEmpid,
+        // checkIn: formatdate,
+        date: selectedDays,
+        employee: selectedEmpid,
       };
       await presentEmp(res);
       close();

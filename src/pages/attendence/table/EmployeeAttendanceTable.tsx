@@ -1,5 +1,9 @@
+import { RiDeleteBin6Line } from "react-icons/ri";
 import { convertHoursToMinutes, formatDate } from "../../../utils/date";
 import { getValue } from "../../../utils/object";
+import { PERMISSION } from "../../../config/permissions.config";
+import PermissionWrapper from "../../../layout/PermissionWrapper";
+import { useDeleteAttendance } from "../../../hooks/attendance/attendance.hook";
 interface CompanyProps {
   data: any[];
   showCheckBox?: boolean;
@@ -13,7 +17,14 @@ const EmployeeAttendanceTable: React.FC<CompanyProps> = ({
   showCheckBox = true,
   handleChange,
   checkedBoxes,
+  showAction = true,
 }) => {
+  const { mutateAsync: deleteAttendance } = useDeleteAttendance();
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteAttendance({ id: id });
+    } catch (error) {}
+  };
   return (
     <>
       {data &&
@@ -48,6 +59,29 @@ const EmployeeAttendanceTable: React.FC<CompanyProps> = ({
             <td className="text-sm text-start p-5">
               {convertHoursToMinutes(getValue(item, "totalHour"))}
             </td>
+            {showAction && (
+              <td className="w-full h-full flex justify-start items-center p-6 hover:cursor-pointer">
+                <div className="flex gap-1 ">
+                  <PermissionWrapper
+                    permissions={[
+                      PERMISSION.MANAGE_EMPLOYEE,
+                      PERMISSION.UPDATE_EMPLOYEE,
+                    ]}
+                  >
+                    <button
+                      type="button"
+                      data-modal-toggle="delete-user-modal"
+                      className="text-lg text-white flex items-center justify-center rounded-md py-2 w-16"
+                      onClick={() => {
+                        handleDelete(item?._id);
+                      }}
+                    >
+                      <RiDeleteBin6Line className="text-error" />
+                    </button>
+                  </PermissionWrapper>
+                </div>
+              </td>
+            )}
           </tr>
         ))}
     </>

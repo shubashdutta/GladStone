@@ -5,17 +5,16 @@ import { useClickOutside } from "../../../hooks/useClickOutside";
 import { getValue } from "../../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
 import Transition from "../../../lib/Transition";
-import InputTitle from "../../custom/InputTitle";
-import Button from "../../custom/Custombutton";
-import CustomInput from "../../form/custom/CustomInput";
-import CustomSelect from "../../custom/CustomInputSelect";
+import InputTitle from "../../../components/custom/InputTitle";
+import Button from "../../../components/custom/Custombutton";
+import CustomInput from "../../../components/form/custom/CustomInput";
+import CustomSelect from "../../../components/custom/CustomInputSelect";
 import { useGetAllRoles } from "../../../hooks/role.hook";
 import {
   useGetSingleStaffDetails,
   useUpdateStafftDetails,
 } from "../../../hooks/staff.hooks";
 import { useGetAllClient } from "../../../hooks/client.hook";
-import { useGetAllEmployee } from "../../../hooks/employee.hook";
 
 export interface Props {
   role: string;
@@ -47,17 +46,6 @@ const UpdateStaffModal: React.FC<UpdateStaffModalProps> = ({
     page: 1,
   });
 
-  const { data: allEmployee } = useGetAllEmployee({
-    limit: 1000,
-    page: 1,
-  });
-  const storeEmployee: any = [];
-  allEmployee &&
-    allEmployee?.employees?.results?.map((item: any) => {
-      const formatTourType = { label: item.name, value: item.name };
-      storeEmployee.push(formatTourType);
-    });
-
   const storeClient: any = [];
   allClient &&
     allClient?.clients?.results?.map((item: any) => {
@@ -84,7 +72,7 @@ const UpdateStaffModal: React.FC<UpdateStaffModalProps> = ({
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const resData = {
-        name: data.employee,
+        name: details?.name,
         email: data.email,
         role: data.role,
       };
@@ -147,12 +135,12 @@ const UpdateStaffModal: React.FC<UpdateStaffModalProps> = ({
                     <div className="flex flex-col  gap-5">
                       <div className="w-full">
                         <InputTitle title="Employee" />
-                        <CustomSelect
-                          options={storeEmployee || []}
-                          name="employee"
-                          placeHolder="Select Employee"
-                          defaultValue={getValue(details, "name")}
-                        />
+
+                        <p
+                          className={`w-full outline-none py-2 px-4 border-[1px] rounded-md border-[#CACACA] text-sm  text-slate-500 `}
+                        >
+                          {details?.name}
+                        </p>
                       </div>
                       <div className="w-full">
                         <InputTitle title="Client" />

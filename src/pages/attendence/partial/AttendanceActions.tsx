@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
-import CommonFilter from "../../components/filter/CommonFilter";
-import BaseTable, { TableHeader } from "../../components/table/BaseTable";
-import { getValue } from "../../utils/object";
-import { debounceApi } from "../../utils/debounce";
-import Pagination from "../../components/pagination/CustomPagination";
-import { useGetAllEmployee } from "../../hooks/employee.hook";
-import PATH from "../../constants/path";
+import CommonFilter from "../../../components/filter/CommonFilter";
+import BaseTable, { TableHeader } from "../../../components/table/BaseTable";
+import { getValue } from "../../../utils/object";
+import { debounceApi } from "../../../utils/debounce";
+import Pagination from "../../../components/pagination/CustomPagination";
+import { useGetAllEmployee } from "../../../hooks/employee.hook";
+import PATH from "../../../constants/path";
 import { useNavigate } from "react-router-dom";
-import { PERMISSION } from "../../config/permissions.config";
-import EmployeeActionTable from "../table/employees/EmployeeAttendanceActionTable";
-import { usePresentAllEmployee } from "../../hooks/attendance/attendance.hook";
-import { useAuthContext } from "../../hooks/contextConsumer.hook";
+import { PERMISSION } from "../../../config/permissions.config";
+import EmployeeActionTable from "../table/EmployeeAttendanceActionTable";
+import { usePresentAllEmployee } from "../../../hooks/attendance/attendance.hook";
+import { useAuthContext } from "../../../hooks/contextConsumer.hook";
 
 const AttendanceActions = () => {
   const { globalClient, globalWorkstation } = useAuthContext();
