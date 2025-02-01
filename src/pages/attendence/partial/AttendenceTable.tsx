@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import CommonFilter from "../../components/filter/CommonFilter";
-import BaseTable, { TableHeader } from "../../components/table/BaseTable";
-import EmployeeAttendanceTable from "../../components/table/employees/EmployeeAttendanceTable";
-import { useGetAllAttendance } from "../../hooks/attendance/attendance.hook";
-import Pagination from "../pagination/CustomPagination";
-import { getValue } from "../../utils/object";
-import { debounceApi } from "../../utils/debounce";
-import { useAuthContext } from "../../hooks/contextConsumer.hook";
+import CommonFilter from "../../../components/filter/CommonFilter";
+import BaseTable, { TableHeader } from "../../../components/table/BaseTable";
+import EmployeeAttendanceTable from "../table/EmployeeAttendanceTable";
+import { useGetAllAttendance } from "../../../hooks/attendance/attendance.hook";
+import Pagination from "../../../components/pagination/CustomPagination";
+import { getValue } from "../../../utils/object";
+import { debounceApi } from "../../../utils/debounce";
+import { useAuthContext } from "../../../hooks/contextConsumer.hook";
 import { format } from "date-fns";
 
 const EmployeeAttendance = () => {
@@ -41,7 +41,7 @@ const EmployeeAttendance = () => {
   } = useGetAllAttendance({
     limit: 100,
     page: currentPage,
-    refetchData: false,
+
     searchQuery: searchQuery,
 
     filter: {
@@ -73,7 +73,14 @@ const EmployeeAttendance = () => {
     refetchAttendance();
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery, formDate, toDate, globalClient, globalWorkstation]);
+  }, [
+    searchQuery,
+    formDate,
+    toDate,
+    globalClient,
+    globalWorkstation,
+    refetchAttendance,
+  ]);
 
   const onSearchChange = (val: string) => {
     setSearchValue(val);
@@ -125,7 +132,7 @@ const EmployeeAttendance = () => {
         <BaseTable
           showCheckBox={true}
           showOrder={true}
-          showAction={false}
+          showAction={true}
           masterChecked={masterChecked}
           tableHeaders={Header}
           checkedBoxes={checkedBoxes}
@@ -137,7 +144,7 @@ const EmployeeAttendance = () => {
               data={getValue(attendanceData, "results", [])}
               checkedBoxes={checkedBoxes}
               masterChecked={masterChecked}
-              showAction={false}
+              showAction={true}
             />
           }
         />

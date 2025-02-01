@@ -1,16 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import { GoTriangleDown, GoTriangleUp } from "react-icons/go";
-import { PERMISSION } from "../../config/permissions.config";
-import { debounceApi } from "../../utils/debounce";
-import CommonFilter from "../filter/CommonFilter";
-import Pagination from "../pagination/CustomPagination";
-import PopupAttendance from "../modal/attendance/PopupAttendance";
-import { useCalendar } from "../../hooks/useCalender";
+import { PERMISSION } from "../../../config/permissions.config";
+import { debounceApi } from "../../../utils/debounce";
+import CommonFilter from "../../../components/filter/CommonFilter";
+import Pagination from "../../../components/pagination/CustomPagination";
+import PopupAttendance from "../../../components/modal/attendance/PopupAttendance";
+import { useCalendar } from "../../../hooks/useCalender";
 import { format, subMonths, addMonths } from "date-fns";
-import { useGetAllEmployeeAttendanceCalender } from "../../hooks/attendance/attendance.hook";
-import PopupDeleteAttendance from "../modal/attendance/PopupDeleteAttendance";
-import { useAuthContext } from "../../hooks/contextConsumer.hook";
+import { useGetAllEmployeeAttendanceCalender } from "../../../hooks/attendance/attendance.hook";
+import PopupDeleteAttendance from "../../../components/modal/attendance/PopupDeleteAttendance";
+import { useAuthContext } from "../../../hooks/contextConsumer.hook";
 
 const WorkPlan = () => {
   const { globalClient, globalWorkstation } = useAuthContext();
@@ -37,7 +37,7 @@ const WorkPlan = () => {
     useGetAllEmployeeAttendanceCalender({
       limit: 100,
       page: totalPage,
-      dates: dates,
+      fromDate: dates,
       refetchData: true,
       search: searchQuery,
       client: globalClient,

@@ -16,7 +16,6 @@ import InputTitle from "../../../components/custom/InputTitle";
 import CustomInput from "../../../components/custom/CustomInput";
 import Button from "../../../components/custom/Custombutton";
 import { useGetAllClient } from "../../../hooks/client.hook";
-import { useGetAllEmployee } from "../../../hooks/employee.hook";
 import { useAddSupervisor } from "../../../hooks/supervisor/supervisor.hook";
 import { useGetAllWorkstation } from "../../../hooks/workstation.hook";
 
@@ -54,20 +53,10 @@ const AddSuperVisorModal: React.FC<AddSupervisorModalProps> = ({
     page: 1,
   });
 
-  const { data: allEmployee } = useGetAllEmployee({
-    limit: 1000,
-    page: 1,
-  });
   const { data: allWorkstation } = useGetAllWorkstation({
     limit: 100,
     page: 1,
   });
-  const storeEmployee: any = [];
-  allEmployee &&
-    allEmployee?.employees?.results?.map((item: any) => {
-      const formatTourType = { label: item.name, value: item.name };
-      storeEmployee.push(formatTourType);
-    });
 
   const storeClient: any = [];
   allClient &&
@@ -156,10 +145,10 @@ const AddSuperVisorModal: React.FC<AddSupervisorModalProps> = ({
                     <div className="flex flex-col  gap-5">
                       <div className="w-full">
                         <InputTitle title="Employee" />
-                        <CustomSelect
-                          options={storeEmployee || []}
+                        <CustomInput
+                          type="employee"
                           name="employee"
-                          placeHolder="Select Employee"
+                          placeHolder="Supervisor name"
                         />
                       </div>
                       <div className="w-full">

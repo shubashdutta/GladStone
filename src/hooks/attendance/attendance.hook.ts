@@ -12,12 +12,12 @@ const ATTENDANCE_QUERY = {
 export const useGetAllAttendance = ({
   page = 1,
   limit = 10,
-  refetchData = false,
+
   searchQuery = null as string | null,
   filter = null as Record<string, any> | null,
 }) =>
   useQuery({
-    queryKey: [ATTENDANCE_QUERY.attendance, limit, page, refetchData],
+    queryKey: [ATTENDANCE_QUERY.attendance, limit, page],
     queryFn: () => {
       const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
       return get({
@@ -51,7 +51,7 @@ export const usePresentEmployee = () =>
   useMutation({
     mutationFn: (body: object) =>
       postWithToken({
-        url: "api/v1/attendance/mark-employee-present",
+        url: "api/v1/attendance/mark-specific-employee-present",
         body,
       }),
     onSuccess: (response) => {
@@ -87,12 +87,12 @@ export const useGetAllEmployeeAttendanceCalender = ({
   page = 1,
   limit = 10,
   refetchData = false,
-  dates = "",
+  fromDate = "",
   search = "",
   client = null as string | null,
   workStation = null as string | null,
 }) => {
-  const filterParams: Record<string, string> = { date: dates };
+  const filterParams: Record<string, string> = { fromDate: fromDate };
 
   // Add `client` and `workstation` only if they are not null
   if (client) {
@@ -121,7 +121,7 @@ export const useDeleteAttendance = () =>
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({
-        queryKey: [ATTENDANCE_QUERY.employee],
+        queryKey: [ATTENDANCE_QUERY.employee, ATTENDANCE_QUERY.attendance],
       });
       showSuccessMessage("Successfully Deleted");
       return response;

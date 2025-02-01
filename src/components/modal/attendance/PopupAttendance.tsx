@@ -97,14 +97,15 @@ const PopupAttendance = ({
   const handlePresent = async () => {
     try {
       const selectedDays = formatDate(selectedDay, "YYYY-MM-DD");
-      const currentTime = new Date().toLocaleTimeString("en-GB", {
-        hour12: false,
-      });
-      const formatdate = `${selectedDays}T${currentTime}`;
+      // const currentTime = new Date().toLocaleTimeString("en-GB", {
+      //   hour12: false,
+      // });
+      // const formatdate = `${selectedDays}T${currentTime}`;
       const res = {
-        checkIn: formatdate,
-        checkOut: formatdate,
-        employeeId: selectedEmpid,
+        // checkIn: formatdate,
+        // checkOut: formatdate,
+        date: selectedDays,
+        employee: selectedEmpid,
       };
       await presentEmp(res);
       close();

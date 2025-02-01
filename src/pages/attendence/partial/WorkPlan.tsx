@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import { GoTriangleDown, GoTriangleUp } from "react-icons/go";
-import { PERMISSION } from "../../config/permissions.config";
-import { useGetAllWorkPlan } from "../../hooks/attendance/workPlan.hook";
-import { debounceApi } from "../../utils/debounce";
-import { getValue } from "../../utils/object";
-import CommonFilter from "../filter/CommonFilter";
-import Pagination from "../pagination/CustomPagination";
-import Popup from "../modal/attendance/Popup";
+import { PERMISSION } from "../../../config/permissions.config";
+import { useGetAllWorkPlan } from "../../../hooks/attendance/workPlan.hook";
+import { debounceApi } from "../../../utils/debounce";
+import { getValue } from "../../../utils/object";
+import CommonFilter from "../../../components/filter/CommonFilter";
+import Pagination from "../../../components/pagination/CustomPagination";
+import Popup from "../../../components/modal/attendance/Popup";
 
 const WorkPlan = () => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
