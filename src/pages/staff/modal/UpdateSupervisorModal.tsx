@@ -7,7 +7,6 @@ import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
 import Transition from "../../../lib/Transition";
 import { useGetAllRoles } from "../../../hooks/role.hook";
 import { useGetAllClient } from "../../../hooks/client.hook";
-import { useGetAllEmployee } from "../../../hooks/employee.hook";
 import InputTitle from "../../../components/custom/InputTitle";
 import CustomSelect from "../../../components/form/custom/CustomSelect";
 import CustomInput from "../../../components/custom/CustomInput";
@@ -48,20 +47,10 @@ const UpdateSupervisorModal: React.FC<UpdateStaffModalProps> = ({
     page: 1,
   });
 
-  const { data: allEmployee } = useGetAllEmployee({
-    limit: 1000,
-    page: 1,
-  });
   const { data: allWorkstation } = useGetAllWorkstation({
     limit: 100,
     page: 1,
   });
-  const storeEmployee: any = [];
-  allEmployee &&
-    allEmployee?.employees?.results?.map((item: any) => {
-      const formatTourType = { label: item.name, value: item._id };
-      storeEmployee.push(formatTourType);
-    });
 
   const storeClient: any = [];
   allClient &&
@@ -95,7 +84,7 @@ const UpdateSupervisorModal: React.FC<UpdateStaffModalProps> = ({
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const resData = {
-        name: details?._id,
+        name: details?.name,
         email: data.email,
         role: data.role,
         client: data.client,
