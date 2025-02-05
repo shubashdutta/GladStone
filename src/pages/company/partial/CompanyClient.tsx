@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import CommonFilter from "../../../components/filter/CommonFilter";
 import BaseTable, { TableHeader } from "../../../components/table/BaseTable";
 import Heading from "../../../components/table/Heading";
-import ClientTable from "../../../components/table/dashboard/ClientTable";
+import ClientTable from "../table/client/ClientTable";
 import { Outlet } from "react-router-dom";
 import { PERMISSION } from "../../../config/permissions.config";
 import { ICompany } from "../../../interface/company/compnayDetails.interface";
