@@ -1,46 +1,41 @@
 import { IoCloseSharp } from "react-icons/io5";
 import { useRef } from "react";
 
-import {
-  FieldValues,
-  FormProvider,
-  SubmitHandler,
-  useForm,
-} from "react-hook-form";
+import { FieldValues, FormProvider, SubmitHandler } from "react-hook-form";
 import { useClickOutside } from "../../../hooks/useClickOutside";
 import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
 import { getValue } from "../../../utils/object";
 import { useAddVisaProcess } from "../../../hooks/legalprocess/visaProcess.hook";
 import Transition from "../../../lib/Transition";
-import InputTitle from "../../custom/InputTitle";
-import CustomInput from "../../form/custom/CustomInput";
-import Button from "../../custom/Custombutton";
+import InputTitle from "../../../components/custom/InputTitle";
+import CustomInput from "../../../components/form/custom/CustomInput";
+import Button from "../../../components/custom/Custombutton";
 
 export interface Props {
   role: string;
   permission: string;
 }
 
-interface AddManualSalaryModalProps {
+interface UpdateManualSalaryModalProps {
   visible: boolean;
   isPending?: boolean;
   onClose: () => void;
   setVisible: React.Dispatch<React.SetStateAction<boolean>>;
   title: string;
   id: string;
+  methods: any;
 }
 
-const AddManualSalary: React.FC<AddManualSalaryModalProps> = ({
+const UpdateManualSalary: React.FC<UpdateManualSalaryModalProps> = ({
   visible,
   isPending,
   onClose,
   setVisible,
   title,
   id,
+  methods,
 }) => {
   const modalContent = useRef<HTMLDivElement>(null);
-
-  const methods = useForm();
 
   useClickOutside(modalContent, visible, setVisible);
 
@@ -133,4 +128,4 @@ const AddManualSalary: React.FC<AddManualSalaryModalProps> = ({
   );
 };
 
-export default AddManualSalary;
+export default UpdateManualSalary;

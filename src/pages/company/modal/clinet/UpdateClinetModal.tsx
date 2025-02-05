@@ -2,20 +2,20 @@ import { IoCloseSharp } from "react-icons/io5";
 import { useRef } from "react";
 
 import { FieldValues, FormProvider, SubmitHandler } from "react-hook-form";
-import { useClickOutside } from "../../../hooks/useClickOutside";
+import { useClickOutside } from "../../../../hooks/useClickOutside";
 import {
   useGetSingleClientDetails,
   useUpdateClientDetails,
-} from "../../../hooks/client.hook";
-import { getValue } from "../../../utils/object";
-import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
-import Transition from "../../../lib/Transition";
-import InputTitle from "../../custom/InputTitle";
-import Button from "../../custom/Custombutton";
-import CustomInput from "../../form/custom/CustomInput";
+} from "../../../../hooks/client.hook";
+import { getValue } from "../../../../utils/object";
+import { showErrorMessage, showSuccessMessage } from "../../../../utils/toast";
+import Transition from "../../../../lib/Transition";
+import InputTitle from "../../../../components/custom/InputTitle";
+import Button from "../../../../components/custom/Custombutton";
+import CustomInput from "../../../../components/form/custom/CustomInput";
 
-import { useGetAllJobs } from "../../../hooks/jobs.hook";
-import CustomSelect from "../../form/custom/CustomSelect";
+import { useGetAllJobs } from "../../../../hooks/jobs.hook";
+import CustomSelect from "../../../../components/form/custom/CustomSelect";
 
 export interface Props {
   role: string;
@@ -63,11 +63,11 @@ const UpdateClientModal: React.FC<UpdateClientModalProps> = ({
       const resData = {
         clientName: data.clientName,
         jobType: data.jobType,
-        suppliedManPower: data.suppliedManPower,
-        workingHours: data.workingHours,
+        // suppliedManPower: data.suppliedManPower,
+        // workingHours: data.workingHours,
         workingDays: data.workingDays,
-        holidays: data.holidays,
-        payRate: data.payRate,
+        // holidays: data.holidays,
+        // payRate: data.payRate,
         monthlySalary: data.monthlySalary,
         state: data.state,
         city: data.city,
@@ -153,7 +153,7 @@ const UpdateClientModal: React.FC<UpdateClientModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex flex-col md:flex-row  gap-5">
+                    {/* <div className="flex flex-col md:flex-row  gap-5">
                       <div className="w-full">
                         <InputTitle title="Supplied Man Power" />
                         <CustomInput
@@ -173,7 +173,7 @@ const UpdateClientModal: React.FC<UpdateClientModalProps> = ({
                           defaultValue={getValue(details, "workingHours")}
                         />
                       </div>
-                    </div>
+                    </div> */}
 
                     <div className="flex flex-col md:flex-row  gap-5">
                       <div className="w-full">
@@ -185,19 +185,6 @@ const UpdateClientModal: React.FC<UpdateClientModalProps> = ({
                           defaultValue={getValue(details, "workingDays")}
                         />
                       </div>
-
-                      <div className="w-full">
-                        <InputTitle title="Holidays" />
-                        <CustomInput
-                          type="number"
-                          name="holidays"
-                          placeHolder="Holidays"
-                          defaultValue={getValue(details, "holidays")}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col md:flex-row  gap-5">
                       <div className="w-full">
                         <InputTitle title="Monthly Salary" />
                         <CustomInput
@@ -205,6 +192,18 @@ const UpdateClientModal: React.FC<UpdateClientModalProps> = ({
                           name="monthlySalary"
                           placeHolder="Monthly Salary"
                           defaultValue={getValue(details, "monthlySalary")}
+                        />
+                      </div>
+                    </div>
+                    {/* 
+                    <div className="flex flex-col md:flex-row  gap-5">
+                      <div className="w-full">
+                        <InputTitle title="Holidays" />
+                        <CustomInput
+                          type="number"
+                          name="holidays"
+                          placeHolder="Holidays"
+                          defaultValue={getValue(details, "holidays")}
                         />
                       </div>
                       <div className="w-full">
@@ -216,7 +215,7 @@ const UpdateClientModal: React.FC<UpdateClientModalProps> = ({
                           defaultValue={getValue(details, "payRate")}
                         />
                       </div>
-                    </div>
+                    </div> */}
 
                     <div className="flex flex-col md:flex-row  gap-5">
                       <div className="w-full">

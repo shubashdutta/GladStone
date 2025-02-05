@@ -1,12 +1,14 @@
 import { FaEye, FaDownload } from "react-icons/fa";
 // import { RiDeleteBin6Line } from "react-icons/ri";
-import { getValue } from "../../../../utils/object";
-import { formatDate } from "../../../../utils/date";
-import PermissionWrapper from "../../../../layout/PermissionWrapper";
-import { PERMISSION } from "../../../../config/permissions.config";
+import { getValue } from "../../../utils/object";
+import { formatDate } from "../../../utils/date";
+import PermissionWrapper from "../../../layout/PermissionWrapper";
+import { PERMISSION } from "../../../config/permissions.config";
+import { IIncomesResult } from "../../../interface/finance/income.interface";
+import { FiRefreshCw } from "react-icons/fi";
 
 interface ManageLeaveProps {
-  data: any[];
+  data: IIncomesResult[];
   showCheckBox?: boolean;
   showAction?: boolean;
   handleChange?: (e: any) => void;
@@ -15,6 +17,7 @@ interface ManageLeaveProps {
   onDelete?: (id: string) => unknown;
   onDownLoad: (id: string) => unknown;
   onView: (id: string) => unknown;
+  onStatusClick: (id: string) => unknown;
 }
 
 const IncomeTable: React.FC<ManageLeaveProps> = ({
@@ -26,6 +29,7 @@ const IncomeTable: React.FC<ManageLeaveProps> = ({
   onDownLoad,
   onView,
   checkedBoxes,
+  onStatusClick,
 }) => {
   return (
     <>
@@ -45,18 +49,36 @@ const IncomeTable: React.FC<ManageLeaveProps> = ({
             )}
             <td className="text-start text-sm p-5">{index + 1}</td>
             <td className="text-start text-sm font-medium p-5">
-              {getValue(item, "client.clientName")}
+              {item?.client?.name}
             </td>
             <td className="text-start text-sm font-medium p-5">
-              {getValue(item, "description")}
+              {item?.description}
             </td>
             <td className="text-start text-sm font-medium p-5">
-              {getValue(item, "invoiceId")}
+              {item?.invoiceId}
             </td>
             <td className="text-start text-sm font-medium p-5">
               {formatDate(getValue(item, "dueDate"))}
             </td>
-
+            <td className="text-start text-sm font-medium p-5">
+              {item?.amount}
+            </td>
+            <td className="text-start text-sm font-medium p-5">
+              {item?.vatAmount}
+            </td>
+            <td className="font-medium text-sm text-start p-5 ">
+              <div className="px-3 py-1 rounded-full text-primary bg-status  flex items-center gap-2">
+                {getValue(item, "status")}{" "}
+                {getValue(item, "status") === "pending" ? (
+                  <FiRefreshCw
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onStatusClick(getValue(item, "_id"));
+                    }}
+                  />
+                ) : null}
+              </div>
+            </td>
             {showAction && (
               <td className="w-full h-full flex justify-start items-center p-6 hover:cursor-pointer">
                 <div className="flex ">

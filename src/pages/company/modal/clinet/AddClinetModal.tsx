@@ -7,16 +7,16 @@ import {
   SubmitHandler,
   useForm,
 } from "react-hook-form";
-import { useClickOutside } from "../../../hooks/useClickOutside";
-import { useAddClient } from "../../../hooks/client.hook";
-import { getValue } from "../../../utils/object";
-import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
-import Transition from "../../../lib/Transition";
-import InputTitle from "../../custom/InputTitle";
-import Button from "../../custom/Custombutton";
-import CustomInput from "../../form/custom/CustomInput";
-import { useGetAllJobs } from "../../../hooks/jobs.hook";
-import CustomSelect from "../../form/custom/CustomSelect";
+import { useClickOutside } from "../../../../hooks/useClickOutside";
+import { useAddClient } from "../../../../hooks/client.hook";
+import { getValue } from "../../../../utils/object";
+import { showErrorMessage, showSuccessMessage } from "../../../../utils/toast";
+import Transition from "../../../../lib/Transition";
+import InputTitle from "../../../../components/custom/InputTitle";
+import Button from "../../../../components/custom/Custombutton";
+import CustomInput from "../../../../components/form/custom/CustomInput";
+import { useGetAllJobs } from "../../../../hooks/jobs.hook";
+import CustomSelect from "../../../../components/form/custom/CustomSelect";
 
 export interface Props {
   role: string;
@@ -64,11 +64,8 @@ const AddClientModal: React.FC<AddClientModalProps> = ({
       const resData = {
         clientName: data.clientName,
         jobType: data.jobType,
-        suppliedManPower: data.suppliedManPower,
-        workingHours: data.workingHours,
+
         workingDays: data.workingDays,
-        holidays: data.holidays,
-        payRate: data.payRate,
         monthlySalary: data.monthlySalary,
         state: data.state,
         city: data.city,
@@ -151,7 +148,7 @@ const AddClientModal: React.FC<AddClientModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex flex-col md:flex-row  gap-5">
+                    {/* <div className="flex flex-col md:flex-row  gap-5">
                       <div className="w-full">
                         <InputTitle title="Supplied Man Power" />
                         <CustomInput
@@ -169,7 +166,7 @@ const AddClientModal: React.FC<AddClientModalProps> = ({
                           placeHolder="Working Hours"
                         />
                       </div>
-                    </div>
+                    </div> */}
 
                     <div className="flex flex-col md:flex-row  gap-5">
                       <div className="w-full">
@@ -180,24 +177,23 @@ const AddClientModal: React.FC<AddClientModalProps> = ({
                           placeHolder="Working Days"
                         />
                       </div>
-
-                      <div className="w-full">
-                        <InputTitle title="Holidays" />
-                        <CustomInput
-                          type="number"
-                          name="holidays"
-                          placeHolder="Holidays"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col md:flex-row  gap-5">
                       <div className="w-full">
                         <InputTitle title="Monthly Salary" />
                         <CustomInput
                           type="number"
                           name="monthlySalary"
                           placeHolder="Monthly Salary"
+                        />
+                      </div>
+                    </div>
+                    {/* 
+                    <div className="flex flex-col md:flex-row  gap-5">
+                      <div className="w-full">
+                        <InputTitle title="Holidays" />
+                        <CustomInput
+                          type="number"
+                          name="holidays"
+                          placeHolder="Holidays"
                         />
                       </div>
                       <div className="w-full">
@@ -208,7 +204,7 @@ const AddClientModal: React.FC<AddClientModalProps> = ({
                           placeHolder="Pay Rate"
                         />
                       </div>
-                    </div>
+                    </div> */}
 
                     <div className="flex flex-col md:flex-row  gap-5">
                       <div className="w-full">
