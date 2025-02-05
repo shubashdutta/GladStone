@@ -13,8 +13,8 @@ import { PERMISSION } from "../../config/permissions.config";
 import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 import ManualSalaryTable from "../../components/table/payroll/MannualSalaryTable";
 import { useGetAllEmployee } from "../../hooks/employee.hook";
-import AddManualSalary from "../../components/modal/payroll/AddManualSalary";
-import UpdateManualSalary from "../../components/modal/payroll/UdpateManualSalary";
+import AddManualSalary from "./modal/AddManualSalary";
+import UpdateManualSalary from "./modal/UdpateManualSalary";
 
 const ManualSalary = () => {
   const [id, setId] = useState<string>("");
@@ -112,8 +112,8 @@ const ManualSalary = () => {
       <Outlet />
       <div className="px-8 pt-8">
         <CommonFilter
-           showSearch
-           searchPlaceHolder={"Search ..."}
+          showSearch
+          searchPlaceHolder={"Search ..."}
           showExtraButton={false}
           onExtraButtonCLick={() => {}}
           permissions={[

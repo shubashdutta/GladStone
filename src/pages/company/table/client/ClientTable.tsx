@@ -1,14 +1,15 @@
 import { FaEye, FaRegEdit } from "react-icons/fa";
 
 import { RiDeleteBin6Line } from "react-icons/ri";
-import { getValue } from "../../../utils/object";
-import PermissionWrapper from "../../../layout/PermissionWrapper";
-import { PERMISSION } from "../../../config/permissions.config";
-import PATH from "../../../constants/path";
+import { getValue } from "../../../../utils/object";
+import PermissionWrapper from "../../../../layout/PermissionWrapper";
+import { PERMISSION } from "../../../../config/permissions.config";
+import PATH from "../../../../constants/path";
 import { Link } from "react-router-dom";
+import { IClientResult } from "../../../../interface/company/client.interface";
 
 interface Props {
-  data: any[];
+  data: IClientResult[];
   showCheckBox?: boolean;
   showAction?: boolean;
   handleChange?: (e: any) => void;
@@ -33,34 +34,31 @@ const ClientTable: React.FC<Props> = ({
     <>
       {data &&
         data?.map((item) => (
-          <tr key={item?.id} className="bg-[#f7f9fd] odd:bg-white  ">
+          <tr key={item?._id} className="bg-[#f7f9fd] odd:bg-white  ">
             {showCheckBox && (
               <td className="  text-center p-5">
                 <input
                   type="checkbox"
-                  id={item._id}
+                  id={item?._id}
                   className=" text-blue-600 transition duration-150 ease-in-out"
                   onClick={handleChange}
-                  checked={checkedBoxes.includes(item._id)}
+                  checked={checkedBoxes.includes(item?._id)}
                 />
               </td>
             )}
 
             <td className="font-medium text-sm text-start p-5 ">
-              {getValue(item, "clientName")}
+              {item?.clientName}
             </td>
             <Link to={`${PATH.clientEmployee}/${item._id}`}>
-              <td className="text-sm text-start p-5">
-                {getValue(item, "suppliedManPower")}
-              </td>
+              <td className="text-sm text-start p-5">{item?.employeeCount}</td>
             </Link>
 
-            <td className="text-sm text-start p-5">
-              {getValue(item, "payRate")}
-            </td>
+            <td className="text-sm text-start p-5">{item?.payRate}</td>
 
             <td className="text-sm text-start p-5">
               {getValue(item, "monthlySalary")}
+              {item?.monthlySalary}
             </td>
 
             {showAction && (

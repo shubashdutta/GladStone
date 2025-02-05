@@ -94,7 +94,7 @@ const SideBar: React.FC<SideBarProps> = ({ sidebarOpen, setSidebarOpen }) => {
         }`}
       >
         {/* Sidebar header */}
-        <div className="flex justify-between mb-10 pr-3 sm:px-2 ">
+        <div className="flex justify-between mb-5 pr-3 sm:px-2 ">
           {/* Close button */}
           <button
             ref={trigger}
@@ -107,7 +107,7 @@ const SideBar: React.FC<SideBarProps> = ({ sidebarOpen, setSidebarOpen }) => {
             <FaAnglesLeft className="text-xl" />
           </button>
           <button className="block" onClick={() => navigate(PATH.dashboard)}>
-            <div className=" flex items-center py-2 ">
+            <div className=" flex items-center py-2">
               <img
                 src={Logo}
                 alt="GladStone"

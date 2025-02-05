@@ -4,22 +4,21 @@ import { FieldValues, FormProvider, SubmitHandler } from "react-hook-form";
 import { useClickOutside } from "../../../hooks/useClickOutside";
 import {
   useGetSinglePayrollDetails,
-  useUpdatePayrollStatus,
+  useUpdatePayrollDetails,
 } from "../../../hooks/payroll/monthlyPayroll.hook";
 import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
 import { getValue } from "../../../utils/object";
 import Transition from "../../../lib/Transition";
-import InputTitle from "../../custom/InputTitle";
-import Button from "../../custom/Custombutton";
-import CustomSelect from "../../custom/CustomInputSelect";
-import { StatusOptions } from "../../../constants/option";
+import InputTitle from "../../../components/custom/InputTitle";
+import CustomInput from "../../../components/form/custom/CustomInput";
+import Button from "../../../components/custom/Custombutton";
 
 export interface Props {
   role: string;
   permission: string;
 }
 
-interface StatusChangeModalProps {
+interface UpdatePayrollDataModalProps {
   visible: boolean;
   isPending?: boolean;
   onClose: () => void;
@@ -29,7 +28,7 @@ interface StatusChangeModalProps {
   methods: any;
 }
 
-const StatusChangeModal: React.FC<StatusChangeModalProps> = ({
+const UpdatePayrollDataModal: React.FC<UpdatePayrollDataModalProps> = ({
   visible,
   isPending,
   onClose,
@@ -39,15 +38,22 @@ const StatusChangeModal: React.FC<StatusChangeModalProps> = ({
   methods,
 }) => {
   const modalContent = useRef<HTMLDivElement>(null);
+
   useClickOutside(modalContent, visible, setVisible);
 
-  const { mutateAsync: updateClient } = useUpdatePayrollStatus();
+  const { mutateAsync: updateClient } = useUpdatePayrollDetails();
   const { data: details } = useGetSinglePayrollDetails(id!);
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const resData = {
-        status: data.status,
+        workingDays: data.workingDays,
+        absenceDays: data.absenceDays,
+        advanceSalaryAmount: data.advanceSalary,
+        fine: data.fine,
+        basicSalary: data.basicSalary,
+        allowance: data.allowance,
+        extraHours: data.extraHours,
       };
       const response = await updateClient({ body: resData, id: id });
       showSuccessMessage(getValue(response, "message"));
@@ -106,12 +112,72 @@ const StatusChangeModal: React.FC<StatusChangeModalProps> = ({
                 <div className="w-full flex flex-col gap-5 p-6">
                   <div className="flex flex-col gap-5">
                     <div className="w-full">
-                      <InputTitle title="Status" />
-                      <CustomSelect
-                        options={StatusOptions || []}
-                        name="status"
-                        placeHolder="Select Status"
-                        defaultValue={getValue(details, "role")}
+                      <InputTitle title="Working Days" />
+                      <CustomInput
+                        type="number"
+                        name="workingDays"
+                        placeHolder="Working Days"
+                        defaultValue={getValue(details, "workingDays") || 0}
+                      />
+                    </div>
+
+                    <div className="w-full">
+                      <InputTitle title="Absence Days" />
+                      <CustomInput
+                        type="number"
+                        name="absenceDays"
+                        placeHolder="Absence Days"
+                        defaultValue={getValue(details, "absenceDays") || 0}
+                      />
+                    </div>
+
+                    <div className="w-full">
+                      <InputTitle title="Advance Salary Amount " />
+                      <CustomInput
+                        type="number"
+                        name="advanceSalary"
+                        placeHolder="Advance Salary Amount "
+                        defaultValue={getValue(details, "advanceSalary") || 0}
+                      />
+                    </div>
+
+                    <div className="w-full">
+                      <InputTitle title="Fine " />
+                      <CustomInput
+                        type="number"
+                        name="fine"
+                        placeHolder="Fine"
+                        defaultValue={getValue(details, "fine") || 0}
+                      />
+                    </div>
+
+                    <div className="w-full">
+                      <InputTitle title="Basic Salary " />
+                      <CustomInput
+                        type="number"
+                        name="basicSalary"
+                        placeHolder="Basic Salary "
+                        defaultValue={getValue(details, "basicSalary") || 0}
+                      />
+                    </div>
+
+                    <div className="w-full">
+                      <InputTitle title="Allowance " />
+                      <CustomInput
+                        type="number"
+                        name="allowance"
+                        placeHolder="Allowance "
+                        defaultValue={getValue(details, "allowance") || 0}
+                      />
+                    </div>
+
+                    <div className="w-full">
+                      <InputTitle title="Extra Hours " />
+                      <CustomInput
+                        type="number"
+                        name="extraHours"
+                        placeHolder=" Extra Hours "
+                        defaultValue={getValue(details, "extraHours") || 0}
                       />
                     </div>
                   </div>
@@ -132,4 +198,4 @@ const StatusChangeModal: React.FC<StatusChangeModalProps> = ({
   );
 };
 
-export default StatusChangeModal;
+export default UpdatePayrollDataModal;

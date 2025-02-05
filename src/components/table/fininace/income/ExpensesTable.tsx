@@ -4,6 +4,7 @@ import { getValue } from "../../../../utils/object";
 import { formatDate } from "../../../../utils/date";
 import PermissionWrapper from "../../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../../config/permissions.config";
+import { RiDeleteBin6Line } from "react-icons/ri";
 
 interface ExpensesProps {
   data: any[];
@@ -22,7 +23,7 @@ const ExpensesTable: React.FC<ExpensesProps> = ({
   showAction = true,
   showCheckBox = true,
   handleChange,
-  // onDelete,
+  onDelete,
   onEdit,
   onView,
   checkedBoxes,
@@ -108,17 +109,17 @@ const ExpensesTable: React.FC<ExpensesProps> = ({
                     </button>
                   </PermissionWrapper>
 
-                  {/* <button
+                  <button
                     type="button"
                     data-modal-toggle="delete-user-modal"
                     className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full"
                     onClick={(e) => {
                       e.stopPropagation();
-                      onDelete(getValue(item, "_id"));
+                      onDelete && onDelete(getValue(item, "_id"));
                     }}
                   >
                     <RiDeleteBin6Line className="text-error" />
-                  </button> */}
+                  </button>
                 </div>
               </td>
             )}

@@ -3,12 +3,11 @@ import CommonFilter from "../../components/filter/CommonFilter";
 import BaseTable, { TableHeader } from "../../components/table/BaseTable";
 import Heading from "../../components/table/Heading";
 import DeleteModal from "../../components/modal/DeleteModal";
-import ClientTable from "../../components/table/dashboard/ClientTable";
+import ClientTable from "./table/client/ClientTable";
 import { useDeleteClient, useGetAllClient } from "../../hooks/client.hook";
 import { getValue } from "../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
-import AddClientModal from "../../components/modal/clinet/AddClinetModal";
-import UpdateClientModal from "../../components/modal/clinet/UpdateClinetModal";
+
 import { useForm } from "react-hook-form";
 import { debounceApi } from "../../utils/debounce";
 import Pagination from "../../components/pagination/CustomPagination";
@@ -18,6 +17,8 @@ import { Outlet } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
+import AddClientModal from "./modal/clinet/AddClinetModal";
+import UpdateClientModal from "./modal/clinet/UpdateClinetModal";
 
 const Client = () => {
   const [clientId, setClientId] = useState<string>("");

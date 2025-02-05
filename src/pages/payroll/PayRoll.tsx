@@ -12,9 +12,9 @@ import {
   useGenerateMonthlyPayroll,
   useGetAllPayroll,
 } from "../../hooks/payroll/monthlyPayroll.hook";
-import UpdatePayrollDataModal from "../../components/modal/payroll/UpdatePayrollData";
+import UpdatePayrollDataModal from "./modal/UpdatePayrollData";
 import { useForm } from "react-hook-form";
-import StatusChangeModal from "../../components/modal/payroll/StatusChangeModal";
+import StatusChangeModal from "./modal/StatusChangeModal";
 import { useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
 import { PERMISSION } from "../../config/permissions.config";
@@ -24,7 +24,7 @@ import { useAuthContext } from "../../hooks/contextConsumer.hook";
 import { formatDate } from "../../utils/date";
 
 const Payroll = () => {
-  const { globalClient, globalWorkstation, toDate, formDate } =
+  const { globalClient, globalWorkstation, toDate, formDate, globalCompany } =
     useAuthContext();
   const [clientId, setClientId] = useState<string>("");
   const [visible, setVisible] = useState(false);
@@ -48,6 +48,7 @@ const Payroll = () => {
     page: currentPage,
     searchQuery: searchQuery,
     filter: {
+      company: globalCompany,
       client: globalClient,
       workStation: globalWorkstation,
       toDate: toDateFormat,
@@ -80,7 +81,14 @@ const Payroll = () => {
 
   useEffect(() => {
     payrollRefetch();
-  }, [searchQuery, globalClient, globalWorkstation, toDate, formDate]);
+  }, [
+    searchQuery,
+    globalClient,
+    globalWorkstation,
+    toDate,
+    formDate,
+    globalCompany,
+  ]);
   const methods = useForm();
 
   const navigate = useNavigate();
@@ -238,6 +246,7 @@ const Payroll = () => {
           onExtraButtonCLick={() => setSpecificMonth(true)}
           onSearchChange={onSearchChange}
           showDuration={true}
+          showCompany={true}
           permissions={[PERMISSION.MANAGE_PAYROLL, PERMISSION.CREATE_PAYROLL]}
         />
         <BaseTable
