@@ -10,6 +10,8 @@ import { useGetAllClient } from "../../hooks/client.hook";
 import { useAuthContext } from "../../hooks/contextConsumer.hook";
 import { useLocation } from "react-router-dom";
 import { CommonFilterProps } from "../../interface/commonFilter.interface";
+import { useGetAllCompany } from "../../hooks/company.hook";
+import { ICompaniesResult } from "../../interface/company/company.interface";
 
 const CommonFilter: React.FC<CommonFilterProps> = ({
   buttonName,
@@ -33,15 +35,22 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
   onPresentClick,
   showDuration,
   showWorkstation = true,
+  showCompany = false,
 }) => {
   const {
     globalClient,
     globalWorkstation,
     setGlobalClient,
     setGlobalWorkstation,
+    globalCompany,
+    setGlobalCompany,
   } = useAuthContext();
 
   const { data: allClient } = useGetAllClient({
+    limit: 100,
+    page: 1,
+  });
+  const { data: allCompany } = useGetAllCompany({
     limit: 100,
     page: 1,
   });
@@ -61,6 +70,12 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
     e.stopPropagation();
     setVisible(true);
   };
+  const companyData = (allCompany?.companies?.results || []).map(
+    (company: ICompaniesResult) => ({
+      label: company?.companyName,
+      value: company?._id,
+    })
+  );
   const clientData = (allClient?.clients?.results || []).map(
     (clients: any) => ({
       label: clients?.clientName,
@@ -146,6 +161,39 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
                 />
               </div>
             </form>
+          )}
+          {showCompany && (
+            <>
+              <div className="flex items-center">
+                <select
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-2.5"
+                  value={globalCompany}
+                  style={{
+                    textOverflow: "ellipsis",
+                    overflow: "hidden",
+                    whiteSpace: "nowrap",
+                  }}
+                  onChange={(e) => {
+                    setGlobalCompany(e.target.value);
+                  }}
+                >
+                  <option value="">All Company </option>
+                  {companyData?.map((company: any) => (
+                    <option
+                      key={company.value}
+                      value={company.value}
+                      style={{
+                        textOverflow: "ellipsis",
+                        overflow: "hidden",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {company.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </>
           )}
           {showWorkstation && (
             <>

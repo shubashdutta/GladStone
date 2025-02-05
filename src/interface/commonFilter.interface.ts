@@ -22,4 +22,5 @@ export interface CommonFilterProps {
   onOffClick?: () => void;
   showWorkstation?: boolean;
   showDuration?: boolean;
+  showCompany?: boolean;
 }
