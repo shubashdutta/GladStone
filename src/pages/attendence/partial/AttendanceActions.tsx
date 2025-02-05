@@ -11,6 +11,7 @@ import { PERMISSION } from "../../../config/permissions.config";
 import EmployeeActionTable from "../table/EmployeeAttendanceActionTable";
 import { usePresentAllEmployee } from "../../../hooks/attendance/attendance.hook";
 import { useAuthContext } from "../../../hooks/contextConsumer.hook";
+import { formatDate } from "../../../utils/date";
 
 const AttendanceActions = () => {
   const { globalClient, globalWorkstation } = useAuthContext();
@@ -96,25 +97,13 @@ const AttendanceActions = () => {
   );
 
   const handlePresentClick = () => {
-    markAllPresent();
-    // Get the current date and time
-    // const currentDate = new Date();
-    // const checkIn = currentDate.toISOString();
-    // const checkOut = new Date(
-    //   currentDate.getTime() + 7 * 60 * 60 * 1000
-    // ).toISOString(); // assuming 7-hour workday
-    // Create an array of check-in objects for each employeeId in checkedBoxes
-    // const checkInData = checkedBoxes.map((employeeId) => ({
-    //   checkIn,
-    //   checkOut,
-    //   employeeId,
-    // }));
-    // Optionally, you could perform additional operations, like sending this data to an API.
+    const currentDate = formatDate(new Date());
+    const data = { attendanceDate: currentDate, employee: checkedBoxes };
+    markAllPresent(data);
   };
 
   const handleAbsentClick = () => {
     console.log("Absent clicked");
-    // Add your logic here
   };
 
   const handleOffClick = () => {

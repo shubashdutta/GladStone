@@ -121,7 +121,10 @@ export const useDeleteAttendance = () =>
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({
-        queryKey: [ATTENDANCE_QUERY.employee, ATTENDANCE_QUERY.attendance],
+        queryKey: [ATTENDANCE_QUERY.employee],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [ATTENDANCE_QUERY.attendance],
       });
       showSuccessMessage("Successfully Deleted");
       return response;
@@ -141,6 +144,9 @@ export const useDeleteLeaveRequest = () =>
       queryClient.invalidateQueries({
         queryKey: [ATTENDANCE_QUERY.employee],
       });
+      queryClient.invalidateQueries({
+        queryKey: [ATTENDANCE_QUERY.attendance],
+      });
       showSuccessMessage("Successfully Deleted");
     },
     onError: (error) => {
@@ -149,9 +155,10 @@ export const useDeleteLeaveRequest = () =>
   });
 export const usePresentAllEmployee = () =>
   useMutation({
-    mutationFn: () =>
+    mutationFn: (body: object) =>
       postWithToken({
         url: "api/v1/attendance/mark-all-employees-present",
+        body,
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({
