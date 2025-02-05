@@ -33,7 +33,7 @@ const Navbar: React.FC<NavbarProps> = ({ sidebarOpen, setSidebarOpen }) => {
   };
 
   return (
-    <div className="p-2 pt-4 lg:pt-10 flex justify-between items-center ">
+    <div className="p-2 pt-4 lg:pt-5 flex justify-between items-center ">
       <div className="flex gap-4 items-center">
         <button
           className="text-slate-500 hover:text-slate-600 lg:hidden"
