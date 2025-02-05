@@ -15,10 +15,11 @@ import {
   useGetAllIncome,
 } from "../../hooks/finance/income.hook";
 import DeleteModal from "../../components/modal/DeleteModal";
-import IncomeTable from "../../components/table/fininace/income/IncomeTable";
+import IncomeTable from "./table/IncomeTable";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import StatusChangeModal from "./modal/StatusChangeModal";
 
 const Income = () => {
   const [clientId, setClientId] = useState<string>("");
@@ -28,12 +29,17 @@ const Income = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [incomeData, setIncomeData] = useState([]);
   const [refetchData, setRefetchData] = useState(false);
+  const [updateStatus, setUpdateStatus] = useState(false);
 
   const { data: allIncomesData, isLoading: incomeLoading } = useGetAllIncome({
     limit: 10,
     page: currentPage,
     refetchData,
   });
+  const onStatusClick = (id: string) => {
+    setUpdateStatus(true);
+    setClientId(id);
+  };
 
   const fetchSearchedEmployees = async () => {
     const response = await get({
@@ -171,6 +177,7 @@ const Income = () => {
               onDelete={onDeleteClick}
               onDownLoad={onDownloadClick}
               onView={onViewClick}
+              onStatusClick={onStatusClick}
             />
           }
         />
@@ -185,6 +192,13 @@ const Income = () => {
           isPending={isDeleting}
           handleDelete={onClientDelete}
           title="Delete Income"
+        />
+        <StatusChangeModal
+          visible={updateStatus}
+          onClose={onCloseClick}
+          setVisible={setUpdateStatus}
+          title={"Change Status"}
+          id={clientId}
         />
       </div>
     </>

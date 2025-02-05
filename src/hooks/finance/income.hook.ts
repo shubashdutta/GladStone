@@ -20,7 +20,6 @@ export const useGetAllIncome = ({
       }),
   });
 
-
 export const useAddIncome = () =>
   useMutation({
     mutationFn: (body: object) =>
@@ -58,6 +57,22 @@ export const useUpdateIncomeDetails = () =>
     mutationFn: ({ body, id }: { body: object; id: string }) =>
       put({
         url: `api/v1/income/${id}`,
+        body,
+        // contentType: "multipart/form-data",
+      }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [INCOME_QUERY.income],
+      });
+      return response;
+    },
+  });
+
+export const useUpdateIncomeStatus = () =>
+  useMutation({
+    mutationFn: ({ body, id }: { body: object; id: string }) =>
+      put({
+        url: `api/v1/finance/income/change-status/${id}`,
         body,
         // contentType: "multipart/form-data",
       }),

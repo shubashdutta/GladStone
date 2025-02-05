@@ -11,13 +11,16 @@ export const useGetAllExpenses = ({
   page = 1,
   limit = 10,
   refetchData = false,
+  filter = null as Record<string, any> | null,
 }) =>
   useQuery({
     queryKey: [EXPENSES_QUERY.expense, limit, page, refetchData],
-    queryFn: () =>
-      get({
-        url: `api/v1/finance/expense/?page=${page}&limit=${limit}`,
-      }),
+    queryFn: () => {
+      const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
+      return get({
+        url: `api/v1/finance/expense/?page=${page}&limit=${limit}${filterQuery}`,
+      });
+    },
   });
 
 export const useAddExpenses = () =>
@@ -68,7 +71,7 @@ export const useDeleteExpenses = () =>
   useMutation({
     mutationFn: ({ id }: { id: string }) =>
       deleteApi({
-        url: `api/v1/client/${id}`,
+        url: `api/v1/finance/expense/${id}`,
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({

@@ -3,7 +3,6 @@ import CommonFilter from "../../components/filter/CommonFilter";
 import BaseTable, { TableHeader } from "../../components/table/BaseTable";
 import Heading from "../../components/table/Heading";
 import DeleteModal from "../../components/modal/DeleteModal";
-import { useDeleteClient } from "../../hooks/client.hook";
 import { getValue } from "../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 import { useForm } from "react-hook-form";
@@ -12,15 +11,20 @@ import Pagination from "../../components/pagination/CustomPagination";
 import PATH from "../../constants/path";
 import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 import { Outlet, useNavigate } from "react-router-dom";
-import { useGetAllExpenses } from "../../hooks/finance/expenses.hook";
+import {
+  useDeleteExpenses,
+  useGetAllExpenses,
+} from "../../hooks/finance/expenses.hook";
 import AddExpenseModal from "../../components/modal/finance/AddExpenseModal";
 import UpdateExpensesModal from "../../components/modal/finance/UpdateExpenseModal";
 import ExpensesTable from "../../components/table/fininace/income/ExpensesTable";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import { useAuthContext } from "../../hooks/contextConsumer.hook";
 
 const Expenses = () => {
+  const { formDate, toDate } = useAuthContext();
   const [clientId, setClientId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -30,12 +34,29 @@ const Expenses = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [expenseData, setExpenseData] = useState([]);
   const [refetchData, setRefetchData] = useState(false);
+  const getDefaultDateRange = () => {
+    const currentYear = new Date().getFullYear();
+    const startDate = `${currentYear}-01-01`;
+    const endDate = `${currentYear}-12-30`;
 
+    return {
+      defaultFromDate: startDate,
+      defaultToDate: endDate,
+    };
+  };
+  const { defaultFromDate, defaultToDate } = getDefaultDateRange();
+
+  const fromDates = formDate || defaultFromDate;
+  const toDates = toDate || defaultToDate;
   const { data: allExpensesData, isLoading: expenseLoading } =
     useGetAllExpenses({
       limit: 10,
       page: currentPage,
       refetchData,
+      filter: {
+        fromDate: fromDates,
+        toDate: toDates,
+      },
     });
 
   const fetchSearchedEmployees = async () => {
@@ -74,8 +95,8 @@ const Expenses = () => {
   }, [searchQuery]);
   const navigate = useNavigate();
 
-  const { mutateAsync: deleteClient, isPending: isDeleting } =
-    useDeleteClient();
+  const { mutateAsync: deleteExpenses, isPending: isDeleting } =
+    useDeleteExpenses();
 
   const methods = useForm();
 
@@ -124,7 +145,7 @@ const Expenses = () => {
 
   const onClientDelete = async () => {
     try {
-      const response = await deleteClient({
+      const response = await deleteExpenses({
         id: clientId,
       });
       showSuccessMessage(getValue(response, "message"));
@@ -161,6 +182,7 @@ const Expenses = () => {
           showButton={true}
           buttonName="Add Expenses"
           onSearchChange={onSearchChange}
+          showDuration={true}
           permissions={[PERMISSION.MANAGE_FINANCE, PERMISSION.CREATE_FINANCE]}
         />
         <BaseTable
