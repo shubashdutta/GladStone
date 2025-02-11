@@ -12,7 +12,7 @@ import { PERMISSION } from "../../config/permissions.config";
 import PATH from "../../constants/path";
 import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 import { Outlet } from "react-router-dom";
-import ApprovedRejectedSalaryTable from "../../components/table/payroll/ApprovedAndRejectedSalaryTable";
+import ApprovedRejectedSalaryTable from "./table/ApprovedAndRejectedSalaryTable";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
 

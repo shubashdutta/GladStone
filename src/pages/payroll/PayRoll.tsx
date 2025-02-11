@@ -18,7 +18,7 @@ import StatusChangeModal from "./modal/StatusChangeModal";
 import { useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
 import { PERMISSION } from "../../config/permissions.config";
-import PayrollTable from "./partial/PayrollTable";
+import PayrollTable from "./table/PayrollTable";
 import SpecificMonth from "./modal/SpecificMonth";
 import { useAuthContext } from "../../hooks/contextConsumer.hook";
 import { formatDate } from "../../utils/date";
@@ -213,7 +213,7 @@ const Payroll = () => {
     { label: "PREPARED BY", key: "generatedBy" },
   ];
 
-  const exportData = allPayrollsData?.advanceSalaries?.results || [];
+  const exportData = allPayrollsData?.payrolls?.results || [];
 
   const updated = exportData?.map((item: any) => {
     return {
@@ -224,7 +224,7 @@ const Payroll = () => {
   });
 
   const filterData = updated?.filter((item: any) =>
-    checkedBoxes.includes(item._id)
+    checkedBoxes.includes(item?._id)
   );
 
   return (

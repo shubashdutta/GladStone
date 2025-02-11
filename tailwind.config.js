@@ -18,8 +18,8 @@ export default {
         surface: "#FFFFFF",
         tableColor: "#f7f9fd",
         card: "#edf4fd",
-        detailCard:"#f4faff",
-        status:'#f0f1fa',
+        detailCard: "#f4faff",
+        status: "#f0f1fa",
       },
       fontFamily: {
         poppins: ["Poppins", "sans-serif"],
@@ -33,6 +33,17 @@ export default {
       },
       animation: {
         "wiggle-once": "wiggle 0.2s linear backwards",
+      },
+      fontSize: {
+        "2xs": "0.5rem", // 8px
+        xs: "0.625rem", // 12px
+        sm: "0.75rem", // 14px
+        base: "0.875rem", // 16px (default)
+        lg: "1rem", // 18px
+        xl: "1rem", // 20px
+        "2xl": "1.125rem", // 24px
+        "3xl": "1.875rem", // 30px
+        "4xl": "2.25rem", // 36px
       },
     },
   },

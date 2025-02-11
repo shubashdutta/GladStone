@@ -11,7 +11,7 @@ import { Outlet, useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
 import { PERMISSION } from "../../config/permissions.config";
 import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
-import ManualSalaryTable from "../../components/table/payroll/MannualSalaryTable";
+import ManualSalaryTable from "./table/MannualSalaryTable";
 import { useGetAllEmployee } from "../../hooks/employee.hook";
 import AddManualSalary from "./modal/AddManualSalary";
 import UpdateManualSalary from "./modal/UdpateManualSalary";
