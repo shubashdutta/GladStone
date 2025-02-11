@@ -8,7 +8,7 @@ import { useGetAllEmployee } from "../../../hooks/employee.hook";
 import PATH from "../../../constants/path";
 import { useNavigate } from "react-router-dom";
 import { PERMISSION } from "../../../config/permissions.config";
-import EmployeeActionTable from "../table/EmployeeAttendanceActionTable";
+import EmployeeActionTable from "./EmployeeAttendanceActionTable";
 import { usePresentAllEmployee } from "../../../hooks/attendance/attendance.hook";
 import { useAuthContext } from "../../../hooks/contextConsumer.hook";
 import { formatDate } from "../../../utils/date";

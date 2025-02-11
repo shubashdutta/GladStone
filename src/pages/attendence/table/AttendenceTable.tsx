@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import CommonFilter from "../../../components/filter/CommonFilter";
 import BaseTable, { TableHeader } from "../../../components/table/BaseTable";
-import EmployeeAttendanceTable from "../table/EmployeeAttendanceTable";
+import EmployeeAttendanceTable from "./EmployeeAttendanceTable";
 import { useGetAllAttendance } from "../../../hooks/attendance/attendance.hook";
 import Pagination from "../../../components/pagination/CustomPagination";
 import { getValue } from "../../../utils/object";
