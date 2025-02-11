@@ -8,7 +8,10 @@ import Transition from "../../../../lib/Transition";
 import InputTitle from "../../../custom/InputTitle";
 import CustomInput from "../../../form/custom/CustomInput";
 import Button from "../../../custom/Custombutton";
-import { useGetSingleVendorDetails, useUpdateVendorDetails } from "../../../../hooks/company/vendor.hook";
+import {
+  useGetSingleVendorDetails,
+  useUpdateVendorDetails,
+} from "../../../../hooks/company/vendor.hook";
 
 export interface Props {
   role: string;
@@ -40,7 +43,6 @@ const UpdateVendorModal: React.FC<UpdateVendorModalProps> = ({
   const { mutateAsync: updateVendor } = useUpdateVendorDetails();
 
   const { data: details, isPending } = useGetSingleVendorDetails(id!);
-
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
@@ -96,7 +98,7 @@ const UpdateVendorModal: React.FC<UpdateVendorModalProps> = ({
           className="bg-white border border-transparent overflow-auto max-w-xl w-full max-h-full rounded shadow-lg"
         >
           <div className="relative bg-white rounded-lg shadow">
-            <div className="flex items-start justify-between p-5 border-b rounded-t">
+            <div className="grid grid-cols-1 md:grid-cols-2 items-start justify-between p-5 border-b rounded-t">
               <h3 className="text-xl font-semibold">{title}</h3>
               <button
                 type="button"
