@@ -145,7 +145,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
               <label htmlFor="users-search" className="sr-only">
                 Search
               </label>
-              <div className="relative mt-1 lg:w-64 xl:w-80">
+              <div className="relative mt-1 lg:w-52 xl:w-72">
                 <input
                   type="text"
                   name="email"

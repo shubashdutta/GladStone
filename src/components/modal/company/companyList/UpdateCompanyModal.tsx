@@ -134,7 +134,7 @@ const UpdateCompanyModal: React.FC<UpdateCompanyModalProps> = ({
             <FormProvider {...methods}>
               <form onSubmit={methods.handleSubmit(onSubmit)}>
                 <div className="w-full flex flex-col gap-5 p-6">
-                  <div className="flex flex-col gap-5">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div className="w-full">
                       <InputTitle title="Company Name" />
                       <CustomInput
