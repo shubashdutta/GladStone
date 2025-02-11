@@ -14,7 +14,7 @@ import { debounceApi } from "../../../utils/debounce";
 import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
 import CommonFilter from "../../../components/filter/CommonFilter";
 import BaseTable, { TableHeader } from "../../../components/table/BaseTable";
-import PayrollTable from "../../payroll/partial/PayrollTable";
+import PayrollTable from "../../payroll/table/PayrollTable";
 import Pagination from "../../../components/pagination/CustomPagination";
 import UpdatePayrollDataModal from "../../payroll/modal/UpdatePayrollData";
 import DeleteModal from "../../../components/modal/DeleteModal";

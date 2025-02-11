@@ -4,7 +4,7 @@ import Navbar from "../components/commons/navbar/Navbar";
 import Main from "./Main";
 import { Route, Routes } from "react-router-dom";
 import PATH from "../constants/path";
-import AttendanceCalendar from "../pages/attendence/partial/AttendanceCalendar";
+import AttendanceCalendar from "../pages/attendence/table/AttendanceCalendar";
 import Company from "../pages/company/Company";
 import Client from "../pages/company/Client";
 import Vendor from "../pages/company/Vendor";

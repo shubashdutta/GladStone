@@ -285,12 +285,12 @@ export const SIDE_BAR_ITEMS = [
   //   link: PATH.reports,
   // },
 
-  {
-    title: "Account Settings",
-    icon: <CiSettings className="text-2xl text-[#dde5f6]" />,
-    link: PATH.accountSettings,
-    permissions: [PERMISSION.MANAGE_SETTING, PERMISSION.VIEW_SETTING],
-  },
+  // {
+  //   title: "Account Settings",
+  //   icon: <CiSettings className="text-2xl text-[#dde5f6]" />,
+  //   link: PATH.accountSettings,
+  //   permissions: [PERMISSION.MANAGE_SETTING, PERMISSION.VIEW_SETTING],
+  // },
 
   {
     title: "Setting",
