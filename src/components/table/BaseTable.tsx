@@ -81,8 +81,8 @@ const BaseTable: React.FC<BaseTableProps> = ({
                 {showOrder && (
                   <th className="flex items-center justify-start px-5 ">
                     <div className="">
-                      <GoTriangleUp className="text-sm font-semibold " />
-                      <GoTriangleDown className="text-sm font-semibold -mt-2" />
+                      <GoTriangleUp className="text-base font-semibold " />
+                      <GoTriangleDown className="text-base font-semibold -mt-2" />
                     </div>
                   </th>
                 )}

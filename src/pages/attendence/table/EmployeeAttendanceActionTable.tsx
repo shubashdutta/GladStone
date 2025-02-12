@@ -3,7 +3,7 @@ import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
 import { formatDate } from "../../../utils/date";
 import { usePresentEmployee } from "../../../hooks/attendance/attendance.hook";
-import PopupAttendance from "../../../components/modal/attendance/PopupAttendance";
+import PopupAttendance from "../modal/PopupAttendance";
 import { useState } from "react";
 interface EmployeeProps {
   data: any[];

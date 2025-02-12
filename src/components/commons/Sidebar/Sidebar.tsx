@@ -87,14 +87,14 @@ const SideBar: React.FC<SideBarProps> = ({ sidebarOpen, setSidebarOpen }) => {
       <div
         id="sidebar"
         ref={sidebar}
-        className={`flex flex-col absolute z-40 left-0 top-0 lg:static lg:left-auto lg:top-auto lg:translate-x-0 h-screen overflow-y-scroll lg:overflow-y-auto no-scrollbar lg:sidebar-expanded:!w-64 2xl:!w-64 shrink-0 bg-primaryDark pl-4 transition-all duration-200 ease-in-out ${
+        className={`flex flex-col absolute z-40 left-0 top-0 lg:static lg:left-auto lg:top-auto lg:translate-x-0 h-screen overflow-y-scroll lg:overflow-y-auto no-scrollbar lg:sidebar-expanded:!w-52 2xl:!w-52 shrink-0 bg-primaryDark pl-4 transition-all duration-200 ease-in-out ${
           sidebarOpen ? "translate-x-0 w-64" : "-translate-x-64  w-24"
         } lg:${
           sidebarExpanded ? "translate-x-0 w-64" : "-translate-x-64  w-24"
         }`}
       >
         {/* Sidebar header */}
-        <div className="flex justify-between mb-5 pr-3 sm:px-2 ">
+        <div className="flex justify-between mb-3 pr-3 sm:px-2 ">
           {/* Close button */}
           <button
             ref={trigger}
@@ -139,7 +139,7 @@ const SideBar: React.FC<SideBarProps> = ({ sidebarOpen, setSidebarOpen }) => {
                 •••
               </span>
             </h3>
-            <ul className="mt-3 flex flex-col gap-1 pr-3">
+            <ul className="mt-0 flex flex-col gap-0 pr-3">
               {SIDE_BAR_ITEMS.map((data) => {
                 const hasChildren = getValue(data, "children", []).length > 0;
 

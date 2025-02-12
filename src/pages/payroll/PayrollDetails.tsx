@@ -4,10 +4,12 @@ import { useParams } from "react-router-dom";
 import { getValue } from "../../utils/object";
 import { formatDate } from "../../utils/date";
 import { useGetSinglePayrollDetails } from "../../hooks/payroll/monthlyPayroll.hook";
+import { IPayrollDetailPayroll } from "../../interface/payroll/payrolldetail.interface";
 
 const PayrollDetails = () => {
   const { id } = useParams();
-  const { data: details } = useGetSinglePayrollDetails(id!);
+  const { data: details = {} as IPayrollDetailPayroll } =
+    useGetSinglePayrollDetails(id!);
   return (
     <>
       <div className="px-4 sm:px-8">
@@ -21,175 +23,93 @@ const PayrollDetails = () => {
               <div className="py-3 w-full flex-1">
                 <table className="w-full whitespace-nowrap sm:whitespace-normal">
                   <tbody>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Employee Name:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "employee.name")}
-                      </td>
+                    <tr>
+                      <th>Employee Name:</th>
+                      <td>{getValue(details, "employee.name")}</td>
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Work Station :
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "workStation")}
-                      </td>
+                    <tr>
+                      <th>Work Station:</th>
+                      <td>{getValue(details, "workStation.name")}</td>{" "}
+                      {/* Fixed */}
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Working Days :
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "workingDays")}
-                      </td>
+                    <tr>
+                      <th>Working Days:</th>
+                      <td>{getValue(details, "workingDays")}</td>
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Working Hours :
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "workingHours")}
-                      </td>
+                    <tr>
+                      <th>Working Hours:</th>
+                      <td>{getValue(details, "workingHours")}</td>
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Extra Hours :
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "extraHours")}
-                      </td>
+                    <tr>
+                      <th>Basic Salary:</th>
+                      <td>{getValue(details, "basicSalary")}</td>{" "}
+                      {/* Removed formatDate, as it's not a date */}
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Basic Salary:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {formatDate(getValue(details, "basicSalary"))}
-                      </td>
+                    <tr>
+                      <th>Allowance:</th>
+                      <td>{getValue(details, "totalAllowanceAmount")}</td>{" "}
+                      {/* Fixed field */}
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Allowance:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "allowance")}
-                      </td>
+                    <tr>
+                      <th>Absence Days:</th>
+                      <td>{getValue(details, "leaveTaken")}</td>{" "}
+                      {/* Fixed field */}
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Absence Days:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "absenceDays")}
-                      </td>
+                    <tr>
+                      <th>Fine:</th>
+                      <td>{getValue(details, "fine")}</td>
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Fine:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "fine")}
-                      </td>
+                    <tr>
+                      <th>Advance Salary:</th>
+                      <td>{getValue(details, "advanceSalaryAmount")}</td>{" "}
+                      {/* Fixed field */}
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Advance Salary:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "advanceSalary")}
-                      </td>
+                    <tr>
+                      <th>Net Salary:</th>
+                      <td>{getValue(details, "netSalary")}</td>
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Net Salary:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "netSalary")}
-                      </td>
+                    <tr>
+                      <th>Over Time Amount:</th>
+                      <td>{getValue(details, "overTimeAmount")}</td>
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Over Time Amount:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "overTimeAmount")}
-                      </td>
+                    <tr>
+                      <th>Leave Used:</th>
+                      <td>{getValue(details, "leaveTaken")}</td>{" "}
+                      {/* Leave taken is same as used */}
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Leave Used:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "leaveUsed")}
-                      </td>
+                    <tr>
+                      <th>Total Gross Salary:</th>
+                      <td>{getValue(details, "totalGrossSalary")}</td>
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Total Gross Salary:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "totalGrossSalary")}
-                      </td>
+                    <tr>
+                      <th>Total Deduction:</th>
+                      <td>{getValue(details, "totalDeductAmount")}</td>{" "}
+                      {/* Fixed field */}
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Total Deduction:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "totalDeduction")}
-                      </td>
+                    <tr>
+                      <th>Generated Date:</th>
+                      <td>{formatDate(getValue(details, "generatedDate"))}</td>
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Generated Date:
-                      </th>
-                      <td className="text-sm text-secondaryText flex flex-wrap sm:w-[200px]  w-full">
-                        {formatDate(getValue(details, "generatedDate"))}
-                      </td>
+                    <tr>
+                      <th>Status:</th>
+                      <td>{getValue(details, "status")}</td>
                     </tr>
-
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Status:
-                      </th>
-                      <td className="text-sm text-secondaryText">
-                        {getValue(details, "status")}
-                      </td>
+                    <tr>
+                      <th>Created At:</th>
+                      <td>{formatDate(getValue(details, "createdAt"))}</td>
                     </tr>
-
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Created At:
-                      </th>
-                      <td className="text-sm text-secondaryText flex flex-wrap sm:w-[200px]  w-full">
-                        {formatDate(getValue(details, "createdAt"))}
-                      </td>
+                    <tr>
+                      <th>Updated At:</th>
+                      <td>{formatDate(getValue(details, "updatedAt"))}</td>
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Updated At:
-                      </th>
-                      <td className="text-sm text-secondaryText flex flex-wrap sm:w-[200px]  w-full">
-                        {formatDate(getValue(details, "updatedAt"))}
-                      </td>
+                    <tr>
+                      <th>Salary Month:</th>
+                      <td>{getValue(details, "salaryMonth")}</td>{" "}
+                      {/* Removed formatDate since it's a string */}
                     </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Salary Month:
-                      </th>
-                      <td className="text-sm text-secondaryText flex flex-wrap sm:w-[200px]  w-full">
-                        {formatDate(getValue(details, "salaryMonth"))}
-                      </td>
-                    </tr>
-                    <tr className="">
-                      <th className="text-sm text-primaryText font-medium text-start py-2">
-                        Approve Date:
-                      </th>
-                      <td className="text-sm text-secondaryText flex flex-wrap sm:w-[200px]  w-full">
-                        {formatDate(getValue(details, "approvedDate"))}
-                      </td>
+                    <tr>
+                      <th>Approve Date:</th>
+                      <td>{formatDate(getValue(details, "approvedDate"))}</td>
                     </tr>
                   </tbody>
                 </table>

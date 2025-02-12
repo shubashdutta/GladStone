@@ -94,7 +94,7 @@ const AddVendorModal: React.FC<AddVendorModalProps> = ({
           className="bg-white border border-transparent overflow-auto max-w-xl w-full max-h-full rounded shadow-lg"
         >
           <div className="relative bg-white rounded-lg shadow">
-            <div className="flex items-start justify-between p-5 border-b rounded-t">
+            <div className="grid grid-cols-1 md:grid-cols-2 items-start justify-between p-5 border-b rounded-t">
               <h3 className="text-xl font-semibold">{title}</h3>
               <button
                 type="button"

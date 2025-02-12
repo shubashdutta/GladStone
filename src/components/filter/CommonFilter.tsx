@@ -3,7 +3,7 @@ import Button from "../custom/Custombutton";
 import { LuUpload } from "react-icons/lu";
 import PermissionWrapper from "../../layout/PermissionWrapper";
 import { useGetAllWorkstationWithClient } from "../../hooks/workstation.hook";
-import AttendanceDurationModal from "../modal/attendance/AttendanceDurationModal";
+import AttendanceDurationModal from "../../pages/attendence/modal/AttendanceDurationModal";
 import { useEffect, useState } from "react";
 import useExportToExcel from "../../hooks/export/useExport";
 import { useGetAllClient } from "../../hooks/client.hook";
@@ -145,7 +145,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
               <label htmlFor="users-search" className="sr-only">
                 Search
               </label>
-              <div className="relative mt-1 lg:w-64 xl:w-80">
+              <div className="relative mt-1 lg:w-52 xl:w-72">
                 <input
                   type="text"
                   name="email"

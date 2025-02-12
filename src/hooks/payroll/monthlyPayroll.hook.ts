@@ -75,7 +75,7 @@ export const useUpdatePayrollStatus = () =>
 export const useGetSinglePayrollDetails = (id: string) =>
   useQuery({
     queryKey: [PAYROLL_QUERY.payroll, id],
-    queryFn: () => get({ url: `api/v1/payroll/${id}/` }),
+    queryFn: () => get({ url: `api/v1/payroll/${id}` }),
     refetchOnWindowFocus: false,
     staleTime: 5000,
     retry: 3,

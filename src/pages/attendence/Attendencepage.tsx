@@ -1,7 +1,7 @@
-import AttendanceActions from "./partial/AttendanceActions";
-import AttendanceCalendar from "./partial/AttendanceCalendar";
-import AttendenceTable from "./partial/AttendenceTable";
-import WorkPlan from "./partial/WorkPlan";
+import AttendanceActions from "./table/AttendanceActions";
+import AttendanceCalendar from "./table/AttendanceCalendar";
+import AttendenceTable from "./table/AttendenceTable";
+import WorkPlan from "./table/WorkPlan";
 import BasicTab from "../../components/custom/BasicTab";
 import Heading from "../../components/table/Heading";
 

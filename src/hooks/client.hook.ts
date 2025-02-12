@@ -176,12 +176,20 @@ export const useDeleteClientBranch = () =>
     },
   });
 
-export const useGetAllClientEmployee = (id: string) => {
+export const useGetAllClientEmployee = ({
+  id,
+  page = 1,
+  limit = 100,
+}: {
+  id: string;
+  page: number;
+  limit: number;
+}) => {
   return useQuery({
     queryKey: [CLIENT_QUERY.clientEmployee, id],
     queryFn: () =>
       get({
-        url: `api/v1/employee/based-on-client/?page=1&limit=10&client=${id}`,
+        url: `api/v1/employee/based-on-client/?page=${page}&limit=${limit}&client=${id}`,
       }),
     refetchOnWindowFocus: true,
     staleTime: 5000,

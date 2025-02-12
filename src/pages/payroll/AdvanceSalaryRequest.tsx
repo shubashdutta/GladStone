@@ -12,7 +12,7 @@ import {
   useGetAllAdvanceSalary,
   useUpdateAdvanceSalaryStatus,
 } from "../../hooks/payroll/advanceSalary.hook";
-import AdvanceSalaryTable from "../../components/table/payroll/AdvanceSalaryRequestTable";
+import AdvanceSalaryTable from "./table/AdvanceSalaryRequestTable";
 import ApproveSalaryModal from "../../components/modal/salaryApproveReject/ApproveSalaryModal";
 import { useForm } from "react-hook-form";
 import { PERMISSION } from "../../config/permissions.config";
@@ -21,6 +21,7 @@ import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 import { Outlet } from "react-router-dom";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
+import RequestAdvanceSalary from "./modal/RequestAdvanceSalary";
 
 const AdvanceSalaryRequest = () => {
   const [id, setId] = useState<string>("");
@@ -34,6 +35,7 @@ const AdvanceSalaryRequest = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pendingAdvanceSalary, setPendingAdvanceSalaryData] = useState([]);
   const [refetchData, setRefetchData] = useState(false);
+  const [requestSalary, setRequestSalary] = useState(false);
 
   const {
     data: allPendingAdvanceSalariesData,
@@ -198,8 +200,9 @@ const AdvanceSalaryRequest = () => {
           showExportButton
           onExportButton={onExport}
           searchPlaceHolder={"Search ..."}
-          onAddBtnClick={() => {}}
-          showButton={false}
+          onAddBtnClick={() => setRequestSalary(true)}
+          showButton={true}
+          buttonName="Request Advance Salary"
           onSearchChange={onSearchChange}
           permissions={[PERMISSION.MANAGE_PAYROLL, PERMISSION.CREATE_PAYROLL]}
         />
@@ -259,6 +262,12 @@ const AdvanceSalaryRequest = () => {
         isPending={isStatusUpdating}
         handleDelete={onClickApproveReject}
         title="Reject Salary Request"
+      />
+      <RequestAdvanceSalary
+        setVisible={setRequestSalary}
+        visible={requestSalary}
+        onClose={() => setRequestSalary(false)}
+        title="Request Advance Salary"
       />
     </>
   );

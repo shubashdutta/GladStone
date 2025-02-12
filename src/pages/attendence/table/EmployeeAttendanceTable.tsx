@@ -42,7 +42,7 @@ const EmployeeAttendanceTable: React.FC<CompanyProps> = ({
               </td>
             )}
             <td className="text-sm text-start p-5">{index + 1}</td>
-            <td className="p-5">{getValue(item, "employee.name")}</td>
+            <td className="p-5 text-sm">{getValue(item, "employee.name")}</td>
             <td className="text-sm text-start p-5">
               {getValue(item, "workStation.name")}
             </td>

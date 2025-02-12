@@ -2,7 +2,7 @@ import moment from "moment";
 import CustomDatePicker from "../../components/custom/datepicker/SelectStartDate";
 import VatTable from "../../components/table/fininace/vat/VatTable";
 import Heading from "../../components/table/Heading";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatDate } from "../../utils/date";
 import { useGetAllVat } from "../../hooks/finance/vat.hook";
 import { getValue } from "../../utils/object";
@@ -20,13 +20,17 @@ const Vat = () => {
     to: endDate ? formatDate(endDate) : currentMonth,
   };
 
-  const { data: filterVatData } = useGetAllVat(filter);
+  const { data: filterVatData, refetch } = useGetAllVat(filter);
+  useEffect(() => {
+    refetch();
+  }, [refetch, endDate]);
   const pages = [
     { name: "Income", path: `${PATH.income}` },
     { name: "Expenses", path: `${PATH.expenses}` },
     { name: "Profit/Loss", path: `${PATH.profitloss}` },
     { name: "VAT", path: `${PATH.vat}` },
   ];
+  console.log({ filterVatData });
   return (
     <>
       <CustomPaginationTab pages={pages} />
@@ -53,7 +57,7 @@ const Vat = () => {
         </div>
         <div className=" overflow-x-auto">
           <div className=" min-w-max">
-            <VatTable data={getValue(filterVatData, "result")} />
+            <VatTable data={getValue(filterVatData, "result[0]")} />
           </div>
         </div>
       </div>

@@ -1,8 +1,12 @@
+import {
+  IVatDetail,
+  IVatResult,
+} from "../../../../interface/finance/vat.interface";
+
 interface Props {
-  data: any;
+  data: IVatResult;
 }
 const VatTable: React.FC<Props> = ({ data }) => {
-  console.log({ vatdata: data });
   return (
     <>
       <table className="w-full border  text-lg whitespace-nowrap">
@@ -28,13 +32,15 @@ const VatTable: React.FC<Props> = ({ data }) => {
         <tbody>
           {/* {data?.vatReceivable?.map((receive: any, index: number) => (
             <> */}
-          {data?.vatPayable?.map((payable: any, index: number) => (
+          {data?.vatDetails?.map((payable: IVatDetail, index: number) => (
             <tr key={index}>
-              <td className="border py-2 px-8">{payable?.createdAt} </td>
-              <td className="border py-2 px-8">{payable?.invoice}</td>
-              <td className="border py-2 px-8">{payable?.vatAmount}</td>
-              <td className=" border py-2 px-8"></td>
-              <td className="border py-2 px-8">{payable?.vatAmount}</td>
+              <td className="border py-2 px-8">
+                {payable?.date.split("T")[0]}
+              </td>{" "}
+              <td className="border py-2 px-8">{payable?.month}</td>
+              <td className="border py-2 px-8">{payable?.receivableVat}</td>
+              <td className="border py-2 px-8">{payable?.payableVat}</td>
+              <td className=" border py-2 px-8"> {payable?.totalVat}</td>
             </tr>
           ))}
           {/* </>
@@ -48,7 +54,9 @@ const VatTable: React.FC<Props> = ({ data }) => {
               Total VAT
             </td>
 
-            <td className=" font-semibold border py-2 px-8">AED 500</td>
+            <td className=" font-semibold border py-2 px-8">
+              {data?.totalVatAmount}
+            </td>
           </tr>
         </tbody>
       </table>

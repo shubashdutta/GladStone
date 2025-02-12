@@ -7,7 +7,7 @@ import {
   usePresentEmployee,
 } from "../../../hooks/attendance/attendance.hook";
 
-import InputTitle from "../../custom/InputTitle";
+import InputTitle from "../../../components/custom/InputTitle";
 import { useGetAllLeave } from "../../../hooks/leave/leaveRequest.hook";
 import { useState } from "react";
 import {
@@ -88,6 +88,8 @@ const PopupAttendance = ({
       // const fromDate = data.fromDateAttendance;
       // const toDate = data.toDateAttendance;
       await handleAbsent();
+      close();
+
       methods.reset();
     } catch (err) {
       showErrorMessage("An error occurred while setting the duration.");
@@ -116,7 +118,7 @@ const PopupAttendance = ({
 
   const close = () => {
     setIsOpen(false);
-    setSelectedLeave(false);
+    setConfirmLeave(false);
   };
 
   return (

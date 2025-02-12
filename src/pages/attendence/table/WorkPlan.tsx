@@ -7,7 +7,7 @@ import { debounceApi } from "../../../utils/debounce";
 import { getValue } from "../../../utils/object";
 import CommonFilter from "../../../components/filter/CommonFilter";
 import Pagination from "../../../components/pagination/CustomPagination";
-import Popup from "../../../components/modal/attendance/Popup";
+import Popup from "../modal/Popup";
 
 const WorkPlan = () => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);

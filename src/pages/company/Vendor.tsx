@@ -151,6 +151,7 @@ const Vendor = () => {
           showCSV={true}
           updated={filterData}
           headers={exportHeaders}
+          showWorkstation={false}
           fileName="Vendors CSV"
           searchPlaceHolder={"Search ..."}
           onAddBtnClick={onAddBtnClick}
