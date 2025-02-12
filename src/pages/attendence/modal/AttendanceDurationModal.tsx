@@ -8,8 +8,8 @@ import {
 } from "react-hook-form";
 import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
 import Transition from "../../../lib/Transition";
-import Button from "../../custom/Custombutton";
-import CustomDatePicker from "../../custom/datepicker/CstomDatePicker";
+import Button from "../../../components/custom/Custombutton";
+import CustomDatePicker from "../../../components/custom/datepicker/CstomDatePicker";
 import { useAuthContext } from "../../../hooks/contextConsumer.hook";
 
 export interface Props {
