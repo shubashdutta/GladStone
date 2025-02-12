@@ -7,7 +7,6 @@ interface Props {
   data: IVatResult;
 }
 const VatTable: React.FC<Props> = ({ data }) => {
-  console.log(data);
   return (
     <>
       <table className="w-full border  text-lg whitespace-nowrap">
@@ -35,7 +34,9 @@ const VatTable: React.FC<Props> = ({ data }) => {
             <> */}
           {data?.vatDetails?.map((payable: IVatDetail, index: number) => (
             <tr key={index}>
-              <td className="border py-2 px-8">{payable?.date} </td>
+              <td className="border py-2 px-8">
+                {payable?.date.split("T")[0]}
+              </td>{" "}
               <td className="border py-2 px-8">{payable?.month}</td>
               <td className="border py-2 px-8">{payable?.receivableVat}</td>
               <td className="border py-2 px-8">{payable?.payableVat}</td>
@@ -53,7 +54,9 @@ const VatTable: React.FC<Props> = ({ data }) => {
               Total VAT
             </td>
 
-            <td className=" font-semibold border py-2 px-8">AED 500</td>
+            <td className=" font-semibold border py-2 px-8">
+              {data?.totalVatAmount}
+            </td>
           </tr>
         </tbody>
       </table>

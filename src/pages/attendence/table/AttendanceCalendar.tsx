@@ -5,11 +5,11 @@ import { PERMISSION } from "../../../config/permissions.config";
 import { debounceApi } from "../../../utils/debounce";
 import CommonFilter from "../../../components/filter/CommonFilter";
 import Pagination from "../../../components/pagination/CustomPagination";
-import PopupAttendance from "../../../components/modal/attendance/PopupAttendance";
+import PopupAttendance from "../modal/PopupAttendance";
 import { useCalendar } from "../../../hooks/useCalender";
 import { format, subMonths, addMonths } from "date-fns";
 import { useGetAllEmployeeAttendanceCalender } from "../../../hooks/attendance/attendance.hook";
-import PopupDeleteAttendance from "../../../components/modal/attendance/PopupDeleteAttendance";
+import PopupDeleteAttendance from "../modal/PopupDeleteAttendance";
 import { useAuthContext } from "../../../hooks/contextConsumer.hook";
 
 const WorkPlan = () => {

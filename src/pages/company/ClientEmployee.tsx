@@ -9,9 +9,11 @@ import CustomPaginationTab from "../../components/tabs/CustomPaginationTab";
 import CommonFilter from "../../components/filter/CommonFilter";
 import { useGetAllClientEmployee } from "../../hooks/client.hook";
 import ClientEmployeeTable from "./table/client/ClientEmployeeTable";
+import Pagination from "../../components/pagination/CustomPagination";
 
 const ClientEmployee = () => {
   const { id } = useParams();
+  const [currentPage, setCurrentPage] = useState(1);
 
   const fields = [
     { label: "Name", key: "name" },
@@ -26,7 +28,12 @@ const ClientEmployee = () => {
   const [workStationData, setWorkstationData] = useState([]);
 
   const { data: allWorkStationData, isLoading: workStationLoading } =
-    useGetAllClientEmployee(id || "");
+    useGetAllClientEmployee({ id: id || "", page: currentPage, limit: 100 });
+
+  const handlePageChange = (data: any) => {
+    const currentPage = data.selected + 1;
+    setCurrentPage(currentPage);
+  };
 
   useEffect(() => {
     if (!workStationLoading && allWorkStationData) {
@@ -104,6 +111,13 @@ const ClientEmployee = () => {
               checkedBoxes={checkedBoxes}
               masterChecked={masterChecked}
             />
+          }
+        />
+        <Pagination
+          handlePageChange={handlePageChange}
+          total={
+            allWorkStationData &&
+            getValue(allWorkStationData, "employees.totalPages")
           }
         />
       </div>

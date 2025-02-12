@@ -3,7 +3,7 @@ import Button from "../custom/Custombutton";
 import { LuUpload } from "react-icons/lu";
 import PermissionWrapper from "../../layout/PermissionWrapper";
 import { useGetAllWorkstationWithClient } from "../../hooks/workstation.hook";
-import AttendanceDurationModal from "../modal/attendance/AttendanceDurationModal";
+import AttendanceDurationModal from "../../pages/attendence/modal/AttendanceDurationModal";
 import { useEffect, useState } from "react";
 import useExportToExcel from "../../hooks/export/useExport";
 import { useGetAllClient } from "../../hooks/client.hook";
