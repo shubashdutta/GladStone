@@ -64,7 +64,13 @@ const IncomeTable: React.FC<ManageLeaveProps> = ({
               {item?.amount}
             </td>
             <td className="text-start text-sm font-medium p-5">
+              {item?.monthlyPayAmount}
+            </td>
+            <td className="text-start text-sm font-medium p-5">
               {item?.vatAmount}
+            </td>
+            <td className="text-start text-sm font-medium p-5">
+              {item?.totalAmount}
             </td>
             <td className="font-medium text-sm text-start p-5 ">
               <div className="px-3 py-1 rounded-full text-primary bg-status  flex items-center gap-2">

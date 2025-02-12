@@ -57,7 +57,7 @@ const Vat = () => {
         </div>
         <div className=" overflow-x-auto">
           <div className=" min-w-max">
-            <VatTable data={getValue(filterVatData, "result")} />
+            <VatTable data={getValue(filterVatData, "result[0]")} />
           </div>
         </div>
       </div>

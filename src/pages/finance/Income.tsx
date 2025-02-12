@@ -87,8 +87,10 @@ const Income = () => {
     { title: "INVOICE NUMBER" },
     { title: "TRANSACTION DATE " },
     { title: "AMOUNT " },
-    { title: "DUE AMOUNT " },
+    { title: "MONTHLY PAY AMOUNT " },
     { title: "VAT AMOUNT " },
+    { title: "TOTAL AMOUNT " },
+    { title: "STATUS " },
   ];
 
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
