@@ -113,7 +113,8 @@ const WorkPlan = () => {
     date: any,
     id: string,
     attendance: any,
-    leaveDay: any
+    leaveDay: any,
+    paidOffs: any
   ) => {
     setSelectedDay(date);
     setSelectedEmpId(id);
@@ -138,6 +139,18 @@ const WorkPlan = () => {
     });
     const isOnLeave = !!leaveEntry; // Convert to boolean
     const leaveId = leaveEntry ? leaveEntry._id : null; // Extract `id` if on leave
+    // Find the leave entry that matches the end date
+    const paidEntry = paidOffs.find((leave: any) => {
+      const paidStartDate = new Date(leave.startDate);
+      const currentDate = new Date(date);
+      return (
+        paidStartDate.getDate() === currentDate.getDate() &&
+        paidStartDate.getMonth() === currentDate.getMonth() &&
+        paidStartDate.getFullYear() === currentDate.getFullYear()
+      );
+    });
+    const isOnPaid = !!paidEntry; // Convert to boolean
+    const paidId = paidEntry ? paidEntry._id : null; // Extract `id` if on leave
 
     // Update status and handle popup or delete logic
     if (isPresent) {
@@ -148,6 +161,10 @@ const WorkPlan = () => {
       setStatus("absent");
       setDeleteAttendance(true);
       setSelectedId(leaveId); // Store the leave entry id
+    } else if (isOnPaid) {
+      setStatus("paidoff");
+      setDeleteAttendance(true);
+      setSelectedId(paidId); // Store the leave entry id
     } else {
       setStatus("pending");
       setIsPopupOpen(true);
@@ -308,42 +325,7 @@ const WorkPlan = () => {
                       <td className="left-16 z-10 sticky bg-white p-2 text-gray-900 text-sm">
                         {employee.employee.name}
                       </td>
-                      {/* {generateWorkPlan(employee?.workPlans) &&
-                          generateWorkPlan(employee?.workPlans)?.map(
-                            (day: any, index: any) => {
-                              return (
-                                <td className="text-center" key={index}>
-                                  <div>
-                                    {day.workplan && day.workplan.workplan}
-                                  </div>
-                                  <button
-                                    onClick={(e) => {
-                                      day.workplan && day.status === "leave"
-                                        ? setSelectedWorkplan(day?.workplan)
-                                        : setSelectedWorkplan(null);
-                                      setSelectedDay(day.date.getDate());
-                                      setSelectedempid(employee._id);
-                                      setClickedEmployeeInLeave(
-                                        day.status === "leave"
-                                      );
-                                      setTimeout(() => showPopover(e), 100);
-                                    }}
-                                    className={
-                                      "inline-block h-10 w-10  rounded-md" +
-                                      " " +
-                                      (day.status === "working" &&
-                                        "bg-secondary") +
-                                      " " +
-                                      (day.status === "leave" && "bg-error") +
-                                      " " +
-                                      (day.status === "relive working" &&
-                                        "bg-accent")
-                                    }
-                                  ></button>
-                                </td>
-                              );
-                            }
-                          )} */}
+
                       <td className="w-full flex items-center  py-2 gap-1">
                         {weeks[0] &&
                           weeks?.map((week, weekIndex) => (
@@ -359,7 +341,8 @@ const WorkPlan = () => {
                                       day.date,
                                       employee._id,
                                       employee.attendances,
-                                      employee.leaves
+                                      employee.leaves,
+                                      employee.paidOffs
                                     )
                                   }
                                   className={`flex flex-col text-xs font-normal h-10  rounded-md items-center justify-center gap-2 min-w-10 border border-red-200 ${
@@ -398,6 +381,23 @@ const WorkPlan = () => {
                                         ? "bg-green-500 text-white border-none "
                                         : ""
                                     }
+                                   ${
+                                     employee.paidOffs.some((paidOff: any) => {
+                                       const paidDate = new Date(
+                                         paidOff.startDate
+                                       );
+                                       return (
+                                         paidDate.getDate() ===
+                                           day.date.getDate() &&
+                                         paidDate.getMonth() ===
+                                           day.date.getMonth() &&
+                                         paidDate.getFullYear() ===
+                                           day.date.getFullYear()
+                                       );
+                                     })
+                                       ? "bg-yellow-500"
+                                       : ""
+                                   }
                                     `}
                                 >
                                   {/* Display the weekday and date */}

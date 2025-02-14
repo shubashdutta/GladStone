@@ -17,6 +17,7 @@ import {
   useForm,
 } from "react-hook-form";
 import { showErrorMessage } from "../../../utils/toast";
+import { useCreatePaidOff } from "../../../hooks/attendance/paidoff.hook";
 
 interface PopupProps {
   isOpen: boolean;
@@ -42,6 +43,7 @@ const PopupAttendance = ({
 
   // const createWorkPlan = useAddWorkPlan();
   const { mutateAsync: presentEmp } = usePresentEmployee();
+  const { mutateAsync: paidOff } = useCreatePaidOff();
   const { mutateAsync: absentEmp, isSuccess } = useAbsentEmployee();
   const { data: leaveData } = useGetAllLeave({});
 
@@ -82,7 +84,26 @@ const PopupAttendance = ({
       }
     }
   };
-
+  const handlePaidOff = async () => {
+    try {
+      const selectedDays = formatDate(selectedDay, "YYYY-MM-DD");
+      // const currentTime = new Date().toLocaleTimeString("en-GB", {
+      //   hour12: false,
+      // });
+      // const formatdate = `${selectedDays}T${currentTime}`;
+      const res = {
+        // checkIn: formatdate,
+        // checkOut: formatdate,
+        startDate: selectedDays,
+        endDate: selectedDays,
+        employee: selectedEmpid,
+      };
+      await paidOff(res);
+      close();
+    } catch (error) {
+      console.error(error);
+    }
+  };
   const onSubmit: SubmitHandler<FieldValues> = async () => {
     try {
       // const fromDate = data.fromDateAttendance;
@@ -204,6 +225,15 @@ const PopupAttendance = ({
                       </div>
                     </>
                   )}
+                  {!confirmLeave && !hidePresent && (
+                    <button
+                      className="w-52 bg-yellow-500 text-white rounded-md p-2"
+                      onClick={() => handlePaidOff()}
+                    >
+                      Paid Off
+                    </button>
+                  )}
+
                   <button
                     className={`w-52 ${
                       !confirmLeave ? "bg-red-500" : "bg-primary"

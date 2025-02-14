@@ -5,6 +5,7 @@ import { formatDate } from "../../../utils/date";
 import { usePresentEmployee } from "../../../hooks/attendance/attendance.hook";
 import PopupAttendance from "../modal/PopupAttendance";
 import { useState } from "react";
+import { useCreatePaidOff } from "../../../hooks/attendance/paidoff.hook";
 interface EmployeeProps {
   data: any[];
   showCheckBox?: boolean;
@@ -25,6 +26,7 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
 }) => {
   const [open, setOpen] = useState(false);
   const { mutateAsync: presentEmp } = usePresentEmployee();
+  const { mutateAsync: paidOff } = useCreatePaidOff();
 
   const [selectEmployee, setSelectEmployee] = useState<string>("");
   const selectedDays = formatDate(new Date(), "YYYY-MM-DD");
@@ -44,6 +46,27 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
         employee: selectedEmpid,
       };
       await presentEmp(res);
+      close();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const handlePaidOff = async (selectedEmpid: any) => {
+    try {
+      const selectedDay = new Date();
+      const selectedDays = formatDate(selectedDay, "YYYY-MM-DD");
+      // const currentTime = new Date().toLocaleTimeString("en-GB", {
+      //   hour12: false,
+      // });
+      // const formatdate = `${selectedDays}T${currentTime}`;
+      // This will print the formatted date to the console
+      const res = {
+        // checkIn: formatdate,
+        startDate: selectedDays,
+        endDate: selectedDays,
+        employee: selectedEmpid,
+      };
+      await paidOff(res);
       close();
     } catch (error) {
       console.error(error);
@@ -109,7 +132,7 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
                     </button>
                   </PermissionWrapper>
 
-                  {/* <PermissionWrapper
+                  <PermissionWrapper
                     permissions={[
                       PERMISSION.MANAGE_EMPLOYEE,
                       PERMISSION.DELETE_EMPLOYEE,
@@ -119,13 +142,11 @@ const EmployeeActionTable: React.FC<EmployeeProps> = ({
                       type="button"
                       data-modal-toggle="delete-user-modal"
                       className="bg-yellow-500 text-xs text-white flex items-center justify-center rounded-md py-2 w-16"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                      }}
+                      onClick={() => handlePaidOff(item?._id)}
                     >
                       off
                     </button>
-                  </PermissionWrapper> */}
+                  </PermissionWrapper>
                 </div>
               </td>
             )}
