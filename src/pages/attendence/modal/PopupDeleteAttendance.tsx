@@ -4,6 +4,7 @@ import {
   useDeleteAttendance,
   useDeleteLeaveRequest,
 } from "../../../hooks/attendance/attendance.hook";
+import { useDeletePaidOff } from "../../../hooks/attendance/paidoff.hook";
 interface PopupProps {
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -22,6 +23,7 @@ const PopupDeleteAttendance = ({
 }: PopupProps) => {
   const { mutateAsync: deleteAttendance } = useDeleteAttendance();
   const { mutateAsync: deleteLeave } = useDeleteLeaveRequest();
+  const { mutateAsync: paidOff } = useDeletePaidOff();
 
   const handleDelete = async () => {
     if (status === "present") {
@@ -35,6 +37,13 @@ const PopupDeleteAttendance = ({
       try {
         await deleteLeave({ id: selectedId }); // Call deleteLeave if status is "absent"
         console.log("Leave request deleted");
+      } catch (error) {
+        console.error("Error deleting leave request:", error);
+      }
+    } else if (status === "paidoff") {
+      try {
+        await paidOff({ id: selectedId }); // Call deleteLeave if status is "absent"
+        console.log("Paid off Deleted");
       } catch (error) {
         console.error("Error deleting leave request:", error);
       }
