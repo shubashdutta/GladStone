@@ -1,9 +1,10 @@
 import AttendanceActions from "./table/AttendanceActions";
-import AttendanceCalendar from "./table/AttendanceCalendar";
-import AttendenceTable from "./table/AttendenceTable";
+import AttendanceCalendar from "./partial/AttendanceCalendar";
+import AttendenceTable from "./partial/AttendenceTable";
 import WorkPlan from "./table/WorkPlan";
 import BasicTab from "../../components/custom/BasicTab";
 import Heading from "../../components/table/Heading";
+import EmployeePaidOff from "./partial/EmployeePaidOff";
 
 const EmployeeAttendance = () => {
   const Tabs = [
@@ -11,6 +12,8 @@ const EmployeeAttendance = () => {
       label: "Attendance Table",
       content: <AttendenceTable />,
     },
+    { label: "Paid Off Table ", content: <EmployeePaidOff /> },
+
     { label: "Attendance Action", content: <AttendanceActions /> },
     { label: "Attendence Calendar", content: <AttendanceCalendar /> },
     { label: "Work Plan", content: <WorkPlan /> },

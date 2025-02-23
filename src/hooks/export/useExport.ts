@@ -73,7 +73,7 @@ const useExportToExcel = () => {
         // Add header row
         headers.forEach((header, index) => {
           const cell = worksheet.getCell(
-            `${String.fromCharCode(65 + index)}${startRow}`
+            `${numberToColumnLetter(index + 1)}${startRow}`
           );
           cell.value = header.label;
           cell.font = { bold: true };

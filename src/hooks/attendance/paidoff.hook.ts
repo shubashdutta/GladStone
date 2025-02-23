@@ -11,6 +11,7 @@ const PAID_OFF_QUERY = {
 export const useGetAllPaidOff = ({
   page = 1,
   limit = 10,
+  searchQuery = null as string | null,
   filter = null as Record<string, any> | null,
 }) => {
   const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
@@ -18,7 +19,7 @@ export const useGetAllPaidOff = ({
     queryKey: [PAID_OFF_QUERY.paidOff, limit, page],
     queryFn: () =>
       get({
-        url: `api/v1/paid-off/?page=${page}&limit=${limit}${filterQuery}`,
+        url: `api/v1/paid-off/?page=${page}&limit=${limit}${filterQuery}&search=${searchQuery}`,
       }),
   });
 };

@@ -11,10 +11,10 @@ import { format, subMonths, addMonths } from "date-fns";
 import { useGetAllEmployeeAttendanceCalender } from "../../../hooks/attendance/attendance.hook";
 import PopupDeleteAttendance from "../modal/PopupDeleteAttendance";
 import { useAuthContext } from "../../../hooks/contextConsumer.hook";
-import { useMemo } from "react";
 
 const WorkPlan = () => {
-  const { globalClient, globalWorkstation } = useAuthContext();
+  const { globalClient, globalWorkstation, setSelectedMonth } =
+    useAuthContext();
   const [masterChecked, setMasterChecked] = useState(false);
 
   const { weeks, currentDate, nextMonth, prevMonth } = useCalendar();
@@ -53,6 +53,14 @@ const WorkPlan = () => {
     const nextMonthDate = addMonths(currentDate, 1); // Add 1 month to currentDate
     setDates(format(nextMonthDate, "yyyy-MM-dd")); // Format and set the date
   };
+  useEffect(() => {
+    setSelectedMonth(format(currentDate, "MMMM yyyy")); // Set value when component mounts
+
+    return () => {
+      setSelectedMonth(null); // Reset when component unmounts
+    };
+  }, []);
+
   const onSearchChange = (val: string) => {
     setSearchValue(val);
   };
@@ -81,7 +89,6 @@ const WorkPlan = () => {
   );
 
   // Ensure datest is logged correctly
-  console.log("Extracted Dates:", datest);
 
   const mapping = datest?.map((date) => ({
     label: String(date),
@@ -90,12 +97,9 @@ const WorkPlan = () => {
 
   const headers = [
     { label: "Name", key: "name" },
-    { label: "Present Days", key: "attendances" },
-    { label: "Leave Days", key: "leaves" },
+
     ...mapping, // Dynamically generated headers for each date
   ];
-
-  console.log("Final Headers:", headers);
 
   const exportData = calendar?.result?.results || [];
 
@@ -108,10 +112,6 @@ const WorkPlan = () => {
   }
 
   const updated = exportData?.map((data: any) => {
-    console.log("Processing Employee:", data?.employee?.name);
-    console.log("Attendances:", data?.attendances);
-    console.log("Leaves:", data?.leaves);
-
     let row: RowData = {
       _id: data?._id || "",
       name: data?.employee?.name || "",
@@ -146,7 +146,7 @@ const WorkPlan = () => {
         ? "A"
         : isOff
         ? "OFF"
-        : ""; // Assign "P" or "A"
+        : "";
     });
 
     return row;
@@ -156,7 +156,6 @@ const WorkPlan = () => {
     checkedBoxes.includes(data._id)
   );
 
-  console.log("Filtered Data:", filteredData);
   // const selectAll = () => {
   //   if (checkedBoxes.length === allWorkPlansData?.workPlans?.results?.length) {
   //     setCheckedBoxes([]);
