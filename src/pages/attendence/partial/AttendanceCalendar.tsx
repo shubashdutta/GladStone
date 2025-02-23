@@ -13,7 +13,8 @@ import PopupDeleteAttendance from "../modal/PopupDeleteAttendance";
 import { useAuthContext } from "../../../hooks/contextConsumer.hook";
 
 const WorkPlan = () => {
-  const { globalClient, globalWorkstation } = useAuthContext();
+  const { globalClient, globalWorkstation, setSelectedMonth } =
+    useAuthContext();
   const [masterChecked, setMasterChecked] = useState(false);
 
   const { weeks, currentDate, nextMonth, prevMonth } = useCalendar();
@@ -52,6 +53,14 @@ const WorkPlan = () => {
     const nextMonthDate = addMonths(currentDate, 1); // Add 1 month to currentDate
     setDates(format(nextMonthDate, "yyyy-MM-dd")); // Format and set the date
   };
+  useEffect(() => {
+    setSelectedMonth(format(currentDate, "MMMM yyyy")); // Set value when component mounts
+
+    return () => {
+      setSelectedMonth(null); // Reset when component unmounts
+    };
+  }, []);
+
   const onSearchChange = (val: string) => {
     setSearchValue(val);
   };
@@ -75,29 +84,78 @@ const WorkPlan = () => {
     const currentPage = data.selected + 1;
     setTotalPage(currentPage);
   };
+  const datest = weeks?.flatMap(
+    (week) => week?.map((day) => day?.date?.getDate()) // Extracts only day numbers
+  );
+
+  // Ensure datest is logged correctly
+
+  const mapping = datest?.map((date) => ({
+    label: String(date),
+    key: `date_${date}`, // Dynamic key for each date
+  }));
 
   const headers = [
-    { label: "name", key: "name" },
-    { label: "Present Day", key: "attendances" },
-    { label: "Leaves Day", key: "leaves" },
+    { label: "Name", key: "name" },
+
+    ...mapping, // Dynamically generated headers for each date
   ];
+
   const exportData = calendar?.result?.results || [];
 
-  const updated = exportData?.map((data: any) => ({
-    ...data,
-    name: data?.employee?.name || "",
-    attendances:
-      data?.attendances
-        ?.map((att: any) => format(att?.checkIn, "yyyy-MM-dd"))
-        .join(", ") || "",
-    leaves:
-      data?.leaves
-        ?.map((att: any) => format(att?.startDate, "yyyy-MM-dd"))
-        .join(", ") || "",
-  }));
-  const filteredData = updated?.filter(
-    (data: any) => checkedBoxes.includes(data._id) // Replace `data._id` with the correct field if needed
+  interface RowData {
+    _id: string;
+    name: string;
+    attendances: string;
+    leaves: string;
+    [key: string]: string; // Index signature for dynamic date properties
+  }
+
+  const updated = exportData?.map((data: any) => {
+    let row: RowData = {
+      _id: data?._id || "",
+      name: data?.employee?.name || "",
+      attendances:
+        data?.attendances
+          ?.map((att: any) => format(new Date(att?.checkIn), "yyyy-MM-dd"))
+          .join(", ") || "",
+      leaves:
+        data?.leaves
+          ?.map((att: any) => format(new Date(att?.startDate), "yyyy-MM-dd"))
+          .join(", ") || "",
+    };
+
+    // Assign "P" or "A" dynamically
+    datest?.forEach((date) => {
+      const formattedDate = String(date).padStart(2, "0"); // Ensure two-digit format
+
+      const isPresent = data?.attendances?.some(
+        (att: any) => format(new Date(att?.checkIn), "dd") === formattedDate
+      );
+
+      const isAbsent = data?.leaves?.some(
+        (leave: any) =>
+          format(new Date(leave?.startDate), "dd") === formattedDate
+      );
+      const isOff = data?.paidOffs?.some(
+        (off: any) => format(new Date(off?.startDate), "dd") === formattedDate
+      );
+      row[`date_${date}`] = isPresent
+        ? "P"
+        : isAbsent
+        ? "A"
+        : isOff
+        ? "OFF"
+        : "";
+    });
+
+    return row;
+  });
+
+  const filteredData = updated?.filter((data: any) =>
+    checkedBoxes.includes(data._id)
   );
+
   // const selectAll = () => {
   //   if (checkedBoxes.length === allWorkPlansData?.workPlans?.results?.length) {
   //     setCheckedBoxes([]);

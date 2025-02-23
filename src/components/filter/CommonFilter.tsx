@@ -44,6 +44,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
     setGlobalWorkstation,
     globalCompany,
     setGlobalCompany,
+    selectedMonth,
   } = useAuthContext();
 
   const { data: allClient } = useGetAllClient({
@@ -105,7 +106,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
       companyDetails: {
         name: "Gladstone",
         address: "Dubai,UAE",
-        branch: "Dubai",
+        branch: `Dubai  ${selectedMonth ? `, ( ${selectedMonth} )` : ""}`,
       },
     });
   };

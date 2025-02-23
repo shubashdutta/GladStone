@@ -23,6 +23,8 @@ export interface AuthContextValues {
   setGlobalWorkstation: React.Dispatch<React.SetStateAction<any | null>>;
   globalCompany: any | null;
   setGlobalCompany: React.Dispatch<React.SetStateAction<any | null>>;
+  selectedMonth: any | null;
+  setSelectedMonth: React.Dispatch<React.SetStateAction<any | null>>;
 }
 
 export const AuthContextCreator = createContext<AuthContextValues>({
@@ -40,6 +42,8 @@ export const AuthContextCreator = createContext<AuthContextValues>({
   setGlobalWorkstation: () => {},
   globalCompany: null,
   setGlobalCompany: () => {},
+  selectedMonth: null,
+  setSelectedMonth: () => {},
 });
 
 const loginCookie = getCookie(AUTH_COOKIE_CONFIG.loggedInCookie);
@@ -58,6 +62,7 @@ const AuthContextProvider: React.FC<AuthContextProviderProps> = ({
   const [globalClient, setGlobalClient] = useState<any | null>(null);
   const [globalWorkstation, setGlobalWorkstation] = useState<any | null>(null);
   const [globalCompany, setGlobalCompany] = useState<any | null>(null);
+  const [selectedMonth, setSelectedMonth] = useState<any | null>(null);
 
   const values: AuthContextValues = {
     isLoggedIn,
@@ -74,6 +79,8 @@ const AuthContextProvider: React.FC<AuthContextProviderProps> = ({
     setGlobalWorkstation,
     globalCompany,
     setGlobalCompany,
+    selectedMonth,
+    setSelectedMonth,
   };
 
   return (

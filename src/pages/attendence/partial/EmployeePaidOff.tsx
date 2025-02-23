@@ -1,0 +1,142 @@
+import { useEffect, useState } from "react";
+import CommonFilter from "../../../components/filter/CommonFilter";
+import BaseTable, { TableHeader } from "../../../components/table/BaseTable";
+import Pagination from "../../../components/pagination/CustomPagination";
+import { getValue } from "../../../utils/object";
+import { debounceApi } from "../../../utils/debounce";
+import { useAuthContext } from "../../../hooks/contextConsumer.hook";
+import { useGetAllPaidOff } from "../../../hooks/attendance/paidoff.hook";
+import EmployeePaidOffTable from "../table/EmployeePaidOffTable";
+
+const EmployeePaidOff = () => {
+  const { globalClient, globalWorkstation } = useAuthContext();
+
+  const Header: TableHeader[] = [
+    { title: "NAME" },
+    { title: "WORK PLACE" },
+
+    { title: "Start Day" },
+    { title: "End Day" },
+    { title: "Day" },
+  ];
+  const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
+  const [masterChecked, setMasterChecked] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [attendanceData, setAttendanceData] = useState([]);
+
+  const {
+    data: allAttendancesData,
+    isLoading: attendanceLoading,
+    refetch: refetchAttendance,
+  } = useGetAllPaidOff({
+    limit: 100,
+    page: currentPage,
+
+    searchQuery: searchQuery,
+
+    filter: {
+      client: globalClient,
+      workStation: globalWorkstation,
+    },
+  });
+  useEffect(() => {
+    if (!attendanceLoading && allAttendancesData) {
+      setAttendanceData(getValue(allAttendancesData, "paidOffs"));
+    }
+  }, [allAttendancesData, attendanceLoading]);
+
+  useEffect(() => {
+    const debounceSearchUser = debounceApi(
+      () => setSearchQuery(searchValue),
+      1000
+    );
+    debounceSearchUser();
+
+    return () => {
+      debounceSearchUser.cancel();
+    };
+  }, [searchValue]);
+
+  useEffect(() => {
+    refetchAttendance();
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchQuery, globalClient, globalWorkstation, refetchAttendance]);
+
+  const onSearchChange = (val: string) => {
+    setSearchValue(val);
+  };
+
+  useEffect(() => {
+    const debounceSearchUser = debounceApi(
+      () => setSearchQuery(searchValue),
+      1000
+    );
+    debounceSearchUser();
+
+    return () => {
+      debounceSearchUser.cancel();
+    };
+  }, [searchValue]);
+
+  const handlePageChange = (data: any) => {
+    const currentPage = data.selected + 1;
+    setCurrentPage(currentPage);
+  };
+  const exportHeaders = [
+    { label: "NAME", key: "employee.name" },
+    { label: "WORK PLACE", key: "workStation.name" },
+    { label: "CHECK IN", key: "checkIn" },
+    { label: "CHECK OUT", key: "checkOut" },
+    { label: "TOTAL HOUR", key: "totalHour" },
+  ];
+  const exportData = getValue(allAttendancesData, "attendances.results", []);
+  const filteredData = exportData?.filter((item: any) =>
+    checkedBoxes.includes(item._id)
+  );
+
+  return (
+    <>
+      <div>
+        <CommonFilter
+          showSearch
+          showCSV={true}
+          updated={filteredData}
+          headers={exportHeaders}
+          fileName="Attendance Data"
+          searchPlaceHolder={"Search ..."}
+          showButton={false}
+          onSearchChange={onSearchChange}
+          showDuration={true}
+        />
+        <BaseTable
+          showCheckBox={true}
+          showOrder={true}
+          showAction={true}
+          masterChecked={masterChecked}
+          tableHeaders={Header}
+          checkedBoxes={checkedBoxes}
+          setMasterChecked={setMasterChecked}
+          setCheckedBoxes={setCheckedBoxes}
+          tableCheckedData={getValue(attendanceData, "results", [])}
+          tableData={
+            <EmployeePaidOffTable
+              data={getValue(attendanceData, "results", [])}
+              checkedBoxes={checkedBoxes}
+              masterChecked={masterChecked}
+              showAction={true}
+            />
+          }
+        />
+        <Pagination
+          handlePageChange={handlePageChange}
+          total={attendanceData && getValue(attendanceData, "totalPages")}
+        />
+      </div>
+    </>
+  );
+};
+
+export default EmployeePaidOff;
