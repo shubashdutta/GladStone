@@ -11,6 +11,7 @@ import { format, subMonths, addMonths } from "date-fns";
 import { useGetAllEmployeeAttendanceCalender } from "../../../hooks/attendance/attendance.hook";
 import PopupDeleteAttendance from "../modal/PopupDeleteAttendance";
 import { useAuthContext } from "../../../hooks/contextConsumer.hook";
+import { useMemo } from "react";
 
 const WorkPlan = () => {
   const { globalClient, globalWorkstation } = useAuthContext();
@@ -75,29 +76,87 @@ const WorkPlan = () => {
     const currentPage = data.selected + 1;
     setTotalPage(currentPage);
   };
+  const datest = weeks?.flatMap(
+    (week) => week?.map((day) => day?.date?.getDate()) // Extracts only day numbers
+  );
+
+  // Ensure datest is logged correctly
+  console.log("Extracted Dates:", datest);
+
+  const mapping = datest?.map((date) => ({
+    label: String(date),
+    key: `date_${date}`, // Dynamic key for each date
+  }));
 
   const headers = [
-    { label: "name", key: "name" },
-    { label: "Present Day", key: "attendances" },
-    { label: "Leaves Day", key: "leaves" },
+    { label: "Name", key: "name" },
+    { label: "Present Days", key: "attendances" },
+    { label: "Leave Days", key: "leaves" },
+    ...mapping, // Dynamically generated headers for each date
   ];
+
+  console.log("Final Headers:", headers);
+
   const exportData = calendar?.result?.results || [];
 
-  const updated = exportData?.map((data: any) => ({
-    ...data,
-    name: data?.employee?.name || "",
-    attendances:
-      data?.attendances
-        ?.map((att: any) => format(att?.checkIn, "yyyy-MM-dd"))
-        .join(", ") || "",
-    leaves:
-      data?.leaves
-        ?.map((att: any) => format(att?.startDate, "yyyy-MM-dd"))
-        .join(", ") || "",
-  }));
-  const filteredData = updated?.filter(
-    (data: any) => checkedBoxes.includes(data._id) // Replace `data._id` with the correct field if needed
+  interface RowData {
+    _id: string;
+    name: string;
+    attendances: string;
+    leaves: string;
+    [key: string]: string; // Index signature for dynamic date properties
+  }
+
+  const updated = exportData?.map((data: any) => {
+    console.log("Processing Employee:", data?.employee?.name);
+    console.log("Attendances:", data?.attendances);
+    console.log("Leaves:", data?.leaves);
+
+    let row: RowData = {
+      _id: data?._id || "",
+      name: data?.employee?.name || "",
+      attendances:
+        data?.attendances
+          ?.map((att: any) => format(new Date(att?.checkIn), "yyyy-MM-dd"))
+          .join(", ") || "",
+      leaves:
+        data?.leaves
+          ?.map((att: any) => format(new Date(att?.startDate), "yyyy-MM-dd"))
+          .join(", ") || "",
+    };
+
+    // Assign "P" or "A" dynamically
+    datest?.forEach((date) => {
+      const formattedDate = String(date).padStart(2, "0"); // Ensure two-digit format
+
+      const isPresent = data?.attendances?.some(
+        (att: any) => format(new Date(att?.checkIn), "dd") === formattedDate
+      );
+
+      const isAbsent = data?.leaves?.some(
+        (leave: any) =>
+          format(new Date(leave?.startDate), "dd") === formattedDate
+      );
+      const isOff = data?.paidOffs?.some(
+        (off: any) => format(new Date(off?.startDate), "dd") === formattedDate
+      );
+      row[`date_${date}`] = isPresent
+        ? "P"
+        : isAbsent
+        ? "A"
+        : isOff
+        ? "OFF"
+        : ""; // Assign "P" or "A"
+    });
+
+    return row;
+  });
+
+  const filteredData = updated?.filter((data: any) =>
+    checkedBoxes.includes(data._id)
   );
+
+  console.log("Filtered Data:", filteredData);
   // const selectAll = () => {
   //   if (checkedBoxes.length === allWorkPlansData?.workPlans?.results?.length) {
   //     setCheckedBoxes([]);
