@@ -88,9 +88,9 @@ const SideBar: React.FC<SideBarProps> = ({ sidebarOpen, setSidebarOpen }) => {
         id="sidebar"
         ref={sidebar}
         className={`flex flex-col absolute z-40 left-0 top-0 lg:static lg:left-auto lg:top-auto lg:translate-x-0 h-screen overflow-y-scroll lg:overflow-y-auto no-scrollbar lg:sidebar-expanded:!w-52 2xl:!w-52 shrink-0 bg-primaryDark pl-4 transition-all duration-200 ease-in-out ${
-          sidebarOpen ? "translate-x-0 w-64" : "-translate-x-64  w-24"
+          sidebarOpen ? "translate-x-0 w-56" : "-translate-x-56  w-24"
         } lg:${
-          sidebarExpanded ? "translate-x-0 w-64" : "-translate-x-64  w-24"
+          sidebarExpanded ? "translate-x-0 w-56" : "-translate-x-56  w-24"
         }`}
       >
         {/* Sidebar header */}

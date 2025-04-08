@@ -99,14 +99,32 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
     setGlobalWorkstation(null);
   }, [location.pathname]);
   const handlExport = () => {
+    // Find the company label using the value (globalCompany)
+    const selectedCompany = companyData.find(
+      (c: any) => c.value === globalCompany
+    );
+    // Find the workstation label using the value (globalWorkstation)
+    const selectedWorkstation = workstationData.find(
+      (w: any) => w.value === globalWorkstation
+    );
     exportToExcel({
       headers,
       data: updated,
       fileName: fileName || "gladstone",
       companyDetails: {
-        name: "Gladstone",
-        address: "Dubai,UAE",
-        branch: `Dubai  ${selectedMonth ? `, ( ${selectedMonth} )` : ""}`,
+        name: "Gladstone Hospitality Services LLC",
+        address: "Deira, Dubai",
+        ...(selectedCompany &&
+          !globalWorkstation && {
+            company: `Company: ${selectedCompany.label} ${
+              selectedMonth ? `, ( ${selectedMonth} )` : ""
+            }`,
+          }),
+        ...(selectedWorkstation && {
+          workStation: `Workstation: ${selectedWorkstation.label} ${
+            selectedMonth ? `, ( ${selectedMonth} )` : ""
+          }`,
+        }),
       },
     });
   };
@@ -118,22 +136,22 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
         scrollbarWidth: "thin",
       }}
     >
-      <div className=" px-5 py-5 flex md:justify-between gap-10 ">
+      <div className=" px-5 py-3 flex md:justify-between gap-5 ">
         <div className="flex  space-x-5">
           {showCSV && (
             <div
-              className="bg-white border border-[#bfc2c8] px-3 py-2 rounded-lg mt-1"
+              className="bg-white border border-[#bfc2c8] px-3 rounded-lg mt-1 h-8 flex items-center justify-center"
               onClick={handlExport}
             >
-              <LuUpload className="text-2xl text-secondaryText " />
+              <LuUpload className="text-xl text-secondaryText " />
             </div>
           )}
           {showExportButton && (
             <Button
               title=""
-              component={<LuUpload className="text-2xl text-secondaryText" />}
+              component={<LuUpload className="text-xl text-secondaryText" />}
               type="button"
-              styles="border border-[#bfc2c8] px-3 py-2 rounded-xl bg-white"
+              styles="border border-[#bfc2c8] px-3 py-1 rounded-xl bg-white"
               onClick={(e) => {
                 e.stopPropagation();
                 onExportButton?.();
@@ -146,12 +164,12 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
               <label htmlFor="users-search" className="sr-only">
                 Search
               </label>
-              <div className="relative mt-1 lg:w-52 xl:w-72">
+              <div className="relative mt-1 lg:w-52 xl:w-56">
                 <input
                   type="text"
                   name="email"
                   id="users-search"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5  form-input"
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-1.5  form-input"
                   placeholder={searchPlaceHolder}
                   value={searchValue}
                   onChange={(e) => {
@@ -165,9 +183,9 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
           )}
           {showCompany && (
             <>
-              <div className="flex items-center">
+              <div className="flex items-center ">
                 <select
-                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-2.5"
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-1.5"
                   value={globalCompany}
                   style={{
                     textOverflow: "ellipsis",
@@ -200,7 +218,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
             <>
               <div className="flex items-center">
                 <select
-                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-2.5"
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-1.5"
                   value={globalClient}
                   style={{
                     textOverflow: "ellipsis",
@@ -230,7 +248,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
               {globalClient?.length > 0 && (
                 <div className="flex items-center">
                   <select
-                    className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-2.5"
+                    className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-1.5"
                     value={globalWorkstation}
                     style={{
                       textOverflow: "ellipsis",
@@ -261,7 +279,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
             </>
           )}
         </div>
-        <div className="flex gap-5">
+        <div className="flex gap-5 h-10">
           {showExtraButton && (
             <Button
               title={extraButtonName!}
@@ -270,7 +288,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
                 onExtraButtonCLick?.();
               }}
               type="button"
-              styles="bg-primary text-white px-2 py-0 rounded-xl flex items-center gap-2 text-sm"
+              styles="bg-primary text-white px-2 py-0 rounded-xl flex items-center gap-2 text-sm h-10"
             />
           )}
           <PermissionWrapper permissions={permissions || []}>
@@ -283,44 +301,35 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
                   onAddBtnClick?.();
                 }}
                 type="button"
-                styles="bg-primary text-white px-2 py-0 rounded-xl flex items-center gap-2 text-sm"
+                styles="bg-primary text-white px-2 py-0 rounded-xl flex items-center gap-2 text-sm h-10"
               />
             )}
           </PermissionWrapper>
+          {showRadioButton && (
+            <PermissionWrapper permissions={permissions || []}>
+              <div className="flex gap-3 justify-end items-center">
+                <Button
+                  title="Present All Employees"
+                  type="button"
+                  styles="bg-green-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-auto h-10 "
+                  onClick={onPresentClick} // Trigger Present Function
+                />
+              </div>
+            </PermissionWrapper>
+          )}
+          {showDuration && (
+            <PermissionWrapper permissions={permissions || []}>
+              <Button
+                title="Duration"
+                onClick={(e) => handleModalOpen(e)}
+                type="button"
+                styles="bg-primary text-white px-3 py-1 rounded-xl flex items-center gap-2 text-sm h-10"
+              />
+            </PermissionWrapper>
+          )}
         </div>
-        {showRadioButton && (
-          <PermissionWrapper permissions={permissions || []}>
-            <div className="flex gap-3 justify-end items-center">
-              <Button
-                title="Present All Employees"
-                type="button"
-                styles="bg-green-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-auto h-8"
-                onClick={onPresentClick} // Trigger Present Function
-              />
-              {/* <Button
-                title="Absent"
-                type="button"
-                styles="bg-red-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 "
-                onClick={onAbsentClick} // Trigger Absent Function
-              />
-              <Button
-                title="Off"
-                type="button"
-                styles="bg-yellow-500 text-white text-xs flex items-center justify-center rounded-md py-2 w-16 "
-                onClick={onOffClick} // Trigger Off Function
-              /> */}
-            </div>
-          </PermissionWrapper>
-        )}
+
         {/* date picker for start date and end date */}
-        {showDuration && (
-          <Button
-            title="Duration"
-            onClick={(e) => handleModalOpen(e)}
-            type="button"
-            styles="bg-primary text-white px-3 py-3 rounded-xl flex items-center gap-2 text-sm"
-          />
-        )}
       </div>
       <AttendanceDurationModal
         onClose={onClose}

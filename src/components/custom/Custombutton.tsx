@@ -4,7 +4,7 @@ interface ButtonProps {
   disabled?: boolean;
   styles?: string;
   component?: React.ReactNode;
-  type?: 'submit' | 'button' | undefined;
+  type?: "submit" | "button" | undefined;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -22,7 +22,7 @@ const Button: React.FC<ButtonProps> = ({
       onClick={onClick}
       disabled={disabled}
     >
-     {component} {title}
+      {component} {title}
     </button>
   );
 };

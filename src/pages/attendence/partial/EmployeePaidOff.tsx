@@ -7,10 +7,17 @@ import { debounceApi } from "../../../utils/debounce";
 import { useAuthContext } from "../../../hooks/contextConsumer.hook";
 import { useGetAllPaidOff } from "../../../hooks/attendance/paidoff.hook";
 import EmployeePaidOffTable from "../table/EmployeePaidOffTable";
+import { format } from "date-fns";
 
 const EmployeePaidOff = () => {
-  const { globalClient, globalWorkstation } = useAuthContext();
-
+  const { formDate, toDate, globalClient, globalWorkstation } =
+    useAuthContext();
+  const formattedFormDateDate = !formDate
+    ? format(new Date(), "yyyy-MM-dd")
+    : format(formDate, "yyyy-MM-dd");
+  const formattedToDate = !toDate
+    ? format(new Date(), "yyyy-MM-dd")
+    : format(toDate, "yyyy-MM-dd");
   const Header: TableHeader[] = [
     { title: "NAME" },
     { title: "WORK PLACE" },
@@ -33,10 +40,10 @@ const EmployeePaidOff = () => {
   } = useGetAllPaidOff({
     limit: 100,
     page: currentPage,
-
     searchQuery: searchQuery,
-
     filter: {
+      fromDate: formattedFormDateDate,
+      toDate: formattedToDate,
       client: globalClient,
       workStation: globalWorkstation,
     },

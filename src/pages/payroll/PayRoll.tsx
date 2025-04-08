@@ -22,10 +22,18 @@ import PayrollTable from "./table/PayrollTable";
 import SpecificMonth from "./modal/SpecificMonth";
 import { useAuthContext } from "../../hooks/contextConsumer.hook";
 import { formatDate } from "../../utils/date";
+import { format } from "date-fns";
 
 const Payroll = () => {
-  const { globalClient, globalWorkstation, toDate, formDate, globalCompany } =
-    useAuthContext();
+  const {
+    globalClient,
+    globalWorkstation,
+    toDate,
+    formDate,
+    globalCompany,
+    setSelectedMonth,
+    selectedMonth,
+  } = useAuthContext();
   const [clientId, setClientId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [updateVisible, setUpdateVisible] = useState(false);
@@ -101,12 +109,10 @@ const Payroll = () => {
     { title: "COMPANY" },
     { title: "CLIENT" },
     { title: "WORKSTATION" },
-    { title: "CATEGORY" },
     { title: "WORKING DAYS" },
     { title: "DAILY WORKING HOURS" },
     { title: "TOTAL WORKING HOURS" },
     { title: "RATE PER DAY" },
-    { title: "RATE PER HOUR" },
     { title: "SALARY MONTH" },
     { title: "TOTAL WORKING DAYS" },
     { title: "WORKING HOUR" },
@@ -191,20 +197,15 @@ const Payroll = () => {
   const exportHeaders = [
     { label: "NAME", key: "employee.name" },
     { label: "COMPANY", key: "company.name" },
-    { label: "CLIENT", key: "client.name" },
-    { label: "WORKSTATION", key: "workStation.name" },
-    { label: "CATEGORY", key: "category" },
     { label: "WORKING DAYS", key: "workingDays" },
     { label: "DAILY WORKING HOURS", key: "workingHours" },
     { label: "TOTAL WORKING HOURS", key: "totalWorkingHours" },
     { label: "RATE PER DAY", key: "dailyRate" },
-    { label: "RATE PER HOUR", key: "hourlyRate" },
-    { label: "SALARY MONTH", key: "salaryMonth" },
     { label: "TOTAL WORKING DAYS", key: "totalWorkingDays" },
-    { label: "WORKING HOUR", key: "workingHour" },
     { label: "GROSS SALARY", key: "totalGrossSalary" },
     { label: "OVER TIME", key: "overTimeAmount" },
     { label: "BASIC SALARY", key: "basicSalary" },
+    { label: "SALARY MONTH", key: "salaryMonth" },
     { label: "LEAVE DAYS", key: "leaveTaken" },
     { label: "ALLOWANCE", key: "totalAllowanceAmount" },
     { label: "ADVANCE", key: "advanceSalaryAmount" },
@@ -220,9 +221,15 @@ const Payroll = () => {
       ...item,
       workingDays: item.workingDays - 2,
       perDayRate: item.basicSalary / item.workingDays,
+      totalWorkingDays: item.totalPresentDay,
     };
   });
 
+  useEffect(() => {
+    if (exportData[0]?.salaryMonth) {
+      setSelectedMonth(format(exportData[0]?.salaryMonth, "MMMM yyyy"));
+    }
+  }, [exportData, selectedMonth]);
   const filterData = updated?.filter((item: any) =>
     checkedBoxes.includes(item?._id)
   );
