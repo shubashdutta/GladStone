@@ -111,6 +111,10 @@ export const useGenerateMonthlyPayroll = () =>
       showSuccessMessage(response?.message);
       return response;
     },
+    onError: (error) => {
+      const errorMessage = getValue(error, "response.data.message");
+      showSuccessMessage(errorMessage);
+    },
   });
 export const useGenerateSpecificMonthlyPayroll = () =>
   useMutation({

@@ -16,7 +16,8 @@ const useExportToExcel = () => {
       companyDetails = {
         name: "Company",
         address: "Address",
-        branch: "Branch",
+        company: "",
+        workStation: "",
       },
     }) => {
       const numberToColumnLetter = (num: any) => {
@@ -61,7 +62,13 @@ const useExportToExcel = () => {
 
         // Merge and set branch
         worksheet.mergeCells(`A3:${numberToColumnLetter(headers.length)}3`);
-        worksheet.getCell("A3").value = `Branch: ${companyDetails.branch}`;
+        worksheet.getCell("A3").value = `${
+          companyDetails?.company
+            ? companyDetails?.company
+            : companyDetails?.workStation
+            ? companyDetails?.workStation
+            : "All Commpanies Data"
+        }`;
         worksheet.getCell("A3").font = { italic: true };
         worksheet.getCell("A3").alignment = {
           horizontal: "center",

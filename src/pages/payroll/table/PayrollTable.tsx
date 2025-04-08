@@ -6,6 +6,8 @@ import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
 import { IPayrollResult } from "../../../interface/payroll/payroll.interface";
 // import { RiDeleteBin6Line } from "react-icons/ri";
+import { format } from "date-fns";
+
 interface ShiftsProps {
   data: IPayrollResult[];
   showCheckBox?: boolean;
@@ -63,9 +65,6 @@ const PayrollTable: React.FC<ShiftsProps> = ({
             <td className="font-medium text-sm text-start p-5 max-w-md ">
               {item?.workStation?.name}
             </td>
-            <td className="font-medium text-sm text-start p-5 max-w-md ">
-              N/A
-            </td>
             <td className="font-medium text-sm text-start p-5 ">
               {item?.workingDays}
             </td>
@@ -78,17 +77,15 @@ const PayrollTable: React.FC<ShiftsProps> = ({
             <td className="font-medium text-sm text-start p-5 max-w-md ">
               {item?.dailyRate}
             </td>
+
             <td className="font-medium text-sm text-start p-5 max-w-md ">
-              {item?.hourlyRate}
-            </td>
-            <td className="font-medium text-sm text-start p-5 max-w-md ">
-              {item?.salaryMonth}
-            </td>
-            <td className="font-medium text-sm text-start p-5 max-w-md ">
-              N/A
+              {format(new Date(item?.salaryMonth || ""), "dd-MM-yyyy")}
             </td>
             <td className="font-medium text-sm text-start p-5 max-w-md ">
               N/A
+            </td>
+            <td className="font-medium text-sm text-start p-5 max-w-md ">
+              {item?.totalPresentDay}
             </td>
 
             <td className="font-medium text-sm text-start p-5 ">

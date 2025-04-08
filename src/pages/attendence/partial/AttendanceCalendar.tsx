@@ -12,7 +12,7 @@ import { useGetAllEmployeeAttendanceCalender } from "../../../hooks/attendance/a
 import PopupDeleteAttendance from "../modal/PopupDeleteAttendance";
 import { useAuthContext } from "../../../hooks/contextConsumer.hook";
 
-const WorkPlan = () => {
+const AttendanceCalendar = () => {
   const { globalClient, globalWorkstation, setSelectedMonth } =
     useAuthContext();
   const [masterChecked, setMasterChecked] = useState(false);
@@ -276,9 +276,9 @@ const WorkPlan = () => {
             ]}
           />
         </div>
-        <div className="flex gap-5 justify-center items-center bg-slate-50 py-3   ">
+        <div className="flex gap-5 justify-center items-center bg-slate-50 py-2 text-sm   ">
           <button
-            className="bg-primary text-white text-center w-32 py-1 rounded-md text-sm"
+            className="bg-primary text-white text-center w-32 py-1 rounded-md "
             onClick={() => {
               handlePreMonths(), prevMonth();
             }}
@@ -287,7 +287,7 @@ const WorkPlan = () => {
           </button>
           <span>{format(currentDate, "MMMM yyyy")}</span>
           <button
-            className="bg-primary text-white text-center w-32 py-1 rounded-md text-sm"
+            className="bg-primary text-white text-center w-32 py-1 rounded-md "
             onClick={() => {
               handleNextMonths(), nextMonth();
             }}
@@ -295,11 +295,16 @@ const WorkPlan = () => {
             Next
           </button>
         </div>
-        <div className="border h-[28rem] overflow-y-scroll mt-2">
+        <div
+          className="border h-[32rem] overflow-y-scroll "
+          style={{
+            scrollbarWidth: "thin",
+          }}
+        >
           <table className="w-full">
             <thead className="top-0 z-20 sticky bg-slate-50 shadow rounded-sm">
               <tr>
-                <th className="left-0 sticky bg-slate-50 px-2 p-5 w-8 text-center">
+                <th className="left-0 sticky bg-slate-50 px-2 p-3 w-8 text-center">
                   <input
                     type="checkbox"
                     id="master"
@@ -333,7 +338,7 @@ const WorkPlan = () => {
                         {day?.map((day, index) => (
                           <div
                             key={index}
-                            className={`flex flex-col text-xs font-normal h-24 items-center justify-center gap-2 mb-6 min-w-10 ${
+                            className={`flex flex-col text-xs font-normal h-20 items-center justify-center gap-2 my-2 min-w-10 ${
                               day.date.getDay() === 0
                                 ? "bg-error text-white rounded-md"
                                 : "bg-transparent"
@@ -357,7 +362,7 @@ const WorkPlan = () => {
                 (employee: any, index: any) => {
                   return (
                     <tr key={index}>
-                      <td className="left-0 z-10 sticky bg-white px-2 p-5 text-center">
+                      <td className="left-0 z-10 sticky bg-white px-2 p-3 text-center">
                         <input
                           type="checkbox"
                           id={`${employee.employee._id}`}
@@ -403,7 +408,7 @@ const WorkPlan = () => {
                                       employee.paidOffs
                                     )
                                   }
-                                  className={`flex flex-col text-xs font-normal h-10  rounded-md items-center justify-center gap-2 min-w-10 border border-red-200 ${
+                                  className={`flex flex-col text-xs font-normal h-10  cursor-pointer rounded-md items-center justify-center gap-2 min-w-10 border border-red-200 ${
                                     employee.leaves.some((leave: any) => {
                                       const leaveDate = new Date(
                                         leave.startDate
@@ -500,4 +505,4 @@ const WorkPlan = () => {
   );
 };
 
-export default WorkPlan;
+export default AttendanceCalendar;
