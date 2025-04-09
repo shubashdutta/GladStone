@@ -83,8 +83,13 @@ const useExportToExcel = () => {
             `${numberToColumnLetter(index + 1)}${startRow}`
           );
           cell.value = header.label;
-          cell.font = { bold: true };
+          cell.font = { bold: true, size: 12 }; // White font
           cell.alignment = { horizontal: "center" };
+          cell.fill = {
+            type: "pattern",
+            pattern: "solid",
+            fgColor: { argb: "FF9CC2E5" },
+          };
         });
 
         // Add data rows
