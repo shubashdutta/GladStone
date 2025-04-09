@@ -52,6 +52,17 @@ const EmployementInformation: React.FC<Props> = ({ data }) => {
                     )}
                   </td>
                 </tr>
+                <tr className="">
+                  <td className="text-lg text-primaryText font-medium whitespace-nowrap  flex px-4">
+                    Monthly Salary :
+                  </td>
+                  <td className="text-secondaryText text-lg text-justify px-4">
+                    {getValue(
+                      data,
+                      "employmentInformation.clientDetails.monthlySalary"
+                    )}
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>

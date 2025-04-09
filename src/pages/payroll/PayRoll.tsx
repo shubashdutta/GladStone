@@ -195,18 +195,19 @@ const Payroll = () => {
     setCurrentPage(currentPage);
   };
   const exportHeaders = [
+    { label: "S.N", key: "serialNumber" },
     { label: "NAME", key: "employee.name" },
     { label: "COMPANY", key: "company.name" },
-    { label: "WORKING DAYS", key: "workingDays" },
-    { label: "DAILY WORKING HOURS", key: "workingHours" },
-    { label: "TOTAL WORKING HOURS", key: "totalWorkingHours" },
-    { label: "RATE PER DAY", key: "dailyRate" },
-    { label: "TOTAL WORKING DAYS", key: "totalWorkingDays" },
-    { label: "GROSS SALARY", key: "totalGrossSalary" },
-    { label: "OVER TIME", key: "overTimeAmount" },
-    { label: "BASIC SALARY", key: "basicSalary" },
+    { label: "W.D.", key: "workingDays" },
+    { label: "W.H.", key: "workingHours" },
+    { label: "Rate", key: "dailyRate" },
+    { label: "T.W.D.", key: "totalWorkingDays" },
+    { label: "G SALARY", key: "totalGrossSalary" },
+    { label: "O.T.", key: "overTimeAmount" },
+    { label: "B SALARY", key: "basicSalary" },
     { label: "SALARY MONTH", key: "salaryMonth" },
-    { label: "LEAVE DAYS", key: "leaveTaken" },
+    { label: "P LEAVE", key: "paidLeaveDays" },
+    { label: "LEAVE", key: "leaveTaken" },
     { label: "ALLOWANCE", key: "totalAllowanceAmount" },
     { label: "ADVANCE", key: "advanceSalaryAmount" },
     { label: "FINE", key: "fine" },
@@ -216,12 +217,14 @@ const Payroll = () => {
 
   const exportData = allPayrollsData?.payrolls?.results || [];
 
-  const updated = exportData?.map((item: any) => {
+  const updated = exportData?.map((item: any, index: number) => {
     return {
       ...item,
-      workingDays: item.workingDays - 2,
+      serialNumber: index + 1,
+      workingDays: item.workingDays,
       perDayRate: item.basicSalary / item.workingDays,
       totalWorkingDays: item.totalPresentDay,
+      salaryMonth: format(item?.salaryMonth, "MMMM yyyy"),
     };
   });
 
