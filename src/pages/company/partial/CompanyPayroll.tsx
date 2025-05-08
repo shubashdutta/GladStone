@@ -24,6 +24,7 @@ import Heading from "../../../components/table/Heading";
 import SpecificMonth from "../../payroll/modal/SpecificMonth";
 import { PERMISSION } from "../../../config/permissions.config";
 import PATH from "../../../constants/path";
+import { format } from "date-fns";
 
 const CompanyPayroll = ({ id }: { id: string | undefined }) => {
   const { globalClient, globalWorkstation, toDate, formDate, globalCompany } =
@@ -103,12 +104,10 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
     { title: "COMPANY" },
     { title: "CLIENT" },
     { title: "WORKSTATION" },
-    { title: "CATEGORY" },
     { title: "WORKING DAYS" },
     { title: "DAILY WORKING HOURS" },
     { title: "TOTAL WORKING HOURS" },
     { title: "RATE PER DAY" },
-    { title: "RATE PER HOUR" },
     { title: "SALARY MONTH" },
     { title: "TOTAL WORKING DAYS" },
     { title: "WORKING HOUR" },
@@ -191,23 +190,17 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
     setCurrentPage(currentPage);
   };
   const exportHeaders = [
+    { label: "S.N", key: "serialNumber" },
     { label: "NAME", key: "employee.name" },
     { label: "COMPANY", key: "company.name" },
-    { label: "CLIENT", key: "client.name" },
-    { label: "WORKSTATION", key: "workStation.name" },
-    { label: "CATEGORY", key: "category" },
-    { label: "WORKING DAYS", key: "workingDays" },
-    { label: "DAILY WORKING HOURS", key: "workingHours" },
-    { label: "TOTAL WORKING HOURS", key: "totalWorkingHours" },
-    { label: "RATE PER DAY", key: "dailyRate" },
-    { label: "RATE PER HOUR", key: "hourlyRate" },
-    { label: "SALARY MONTH", key: "salaryMonth" },
-    { label: "TOTAL WORKING DAYS", key: "totalWorkingDays" },
-    { label: "WORKING HOUR", key: "workingHour" },
-    { label: "GROSS SALARY", key: "totalGrossSalary" },
-    { label: "OVER TIME", key: "overTimeAmount" },
-    { label: "BASIC SALARY", key: "basicSalary" },
-    { label: "LEAVE DAYS", key: "leaveTaken" },
+    { label: "W.D.", key: "workingDays" },
+    { label: "Rate", key: "dailyRate" },
+    { label: "T.W.D.", key: "totalWorkingDays" },
+    { label: "G SALARY", key: "totalGrossSalary" },
+    { label: "O.T.", key: "overTimeAmount" },
+    { label: "B SALARY", key: "basicSalary" },
+    { label: "P LEAVE", key: "paidLeaveDays" },
+    { label: "LEAVE", key: "leaveTaken" },
     { label: "ALLOWANCE", key: "totalAllowanceAmount" },
     { label: "ADVANCE", key: "advanceSalaryAmount" },
     { label: "FINE", key: "fine" },
@@ -215,13 +208,17 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
     { label: "PREPARED BY", key: "generatedBy" },
   ];
 
-  const exportData = allPayrollsData?.advanceSalaries?.results || [];
+  const exportData = allPayrollsData?.payrolls?.results || [];
 
-  const updated = exportData?.map((item: any) => {
+  console.log(allPayrollsData, "export datas");
+  const updated = exportData?.map((item: any, index: number) => {
     return {
       ...item,
-      workingDays: item.workingDays - 2,
+      serialNumber: index + 1,
+      workingDays: item.workingDays,
       perDayRate: item.basicSalary / item.workingDays,
+      totalWorkingDays: item.totalPresentDay,
+      salaryMonth: format(item?.salaryMonth, "MMMM yyyy"),
     };
   });
 

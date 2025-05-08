@@ -99,11 +99,9 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
     setGlobalWorkstation(null);
   }, [location.pathname]);
   const handlExport = () => {
-    // Find the company label using the value (globalCompany)
     const selectedCompany = companyData.find(
       (c: any) => c.value === globalCompany
     );
-    // Find the workstation label using the value (globalWorkstation)
     const selectedWorkstation = workstationData.find(
       (w: any) => w.value === globalWorkstation
     );
