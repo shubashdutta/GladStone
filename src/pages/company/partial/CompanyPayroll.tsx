@@ -193,6 +193,7 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
     { label: "S.N", key: "serialNumber" },
     { label: "NAME", key: "employee.name" },
     { label: "COMPANY", key: "company.name" },
+    { label: "COMPANY", key: "company.name" },
     { label: "W.D.", key: "workingDays" },
     { label: "Rate", key: "dailyRate" },
     { label: "T.W.D.", key: "totalWorkingDays" },

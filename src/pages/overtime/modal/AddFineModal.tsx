@@ -1,5 +1,5 @@
 import { IoCloseSharp } from "react-icons/io5";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
   FieldValues,
   FormProvider,
@@ -14,8 +14,11 @@ import CustomSelect from "../../../components/form/custom/CustomSelect";
 import InputTitle from "../../../components/custom/InputTitle";
 import CustomInput from "../../../components/custom/CustomInput";
 import Button from "../../../components/custom/Custombutton";
-import { useGetAllEmployee } from "../../../hooks/employee.hook";
 import { useAddFine } from "../../../hooks/overtime/Fine.hook";
+import {
+  useGetAllWorkstation,
+  useGetAllWorkstationWithEmployee,
+} from "../../../hooks/workstation.hook";
 
 export interface Props {
   role: string;
@@ -42,27 +45,34 @@ const AddFineModal: React.FC<AddFineModalProps> = ({
   const methods = useForm();
   useClickOutside(modalContent, visible, setVisible);
   const { mutateAsync: addFine } = useAddFine();
+  const [selectedValue, setSelectedValue] = useState("");
 
-  const { data: allEmployee } = useGetAllEmployee({
-    limit: 1000,
+  const { data: workstation } = useGetAllWorkstation({
     page: 1,
+    limit: 100,
   });
-
-  const storeEmployee: any = [];
-  allEmployee &&
-    allEmployee?.employees?.results?.map((item: any) => {
-      const formatTourType = { label: item.name, value: item._id };
-      storeEmployee.push(formatTourType);
-    });
+  const workstationData = (workstation?.workstations?.results || [])?.map(
+    (work: any) => ({
+      label: work?.name,
+      value: work?._id,
+    })
+  );
+  const { data: allEmployeeData } = useGetAllWorkstationWithEmployee({
+    page: 1,
+    limit: 1000,
+    refetchData: true,
+    filter: selectedValue ? `{"workStation":"${selectedValue}"}` : "",
+  });
+  const employeeData = (allEmployeeData?.workstations || [])[0]?.employees?.map(
+    (work: any) => ({
+      label: work?.name,
+      value: work?._id,
+    })
+  );
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
-      const resData = {
-        employee: data.employee,
-        amount: data.amount,
-        reason: data.reason,
-      };
-      const response = await addFine(resData);
+      const response = await addFine(data);
       showSuccessMessage(getValue(response, "message"));
       setVisible(false);
       methods.reset();
@@ -120,11 +130,29 @@ const AddFineModal: React.FC<AddFineModalProps> = ({
                   <div className="flex flex-col gap-5">
                     <div className="flex flex-col  gap-5">
                       <div className="w-full">
+                        <InputTitle title="Workstation" />
+                        <CustomSelect
+                          options={workstationData || []}
+                          name="workStation"
+                          placeHolder="Select Workstation"
+                          handleChange={setSelectedValue}
+                          setSelectValue={setSelectedValue}
+                        />
+                      </div>
+                      <div className="w-full">
                         <InputTitle title="Employee" />
                         <CustomSelect
-                          options={storeEmployee || []}
+                          options={employeeData || []}
                           name="employee"
                           placeHolder="Select Employee"
+                        />
+                      </div>
+                      <div className="w-full">
+                        <InputTitle title="Date" />
+                        <CustomInput
+                          name="fineDate"
+                          placeHolder="Select Date"
+                          type="date"
                         />
                       </div>
                       <div className="w-full">

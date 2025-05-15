@@ -13,6 +13,9 @@ import {
   useGetSingleFineDetails,
   useUpdateFineDetails,
 } from "../../../hooks/overtime/Fine.hook";
+import CustomSelect from "../../../components/custom/CustomInputSelect";
+import { useGetAllWorkstation } from "../../../hooks/workstation.hook";
+import { formatDate } from "../../../utils/date";
 
 export interface Props {
   role: string;
@@ -44,6 +47,16 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
     page: 1,
   });
 
+  const { data: workstation } = useGetAllWorkstation({
+    page: 1,
+    limit: 100,
+  });
+  const workstationData = (workstation?.workstations?.results || [])?.map(
+    (work: any) => ({
+      label: work?.name,
+      value: work?._id,
+    })
+  );
   const storeEmployee: any = [];
   allEmployee &&
     allEmployee?.employees?.results?.map((item: any) => {
@@ -121,6 +134,15 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
                   <div className="flex flex-col gap-5">
                     <div className="flex flex-col  gap-5">
                       <div className="w-full">
+                        <InputTitle title="Workstation" />
+                        <CustomSelect
+                          options={workstationData || []}
+                          name="workStation"
+                          placeHolder="Select Workstation"
+                          defaultValue={details?.fine?.workStation}
+                        />
+                      </div>
+                      <div className="w-full">
                         <InputTitle title="Employee" />
                         <p
                           className={`w-full outline-none py-2 px-4 border-[1px] rounded-md border-[#CACACA] text-sm  text-slate-500 `}
@@ -129,7 +151,16 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
                           {details?.fine?.employee?.name}
                         </p>
                       </div>
+                      <div className="w-full">
+                        <InputTitle title="Date" />
 
+                        <CustomInput
+                          name="fineDate"
+                          placeHolder="Select Date"
+                          type="date"
+                          defaultValue={formatDate(details?.fine?.fineDate)}
+                        />
+                      </div>
                       <div className="w-full">
                         <InputTitle title="Amount" />
                         <CustomInput

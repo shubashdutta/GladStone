@@ -5,6 +5,7 @@ import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
 import Loader from "../../../utils/loader/Loader";
 import { IFinesResult } from "../../../interface/overtime/fine.interface";
+import { formatDate } from "../../../utils/date";
 interface RolesProps {
   data: any[];
   showCheckBox?: boolean;
@@ -49,7 +50,9 @@ const FineTable: React.FC<RolesProps> = ({
               <td className="text-sm text-start p-5">{index + 1}</td>
 
               <td className="text-sm text-start p-5">{item?.employee?.name}</td>
-
+              <td className="text-sm text-start p-5">
+                {formatDate(item?.fineDate, "YYYY-MM-DD")}
+              </td>
               <td className="text-sm text-start p-5">{item?.amount}</td>
               <td className="text-sm text-start p-5">{item?.reason}</td>
 
