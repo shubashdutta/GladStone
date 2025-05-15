@@ -14,7 +14,6 @@ import CustomSelect from "../../../components/form/custom/CustomSelect";
 import InputTitle from "../../../components/custom/InputTitle";
 import CustomInput from "../../../components/custom/CustomInput";
 import Button from "../../../components/custom/Custombutton";
-import { useGetAllEmployee } from "../../../hooks/employee.hook";
 import { useAddFine } from "../../../hooks/overtime/Fine.hook";
 import {
   useGetAllWorkstation,
@@ -47,11 +46,6 @@ const AddFineModal: React.FC<AddFineModalProps> = ({
   useClickOutside(modalContent, visible, setVisible);
   const { mutateAsync: addFine } = useAddFine();
   const [selectedValue, setSelectedValue] = useState("");
-  console.log(selectedValue, "selected");
-  const { data: allEmployee } = useGetAllEmployee({
-    limit: 1000,
-    page: 1,
-  });
 
   const { data: workstation } = useGetAllWorkstation({
     page: 1,
@@ -78,11 +72,6 @@ const AddFineModal: React.FC<AddFineModalProps> = ({
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
-      const resData = {
-        employee: data.employee,
-        amount: data.amount,
-        reason: data.reason,
-      };
       const response = await addFine(data);
       showSuccessMessage(getValue(response, "message"));
       setVisible(false);
