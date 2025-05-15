@@ -3,7 +3,7 @@ import { deleteApi, get, post, put } from "../api/client";
 import { queryClient } from "../main";
 import { getValue } from "../utils/object";
 
-const WORKSTATION_QUERY = {
+export const WORKSTATION_QUERY = {
   workstation: "workstation",
   workstationemployee: "workstationemployee",
   workstationclient: "workstationclient",
@@ -24,17 +24,10 @@ export const useGetAllWorkstation = ({
 export const useGetAllWorkstationWithEmployee = ({
   page = 1,
   limit = 10,
-  refetchData = false,
   filter = null as string | null,
 }) =>
   useQuery({
-    queryKey: [
-      WORKSTATION_QUERY.workstationemployee,
-      limit,
-      page,
-      refetchData,
-      filter,
-    ],
+    queryKey: [WORKSTATION_QUERY.workstationemployee],
     queryFn: () => {
       // Conditionally add the filter to the query if it is provided
       const filterQuery = filter ? `&filter=${encodeURIComponent(filter)}` : "";

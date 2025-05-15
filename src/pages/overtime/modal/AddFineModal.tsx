@@ -1,5 +1,5 @@
 import { IoCloseSharp } from "react-icons/io5";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   FieldValues,
   FormProvider,
@@ -57,12 +57,17 @@ const AddFineModal: React.FC<AddFineModalProps> = ({
       value: work?._id,
     })
   );
-  const { data: allEmployeeData } = useGetAllWorkstationWithEmployee({
-    page: 1,
-    limit: 1000,
-    refetchData: true,
-    filter: selectedValue ? `{"workStation":"${selectedValue}"}` : "",
-  });
+  const { data: allEmployeeData, refetch: refetchEmployee } =
+    useGetAllWorkstationWithEmployee({
+      page: 1,
+      limit: 1000,
+
+      filter: selectedValue ? `{"workStation":"${selectedValue}"}` : "",
+    });
+
+  useEffect(() => {
+    refetchEmployee();
+  }, [selectedValue]);
   const employeeData = (allEmployeeData?.workstations || [])[0]?.employees?.map(
     (work: any) => ({
       label: work?.name,

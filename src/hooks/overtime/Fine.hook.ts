@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { deleteApi, get, post, put } from "../../api/client";
 import { queryClient } from "../../main";
+import { WORKSTATION_QUERY } from "../workstation.hook";
 
 const FINE_QUERY = {
   fine: "fine",
@@ -49,6 +50,9 @@ export const useUpdateFineDetails = () =>
     onSuccess: (response) => {
       queryClient.invalidateQueries({ queryKey: [FINE_QUERY.fine] });
       queryClient.invalidateQueries({ queryKey: [FINE_QUERY.fineDetails] });
+      queryClient.invalidateQueries({
+        queryKey: [WORKSTATION_QUERY.workstationemployee],
+      });
       return response;
     },
   });
