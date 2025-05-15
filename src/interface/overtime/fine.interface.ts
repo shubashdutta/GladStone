@@ -17,6 +17,7 @@ export interface IFinesResult {
   workStation: string;
   amount: number;
   reason: string;
+  fineDate: Date;
   isDeleted: boolean;
   createdAt: string;
   updatedAt: string;

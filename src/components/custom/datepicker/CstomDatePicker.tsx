@@ -47,6 +47,7 @@ const CustomDatePicker: React.FC<Props> = ({ defaultValue, style, name }) => {
               customInput={
                 <input className="outline-none border-none text-black bg-tableColor py-2" />
               }
+              placeholderText="Select Date"
               autoComplete="off"
               className="w-full text-sm text-black"
               wrapperClassName="w-full border-none outline-none"

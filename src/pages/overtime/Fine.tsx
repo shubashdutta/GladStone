@@ -53,6 +53,7 @@ const Fine = () => {
 
   const Header: TableHeader[] = [
     { title: "NAME" },
+    { title: "FINE MONTH" },
     { title: "AMOUNT" },
     { title: "REASON" },
   ];
