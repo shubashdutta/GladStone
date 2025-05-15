@@ -1,5 +1,5 @@
 import { IoCloseSharp } from "react-icons/io5";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { FieldValues, FormProvider, SubmitHandler } from "react-hook-form";
 import { useClickOutside } from "../../../hooks/useClickOutside";
 import { getValue } from "../../../utils/object";
@@ -14,7 +14,10 @@ import {
   useUpdateFineDetails,
 } from "../../../hooks/overtime/Fine.hook";
 import CustomSelect from "../../../components/custom/CustomInputSelect";
-import { useGetAllWorkstation } from "../../../hooks/workstation.hook";
+import {
+  useGetAllWorkstation,
+  useGetAllWorkstationWithEmployee,
+} from "../../../hooks/workstation.hook";
 import { formatDate } from "../../../utils/date";
 
 export interface Props {
@@ -42,6 +45,8 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
   methods,
 }) => {
   const modalContent = useRef<HTMLDivElement>(null);
+  const [selectedValue, setSelectedValue] = useState("");
+
   const { data: allEmployee } = useGetAllEmployee({
     limit: 1000,
     page: 1,
@@ -65,7 +70,18 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
     });
 
   useClickOutside(modalContent, visible, setVisible);
-
+  const { data: allEmployeeData } = useGetAllWorkstationWithEmployee({
+    page: 1,
+    limit: 1000,
+    refetchData: true,
+    filter: selectedValue ? `{"workStation":"${selectedValue}"}` : "",
+  });
+  const employeeData = (allEmployeeData?.workstations || [])[0]?.employees?.map(
+    (work: any) => ({
+      label: work?.name,
+      value: work?._id,
+    })
+  );
   const { mutateAsync: updateFine } = useUpdateFineDetails();
   const { data: details } = useGetSingleFineDetails(id!);
 
@@ -140,16 +156,18 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
                           name="workStation"
                           placeHolder="Select Workstation"
                           defaultValue={details?.fine?.workStation}
+                          handleChange={setSelectedValue}
+                          setSelectValue={setSelectedValue}
                         />
                       </div>
                       <div className="w-full">
                         <InputTitle title="Employee" />
-                        <p
-                          className={`w-full outline-none py-2 px-4 border-[1px] rounded-md border-[#CACACA] text-sm  text-slate-500 `}
-                        >
-                          {" "}
-                          {details?.fine?.employee?.name}
-                        </p>
+                        <CustomSelect
+                          options={employeeData || []}
+                          name="employee"
+                          placeHolder="Select Employee"
+                          defaultValue={details?.fine?.employee?._id}
+                        />
                       </div>
                       <div className="w-full">
                         <InputTitle title="Date" />
