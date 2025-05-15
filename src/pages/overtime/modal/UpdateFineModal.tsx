@@ -1,5 +1,5 @@
 import { IoCloseSharp } from "react-icons/io5";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { FieldValues, FormProvider, SubmitHandler } from "react-hook-form";
 import { useClickOutside } from "../../../hooks/useClickOutside";
 import { getValue } from "../../../utils/object";
@@ -15,7 +15,6 @@ import {
 } from "../../../hooks/overtime/Fine.hook";
 import CustomSelect from "../../../components/custom/CustomInputSelect";
 import { useGetAllWorkstation } from "../../../hooks/workstation.hook";
-import CustomDatePicker from "../../../components/custom/datepicker/CstomDatePicker";
 import { formatDate } from "../../../utils/date";
 
 export interface Props {
