@@ -1,5 +1,5 @@
 import { IoCloseSharp } from "react-icons/io5";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FieldValues, FormProvider, SubmitHandler } from "react-hook-form";
 import { useClickOutside } from "../../../hooks/useClickOutside";
 import { getValue } from "../../../utils/object";
@@ -70,29 +70,28 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
     });
 
   useClickOutside(modalContent, visible, setVisible);
-  const { data: allEmployeeData } = useGetAllWorkstationWithEmployee({
-    page: 1,
-    limit: 1000,
-    refetchData: true,
-    filter: selectedValue ? `{"workStation":"${selectedValue}"}` : "",
-  });
+  const { data: allEmployeeData, refetch: refetchEmployee } =
+    useGetAllWorkstationWithEmployee({
+      page: 1,
+      limit: 1000,
+
+      filter: selectedValue ? `{"workStation":"${selectedValue}"}` : "",
+    });
   const employeeData = (allEmployeeData?.workstations || [])[0]?.employees?.map(
     (work: any) => ({
       label: work?.name,
       value: work?._id,
     })
   );
+  useEffect(() => {
+    refetchEmployee();
+  }, [selectedValue]);
   const { mutateAsync: updateFine } = useUpdateFineDetails();
   const { data: details } = useGetSingleFineDetails(id!);
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
-      const resData = {
-        employee: details?.fine?.employee?._id,
-        amount: data.amount,
-        reason: data.reason,
-      };
-      const response = await updateFine({ id: id, body: resData });
+      const response = await updateFine({ id: id, body: data });
       showSuccessMessage(getValue(response, "message"));
       setVisible(false);
       methods.reset();

@@ -27,7 +27,7 @@ const WorkstationEmployeeDetails = () => {
     useGetAllWorkstationWithEmployee({
       page: 1,
       limit: 10,
-      refetchData: true,
+
       // Use the correct filter format with JSON encoding
       filter: id ? `{"workStation":"${id}"}` : "",
     });
