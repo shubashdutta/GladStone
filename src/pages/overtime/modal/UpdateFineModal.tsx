@@ -83,11 +83,43 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
       value: work?._id,
     })
   );
+  const { data: details, refetch: refetchSingleFine } = useGetSingleFineDetails(
+    id!
+  );
+  useEffect(() => {
+    if (details?.fine) {
+      methods.setValue("workStation", details.fine.workStation, {
+        shouldTouch: true,
+      });
+      methods.setValue("fineDate", formatDate(details.fine.fineDate), {
+        shouldTouch: true,
+      });
+      methods.setValue("amount", details.fine.amount, { shouldTouch: true });
+      methods.setValue("reason", details.fine.reason, { shouldTouch: true });
+
+      setSelectedValue(details.fine.workStation);
+    }
+  }, [details?.fine]);
+
+  // New useEffect to handle employee data setting
+  useEffect(() => {
+    if (details?.fine && allEmployeeData) {
+      // Only set employee value after allEmployeeData is available
+      methods.setValue("employee", details.fine.employee?._id, {
+        shouldTouch: true,
+      });
+    }
+  }, [allEmployeeData, details?.fine]);
+
   useEffect(() => {
     refetchEmployee();
+    refetchSingleFine();
   }, [selectedValue]);
+  useEffect(() => {
+    refetchEmployee();
+    refetchSingleFine();
+  }, []);
   const { mutateAsync: updateFine } = useUpdateFineDetails();
-  const { data: details } = useGetSingleFineDetails(id!);
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
@@ -154,7 +186,6 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
                           options={workstationData || []}
                           name="workStation"
                           placeHolder="Select Workstation"
-                          defaultValue={details?.fine?.workStation}
                           handleChange={setSelectedValue}
                           setSelectValue={setSelectedValue}
                         />
@@ -165,7 +196,6 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
                           options={employeeData || []}
                           name="employee"
                           placeHolder="Select Employee"
-                          defaultValue={details?.fine?.employee?._id}
                         />
                       </div>
                       <div className="w-full">
@@ -175,7 +205,6 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
                           name="fineDate"
                           placeHolder="Select Date"
                           type="date"
-                          defaultValue={formatDate(details?.fine?.fineDate)}
                         />
                       </div>
                       <div className="w-full">
@@ -184,7 +213,6 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
                           name="amount"
                           placeHolder="Enter Amount"
                           type="number"
-                          defaultValue={details?.fine?.amount}
                         />
                       </div>
                       <div className="w-full">
@@ -193,7 +221,6 @@ const UpdateFineModal: React.FC<UpdateFineModalProps> = ({
                           name="reason"
                           placeHolder="Enter reason"
                           type="text"
-                          defaultValue={details?.fine?.reason}
                         />
                       </div>
                     </div>
