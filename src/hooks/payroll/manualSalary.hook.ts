@@ -2,14 +2,15 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../main";
 import { deleteApi, get, post, put } from "../../api/client";
 import { getValue } from "../../utils/object";
+import { ADVANCE_SALARY_QUERY } from "./advanceSalary.hook";
 
-const ADVANCE_SALARY_QUERY = {
+const MANUAL_SALARY_QUERY = {
   manual: "manual",
 };
 
 export const useGetAllManualSalary = ({ page = 1, limit = 10 }) =>
   useQuery({
-    queryKey: [ADVANCE_SALARY_QUERY.manual, limit, page],
+    queryKey: [MANUAL_SALARY_QUERY.manual, limit, page],
     queryFn: () =>
       get({
         url: `api/v1/advance-salary/manual/?page=${page}&limit=${limit}`,
@@ -25,7 +26,10 @@ export const useAddManualSalary = () =>
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({
-        queryKey: [ADVANCE_SALARY_QUERY.manual],
+        queryKey: [MANUAL_SALARY_QUERY.manual],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [ADVANCE_SALARY_QUERY.salary],
       });
       return response;
     },
@@ -41,7 +45,7 @@ export const useUpdateManualSalary = () =>
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({
-        queryKey: [ADVANCE_SALARY_QUERY.manual],
+        queryKey: [MANUAL_SALARY_QUERY.manual],
       });
       return response;
     },
@@ -49,7 +53,7 @@ export const useUpdateManualSalary = () =>
 
 export const useGetSingleManualSalaryDetails = (id: string) =>
   useQuery({
-    queryKey: [ADVANCE_SALARY_QUERY.manual, id],
+    queryKey: [MANUAL_SALARY_QUERY.manual, id],
     queryFn: () => get({ url: `api/v1/advance-salary/manual/${id}/` }),
     refetchOnWindowFocus: false,
     staleTime: 5000,
@@ -67,7 +71,7 @@ export const useDeleteAdvanceSalary = () =>
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({
-        queryKey: [ADVANCE_SALARY_QUERY.manual],
+        queryKey: [MANUAL_SALARY_QUERY.manual],
       });
       return response;
     },

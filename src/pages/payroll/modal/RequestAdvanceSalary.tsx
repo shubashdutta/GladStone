@@ -61,8 +61,9 @@ const RequestAdvanceSalary: React.FC<RequestAdvanceSalaryModalProps> = ({
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const resData = {
-        approvedAmount: data.appprovedAmount,
-        requestedAmount: data.appprovedAmount,
+        requestedDate: data.requestedDate,
+        approvedAmount: data.requestedAmount,
+        requestedAmount: data.requestedAmount,
         employee: data.employee,
       };
       const response = await addAdvanceSalary(resData);
@@ -120,11 +121,19 @@ const RequestAdvanceSalary: React.FC<RequestAdvanceSalaryModalProps> = ({
             <FormProvider {...methods}>
               <form onSubmit={methods.handleSubmit(onSubmit)}>
                 <div className="w-full flex flex-col gap-5 px-12 py-7 ">
+                  <div className="w-full pb-2">
+                    <InputTitle title="Date" />
+                    <CustomInput
+                      name="requestedDate"
+                      placeHolder="Select Date"
+                      type="date"
+                    />
+                  </div>
                   <div className="w-full">
                     <InputTitle title="Advance Amount" />
                     <CustomInput
                       type="text"
-                      name="appprovedAmount"
+                      name="requestedAmount"
                       placeHolder="Advance amount"
                     />
                   </div>

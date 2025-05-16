@@ -47,6 +47,7 @@ const ApproveSalaryModal: React.FC<ApproveSalaryModalProps> = ({
       const resData = {
         approvedAmount: data.approvedAmount,
         status: "approved",
+        approvedDate: data.approvedDate,
       };
       const response = await updateRole({ id: id, body: resData });
       showSuccessMessage(getValue(response, "message"));
@@ -114,12 +115,21 @@ const ApproveSalaryModal: React.FC<ApproveSalaryModalProps> = ({
                           defaultValue={requestedAmount}
                         />
                       </div>
+
                       <div className="w-full">
                         <InputTitle title="Approved Amount" />
                         <CustomInput
                           type="text"
                           name="approvedAmount"
                           placeHolder="Approves Amount"
+                        />
+                      </div>
+                      <div className="w-full">
+                        <InputTitle title="Approved Date" />
+                        <CustomInput
+                          type="date"
+                          name="approvedDate"
+                          placeHolder="Approved Date"
                         />
                       </div>
                     </div>
