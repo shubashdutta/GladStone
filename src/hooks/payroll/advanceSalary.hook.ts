@@ -3,7 +3,7 @@ import { queryClient } from "../../main";
 import { deleteApi, get, post, put } from "../../api/client";
 import { getValue } from "../../utils/object";
 
-const ADVANCE_SALARY_QUERY = {
+export const ADVANCE_SALARY_QUERY = {
   salary: "salary",
   payroll: "payroll",
   approve: "approve",
@@ -12,14 +12,15 @@ const ADVANCE_SALARY_QUERY = {
 export const useGetAllAdvanceSalary = ({
   page = 1,
   limit = 10,
-  refetchData = false,
+  refetchData = true,
 }) =>
   useQuery({
-    queryKey: [ADVANCE_SALARY_QUERY.salary, limit, page, refetchData],
+    queryKey: [ADVANCE_SALARY_QUERY.salary],
     queryFn: () =>
       get({
         url: `api/v1/advance-salary/?page=${page}&limit=${limit}`,
       }),
+    refetchOnMount: refetchData,
   });
 
 export const useGetAllApprovedAndRejectedAdvanceSalary = ({
