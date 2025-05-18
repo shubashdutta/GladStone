@@ -20,7 +20,7 @@ interface IFormInput {
 const Login = () => {
   const navigate = useNavigate();
 
-  const { mutateAsync: loginAccount } = useLoginAccount();
+  const { mutateAsync: loginAccount, isPending } = useLoginAccount();
   const { setIsLoggedIn } = useAuthContext();
   const {
     register,
@@ -111,10 +111,11 @@ const Login = () => {
               </Link>
             </div>
             <button
+              disabled={isPending}
               type="submit"
               className="bg-primary m-auto mt-4 px-3 p-2 rounded-md w-fit md:w-full text-white"
             >
-              Login Now
+              {isPending ? "Logging in..." : "Login"}
             </button>
           </form>
         </div>

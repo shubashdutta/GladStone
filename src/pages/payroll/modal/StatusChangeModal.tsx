@@ -47,7 +47,7 @@ const StatusChangeModal: React.FC<StatusChangeModalProps> = ({
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const resData = {
-        status: data.status,
+        paymentMethod: data.paymentMethod,
       };
       const response = await updateClient({ body: resData, id: id });
       showSuccessMessage(getValue(response, "message"));
@@ -106,10 +106,10 @@ const StatusChangeModal: React.FC<StatusChangeModalProps> = ({
                 <div className="w-full flex flex-col gap-5 p-6">
                   <div className="flex flex-col gap-5">
                     <div className="w-full">
-                      <InputTitle title="Status" />
+                      <InputTitle title="Payment via" />
                       <CustomSelect
                         options={StatusOptions || []}
-                        name="status"
+                        name="paymentMethod"
                         placeHolder="Select Status"
                         defaultValue={getValue(details, "role")}
                       />

@@ -118,23 +118,27 @@ const PayrollTable: React.FC<ShiftsProps> = ({
             <td className="font-medium text-sm text-start p-5 ">
               {item?.netSalary}
             </td>
+
+            <td className="font-medium text-sm text-start p-5 ">
+              {item?.paymentStatus}
+            </td>
+            <td className="font-medium text-sm text-start p-5 ">
+              <button
+                className="px-3 py-1 rounded-full text-primary bg-status  flex items-center gap-2 cursor-pointer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onStatusClick(getValue(item, "_id"));
+                }}
+              >
+                {getValue(item, "paymentMethod")}{" "}
+                {getValue(item, "status") === "pending" ? (
+                  <FiRefreshCw />
+                ) : null}
+              </button>
+            </td>
             <td className="font-medium text-sm text-start p-5 ">
               {item?.generatedBy}
             </td>
-            <td className="font-medium text-sm text-start p-5 ">
-              <div className="px-3 py-1 rounded-full text-primary bg-status  flex items-center gap-2">
-                {getValue(item, "status")}{" "}
-                {getValue(item, "status") === "pending" ? (
-                  <FiRefreshCw
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onStatusClick(getValue(item, "_id"));
-                    }}
-                  />
-                ) : null}
-              </div>
-            </td>
-
             {showAction && (
               <td className="w-full h-full flex justify-start items-center p-6 hover:cursor-pointer">
                 <div className="flex ">

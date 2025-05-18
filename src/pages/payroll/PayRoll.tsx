@@ -127,8 +127,9 @@ const Payroll = () => {
 
     // { title: "WORKING HOURS" },
     { title: "NET SALARY" },
+    { title: "Payment Status" },
+    { title: "Payment Method" },
     { title: "PREPARED BY" },
-    { title: "STATUS" },
   ];
 
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
@@ -209,6 +210,8 @@ const Payroll = () => {
     { label: "ADVANCE", key: "advanceSalaryAmount" },
     { label: "FINE", key: "fine" },
     { label: "NET SALARY", key: "netSalary" },
+    { label: "Status", key: "paymentStatus" },
+    { label: "P.Method", key: "paymentMethod" },
     { label: "PREPARED BY", key: "generatedBy" },
   ];
 
@@ -303,7 +306,7 @@ const Payroll = () => {
           visible={updateStatus}
           onClose={onCloseClick}
           setVisible={setUpdateStatus}
-          title={"Change Status"}
+          title={"Payment Method"}
           id={clientId}
           methods={methods}
         />
