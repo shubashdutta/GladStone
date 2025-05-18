@@ -139,6 +139,9 @@ export const expenseOptions = [
   { value: "Government Fees", label: "Government Fees" },
   { value: "Services Fees", label: "Services Fees" },
 ];
-export const StatusOptions = [{ value: "approved", label: "Approved" }];
+export const StatusOptions = [
+  { value: "wps", label: "WPS" },
+  { value: "cash", label: "Cash" },
+];
 
 export const TaskStatusOptions = [{ value: "Completed", label: "Completed" }];

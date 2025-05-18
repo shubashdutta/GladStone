@@ -61,7 +61,7 @@ export const useUpdatePayrollStatus = () =>
   useMutation({
     mutationFn: ({ body, id }: { body: object; id: string }) =>
       put({
-        url: `api/v1/payroll/change-status/${id}`,
+        url: `api/v1/payroll/change-payment-method/${id}`,
         body,
       }),
     onSuccess: (response) => {
