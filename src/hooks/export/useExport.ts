@@ -31,9 +31,8 @@ const useExportToExcel = () => {
       };
 
       const getValue = (data: any, key: string) => {
-        return (
-          key.split(".").reduce((acc, part) => acc && acc[part], data) || ""
-        );
+        const value = key.split(".").reduce((acc, part) => acc?.[part], data);
+        return value !== undefined && value !== null ? value : "";
       };
 
       const createExcelFile = async () => {
