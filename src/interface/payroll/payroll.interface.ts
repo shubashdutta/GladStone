@@ -37,7 +37,7 @@ export interface IPayrollResult {
   workingHours: number;
   salaryMonth: string;
   generatedDate: string;
-  paymentStatus: string;
+  dueSalary: number;
   generatedBy: string;
   isDeleted: boolean;
   __v: number;

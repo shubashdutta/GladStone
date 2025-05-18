@@ -120,7 +120,7 @@ const PayrollTable: React.FC<ShiftsProps> = ({
             </td>
 
             <td className="font-medium text-sm text-start p-5 ">
-              {item?.paymentStatus}
+              {item?.dueSalary}
             </td>
             <td className="font-medium text-sm text-start p-5 ">
               <button

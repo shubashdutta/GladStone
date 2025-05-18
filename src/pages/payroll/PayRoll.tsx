@@ -127,7 +127,7 @@ const Payroll = () => {
 
     // { title: "WORKING HOURS" },
     { title: "NET SALARY" },
-    { title: "Payment Status" },
+    { title: "Payment Due" },
     { title: "Payment Method" },
     { title: "PREPARED BY" },
   ];
@@ -210,7 +210,7 @@ const Payroll = () => {
     { label: "ADVANCE", key: "advanceSalaryAmount" },
     { label: "FINE", key: "fine" },
     { label: "NET SALARY", key: "netSalary" },
-    { label: "Status", key: "paymentStatus" },
+    { label: "P.Due", key: "dueSalary" },
     { label: "P.Method", key: "paymentMethod" },
     { label: "PREPARED BY", key: "generatedBy" },
   ];
