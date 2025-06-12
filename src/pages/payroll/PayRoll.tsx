@@ -41,17 +41,12 @@ const Payroll = () => {
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [payrollData, setPayrollData] = useState([]);
 
   const [specificMonth, setSpecificMonth] = useState<boolean>(false);
 
   const toDateFormat = toDate && formatDate(toDate, "YYYY-MM-DD");
   const fromDateFormat = formDate && formatDate(formDate, "YYYY-MM-DD");
-  const {
-    data: allPayrollsData,
-    isLoading: payrollLoading,
-    refetch: payrollRefetch,
-  } = useGetAllPayroll({
+  const { data: allPayrollsData, refetch: payrollRefetch } = useGetAllPayroll({
     limit: 100,
     page: currentPage,
     searchQuery: searchQuery,
@@ -68,12 +63,6 @@ const Payroll = () => {
   const handlePayroll = () => {
     generateMonthlyPayroll();
   };
-
-  useEffect(() => {
-    if (!payrollLoading && allPayrollsData) {
-      setPayrollData(getValue(allPayrollsData, "advanceSalaries"));
-    }
-  }, [allPayrollsData, payrollLoading]);
 
   useEffect(() => {
     const debounceSearchUser = debounceApi(
@@ -283,7 +272,7 @@ const Payroll = () => {
         />
         <Pagination
           handlePageChange={handlePageChange}
-          total={payrollData && getValue(payrollData, "totalPages")}
+          total={getValue(allPayrollsData, "payrolls.totalPages")}
         />
 
         <UpdatePayrollDataModal
