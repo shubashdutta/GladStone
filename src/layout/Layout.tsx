@@ -75,6 +75,7 @@ import LeaveRequestRejected from "../pages/leave/LeaveReqestRejected";
 import Overtime from "../pages/overtime/Overtime";
 import Supervisor from "../pages/staff/Supervisor";
 import Fine from "../pages/overtime/Fine";
+import PayrollStatsPage from "@/pages/payroll/PayrollStatsPage";
 // import ManualSalary from "../pages/payroll/AddManualSalary";
 
 const Layout = () => {
@@ -272,6 +273,10 @@ const Layout = () => {
                 <Route
                   path={`${PATH.clientEmployee}/:id`}
                   element={<ClientEmployee />}
+                />
+                <Route
+                  path={PATH.payrollStats}
+                  element={<PayrollStatsPage />}
                 />
               </Routes>
             </Main>
