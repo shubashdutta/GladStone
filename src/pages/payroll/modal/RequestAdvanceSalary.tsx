@@ -1,21 +1,12 @@
 import { IoCloseSharp } from "react-icons/io5";
-import { useRef } from "react";
-import {
-  FieldValues,
-  FormProvider,
-  SubmitHandler,
-  useForm,
-} from "react-hook-form";
-// import { useClickOutside } from "../../../hooks/useClickOutside";
-import { showErrorMessage, showSuccessMessage } from "../../../utils/toast";
-import { getValue } from "../../../utils/object";
+import { FormProvider } from "react-hook-form";
 import Transition from "../../../lib/Transition";
 import InputTitle from "../../../components/custom/InputTitle";
 import CustomInput from "../../../components/form/custom/CustomInput";
 import Button from "../../../components/custom/Custombutton";
-import { useGetAllEmployee } from "../../../hooks/employee.hook";
-import { useAddManualSalary } from "../../../hooks/payroll/manualSalary.hook";
+
 import CustomReactSelect from "@/components/custom/CustomReactSelect";
+import { useRequestAdvanceSalary } from "../hook/useRequestAdvanceSalary";
 
 export interface Props {
   role: string;
@@ -37,39 +28,15 @@ const RequestAdvanceSalary: React.FC<RequestAdvanceSalaryModalProps> = ({
   setVisible,
   title,
 }) => {
-  const modalContent = useRef<HTMLDivElement>(null);
-  const methods = useForm();
-  const { data: allEmployee } = useGetAllEmployee({
-    limit: 1000,
-    page: 1,
-  });
-
-  const { mutateAsync: addAdvanceSalary } = useAddManualSalary();
-
-  const storeEmployee: any = [];
-  allEmployee &&
-    allEmployee?.employees?.results?.map((item: any) => {
-      const formatTourType = { label: item.name, value: item._id };
-      storeEmployee.push(formatTourType);
-    });
-
-  const onSubmit: SubmitHandler<FieldValues> = async (data) => {
-    try {
-      const resData = {
-        requestedDate: data.requestedDate,
-        approvedAmount: data.requestedAmount,
-        requestedAmount: data.requestedAmount,
-        employee: data.employee,
-      };
-      const response = await addAdvanceSalary(resData);
-      showSuccessMessage(getValue(response, "message"));
-      setVisible(false);
-      methods.reset();
-    } catch (err) {
-      showErrorMessage(getValue(err, "message"));
-    }
-  };
-
+  const {
+    modalContent,
+    methods,
+    handleSearchChange,
+    isLoading,
+    storeEmployee,
+    onSubmit,
+    searchTerm,
+  } = useRequestAdvanceSalary({ setVisible });
   return (
     <>
       {/* Backdrop Transition - Add click handler */}
@@ -83,11 +50,6 @@ const RequestAdvanceSalary: React.FC<RequestAdvanceSalaryModalProps> = ({
         leaveStart="opacity-100"
         leaveEnd="opacity-0"
         aria-hidden="true"
-        onClick={(e: React.MouseEvent) => {
-          if (e.target === e.currentTarget) {
-            setVisible(false);
-          }
-        }}
       />
 
       {/* Modal Content Transition */}
@@ -107,7 +69,6 @@ const RequestAdvanceSalary: React.FC<RequestAdvanceSalaryModalProps> = ({
         <div
           ref={modalContent}
           className="bg-white border border-transparent overflow-auto max-w-xl w-full max-h-full rounded shadow-lg"
-          // onClick={(e) => e.stopPropagation()}
         >
           {/* Modal Header */}
           <div className="relative bg-white rounded-lg shadow">
@@ -151,8 +112,20 @@ const RequestAdvanceSalary: React.FC<RequestAdvanceSalaryModalProps> = ({
                     <InputTitle title="Employee" />
                     <CustomReactSelect
                       name="employee"
-                      placeholder="Select Employee"
+                      placeholder="Search Employee..."
                       options={storeEmployee || []}
+                      isSearchable
+                      onInputChange={handleSearchChange}
+                      isLoading={isLoading}
+                      inputValue={searchTerm}
+                      menuPortalTarget={document.body}
+                      styles={{
+                        menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+                        control: (provided) => ({
+                          ...provided,
+                          minHeight: "44px",
+                        }),
+                      }}
                     />
                   </div>
                 </div>

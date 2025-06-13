@@ -1,25 +1,15 @@
 import { IoCloseSharp } from "react-icons/io5";
-import { useRef } from "react";
 
-import {
-  FieldValues,
-  FormProvider,
-  SubmitHandler,
-  useForm,
-} from "react-hook-form";
-import { useClickOutside } from "../../../../hooks/useClickOutside";
-import { getValue } from "../../../../utils/object";
-import { showErrorMessage, showSuccessMessage } from "../../../../utils/toast";
+import { FormProvider } from "react-hook-form";
 import Transition from "../../../../lib/Transition";
 import InputTitle from "../../../custom/InputTitle";
 import Button from "../../../custom/Custombutton";
 import CustomSelect from "../../../form/custom/CustomSelect";
 import CustomTextArea from "../../../form/custom/CustomtextArea";
-import { useGetAllStaff } from "../../../../hooks/staff.hooks";
-import { useGetAllEmployee } from "../../../../hooks/employee.hook";
 import { priorityOptions } from "../../../../constants/option";
-import { useAddVisaProcess } from "../../../../hooks/legalprocess/visaProcess.hook";
 import StartDate from "../../../custom/datepicker/StartDate";
+import CustomReactSelect from "@/components/custom/CustomReactSelect";
+import { useAddVisaModal } from "../hooks/useAddVisaModal";
 
 export interface Props {
   role: string;
@@ -42,54 +32,16 @@ const AddVisaModal: React.FC<AddVisaModalProps> = ({
   setVisible,
   title,
 }) => {
-  const modalContent = useRef<HTMLDivElement>(null);
-
-  const methods = useForm();
-
-  useClickOutside(modalContent, visible, setVisible);
-
-  const { mutateAsync: AddVisaProcess } = useAddVisaProcess();
-
-  const { data: allStaffs } = useGetAllStaff({
-    limit: 100,
-    page: 1,
-  });
-  const { data: allEmployees } = useGetAllEmployee({
-    limit: 100,
-    page: 1,
-  });
-  const storeStaffs: any = [];
-  allStaffs &&
-    allStaffs?.staffs?.results?.map((item: any) => {
-      const formatTourType = { label: item.name, value: item._id };
-      storeStaffs.push(formatTourType);
-    });
-
-  const storeEmployees: any = [];
-  allEmployees &&
-    allEmployees?.employees?.results?.map((item: any) => {
-      const formatTourType = { label: item.name, value: item._id };
-      storeEmployees.push(formatTourType);
-    });
-
-  const onSubmit: SubmitHandler<FieldValues> = async (data) => {
-    try {
-      const resData = {
-        appliedDate: data.start_date,
-        appliedFor: data.appliedfor,
-        appliedBy: data.appliedby,
-        priority: data.priority,
-        notes: data.notes,
-      };
-      const response = await AddVisaProcess(resData);
-      showSuccessMessage(getValue(response, "message"));
-      setVisible(false);
-      methods.reset();
-    } catch (err) {
-      showErrorMessage(getValue(err, "message"));
-    }
-  };
-
+  const {
+    modalContent,
+    methods,
+    onSubmit,
+    handleSearchChange,
+    searchTerm,
+    isLoading,
+    storeStaffs,
+    storeEmployees,
+  } = useAddVisaModal({ setVisible });
   return (
     <>
       <Transition
@@ -138,14 +90,27 @@ const AddVisaModal: React.FC<AddVisaModalProps> = ({
                 <div className="w-full flex flex-col gap-5 px-12 py-7 ">
                   <div className="w-full">
                     <InputTitle title="Applied Date" />
-                    <StartDate/>
+                    <StartDate />
                   </div>
                   <div className="w-full">
                     <InputTitle title="Applied For" />
-                    <CustomSelect
-                      options={storeEmployees || []}
+
+                    <CustomReactSelect
                       name="appliedfor"
-                      placeHolder="Select Employee"
+                      placeholder="Search Employee..."
+                      options={storeEmployees || []}
+                      isSearchable
+                      onInputChange={handleSearchChange}
+                      isLoading={isLoading}
+                      inputValue={searchTerm}
+                      menuPortalTarget={document.body}
+                      styles={{
+                        menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+                        control: (provided) => ({
+                          ...provided,
+                          minHeight: "44px",
+                        }),
+                      }}
                     />
                   </div>
                   <div className="w-full">
