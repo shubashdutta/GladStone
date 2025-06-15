@@ -1,25 +1,27 @@
 import { IoCloseSharp } from "react-icons/io5";
-import { useRef } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 import { FieldValues, FormProvider, SubmitHandler } from "react-hook-form";
 import { useClickOutside } from "../../../../hooks/useClickOutside";
 import { getValue } from "../../../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../../../utils/toast";
 import Transition from "../../../../lib/Transition";
-import InputTitle from "../../../custom/InputTitle";
-import Button from "../../../custom/Custombutton";
+import InputTitle from "../../../../components/custom/InputTitle";
+import Button from "../../../../components/custom/Custombutton";
 
-import CustomSelect from "../../../custom/CustomInputSelect";
+import CustomSelect from "../../../../components/custom/CustomInputSelect";
 
 import { useGetAllStaff } from "../../../../hooks/staff.hooks";
 import { useGetAllEmployee } from "../../../../hooks/employee.hook";
 import { priorityOptions } from "../../../../constants/option";
-import CustomTextArea from "../../../form/custom/CustomtextArea";
+import CustomTextArea from "../../../../components/form/custom/CustomtextArea";
 import {
   useGetSingleVisaProcessDetails,
   useUpdateVisaProcessDetails,
 } from "../../../../hooks/legalprocess/visaProcess.hook";
-import StartDate from "../../../custom/datepicker/StartDate";
+import StartDate from "../../../../components/custom/datepicker/StartDate";
+import { debounce } from "lodash";
+import CustomReactSelect from "@/components/custom/CustomReactSelect";
 
 export interface Props {
   role: string;
@@ -45,14 +47,32 @@ const UpdateVisaModal: React.FC<UpdateVisaModalProps> = ({
   id,
   methods,
 }) => {
-  /* Initial Options */
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const debouncedSearch = useMemo(
+    () =>
+      debounce((query: string) => {
+        setSearchQuery(query);
+      }, 500),
+    []
+  );
+  const handleSearchChange = useCallback(
+    (inputValue: string) => {
+      setSearchTerm(inputValue);
+      debouncedSearch(inputValue);
+    },
+    [debouncedSearch]
+  );
   const { data: allStaffs } = useGetAllStaff({
     limit: 100,
     page: 1,
   });
-  const { data: allEmployees } = useGetAllEmployee({
+  const { data: allEmployees, isLoading } = useGetAllEmployee({
     limit: 100,
     page: 1,
+    searchQuery: searchQuery,
   });
   const storeStaffs: any = [];
   allStaffs &&
@@ -149,10 +169,15 @@ const UpdateVisaModal: React.FC<UpdateVisaModalProps> = ({
                       </div>
                       <div className="w-full">
                         <InputTitle title="Applied For" />
-                        <CustomSelect
-                          options={storeEmployees || []}
+
+                        <CustomReactSelect
                           name="appliedfor"
-                          placeHolder="Select Employee"
+                          placeholder="Search Employee..."
+                          options={storeEmployees || []}
+                          isSearchable
+                          onInputChange={handleSearchChange}
+                          isLoading={isLoading}
+                          inputValue={searchTerm}
                           defaultValue={getValue(details, "employee._id")}
                         />
                       </div>

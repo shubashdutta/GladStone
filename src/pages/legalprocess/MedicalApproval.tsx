@@ -13,15 +13,16 @@ import {
   useDeleteMedicalApproval,
   useGetAllMedicalApproval,
 } from "../../hooks/legalprocess/medicalApproval.hook";
-import AddMedicalApprovalModal from "../../components/modal/legalprocess/medicalApproval/AddMedicalApprovalModal";
-import UpdateMedicalApprovalModal from "../../components/modal/legalprocess/medicalApproval/UpdateMedicalApprovalModal";
+
 import PATH from "../../constants/path";
 import { useNavigate } from "react-router-dom";
-import MedicalApprovalStatusChangeModal from "../../components/modal/legalprocess/medicalApproval/UpdateMedicalApprovalStatus";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
 import { useAuthContext } from "../../hooks/contextConsumer.hook";
+import AddMedicalApprovalModal from "./modal/medicalApproval/AddMedicalApprovalModal";
+import MedicalApprovalStatusChangeModal from "./modal/medicalApproval/UpdateMedicalApprovalStatus";
+import UpdateMedicalApprovalModal from "./modal/medicalApproval/UpdateMedicalApprovalModal";
 const MedicalApproval = () => {
   const { globalClient, globalWorkstation } = useAuthContext();
   const [id, setId] = useState<string>("");

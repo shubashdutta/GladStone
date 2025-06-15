@@ -1,5 +1,5 @@
 import { IoCloseSharp } from "react-icons/io5";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 import {
   FieldValues,
@@ -11,67 +11,77 @@ import { useClickOutside } from "../../../../hooks/useClickOutside";
 import { getValue } from "../../../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../../../utils/toast";
 import Transition from "../../../../lib/Transition";
-import InputTitle from "../../../custom/InputTitle";
-import Button from "../../../custom/Custombutton";
-import StartDate from "../../../custom/datepicker/StartDate";
-import EndDate from "../../../custom/datepicker/EndDate";
-import AddExpenseItem from "../../../form/Finance/AddExpensesItems";
-import MultipleFile from "../../../form/custom/CustomMultipleFiles";
-import { useUpdateWorkPermitStatus } from "../../../../hooks/legalprocess/workPermit.hook";
+import InputTitle from "../../../../components/custom/InputTitle";
+import Button from "../../../../components/custom/Custombutton";
+import CustomSelect from "../../../../components/form/custom/CustomSelect";
+import CustomTextArea from "../../../../components/form/custom/CustomtextArea";
+import StartDate from "../../../../components/custom/datepicker/StartDate";
+import { useGetAllStaff } from "../../../../hooks/staff.hooks";
+import { useGetAllEmployee } from "../../../../hooks/employee.hook";
+import { priorityOptions } from "../../../../constants/option";
+import { useAddworkPermitProcess } from "../../../../hooks/legalprocess/workPermit.hook";
 
 export interface Props {
   role: string;
   permission: string;
 }
 
-interface WorkPermitStatusChangeModalProps {
+interface AddWorkPermitModalProps {
   visible: boolean;
   isPending?: boolean;
   onClose: () => void;
   setVisible: React.Dispatch<React.SetStateAction<boolean>>;
   title: string;
-  id: string;
+  id?: string;
 }
 
-const WorkPermitStatusChangeModal: React.FC<WorkPermitStatusChangeModalProps> = ({
+const AddWorkPermitModal: React.FC<AddWorkPermitModalProps> = ({
   visible,
   isPending,
   onClose,
   setVisible,
   title,
-  id,
 }) => {
   const modalContent = useRef<HTMLDivElement>(null);
-  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
-  const [expenses, setExpenses] = useState<
-    { description: string; category: string; amount: number }[]
-  >([]);
 
   const methods = useForm();
 
   useClickOutside(modalContent, visible, setVisible);
 
-  const { mutateAsync: updateStatus } = useUpdateWorkPermitStatus();
+  const { mutateAsync: AddWorkPermitProcess } = useAddworkPermitProcess();
+
+  const { data: allStaffs } = useGetAllStaff({
+    limit: 100,
+    page: 1,
+  });
+  const { data: allEmployees } = useGetAllEmployee({
+    limit: 100,
+    page: 1,
+  });
+  const storeStaffs: any = [];
+  allStaffs &&
+    allStaffs?.staffs?.results?.map((item: any) => {
+      const formatTourType = { label: item.name, value: item._id };
+      storeStaffs.push(formatTourType);
+    });
+
+  const storeEmployees: any = [];
+  allEmployees &&
+    allEmployees?.employees?.results?.map((item: any) => {
+      const formatTourType = { label: item.name, value: item._id };
+      storeEmployees.push(formatTourType);
+    });
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
-      const formData = new FormData();
-      formData.append("issueDate", data.start_date);
-      formData.append("expiryDate", data.end_date);
-      selectedFiles.forEach((file) => {
-        formData.append("documents", file);
-      });
-      const expensesData = expenses.map((exp) =>({
-        title: exp.category,
-        description: exp.description,
-        amount: exp.amount
-      }))
-
-      expensesData.forEach((expense: any) => {
-        formData.append("expenses", JSON.stringify(expense));
-      });
-
-      const response = await updateStatus({ id: id, body: formData });
+      const resData = {
+        appliedDate: data.start_date,
+        appliedFor: data.appliedfor,
+        appliedBy: data.appliedby,
+        priority: data.priority,
+        notes: data.notes,
+      };
+      const response = await AddWorkPermitProcess(resData);
       showSuccessMessage(getValue(response, "message"));
       setVisible(false);
       methods.reset();
@@ -127,28 +137,36 @@ const WorkPermitStatusChangeModal: React.FC<WorkPermitStatusChangeModalProps> = 
               <form onSubmit={methods.handleSubmit(onSubmit)}>
                 <div className="w-full flex flex-col gap-5 px-12 py-7 ">
                   <div className="w-full">
-                    <InputTitle title="Entry Date" />
+                    <InputTitle title="Applied Date" />
                     <StartDate />
                   </div>
-
                   <div className="w-full">
-                    <InputTitle title="Expiry Date" />
-                    <EndDate />
-                  </div>
-
-                  <div className="w-full">
-                    <InputTitle title="Expenses List" />
-                    <AddExpenseItem
-                      expenses={expenses}
-                      setExpenses={setExpenses}
+                    <InputTitle title="Applied For" />
+                    <CustomSelect
+                      options={storeEmployees || []}
+                      name="appliedfor"
+                      placeHolder="Select Employee"
                     />
                   </div>
                   <div className="w-full">
-                    <InputTitle title="files" />
-                    <MultipleFile
-                      selectedFiles={selectedFiles}
-                      setSelectedFiles={setSelectedFiles}
+                    <InputTitle title="Applied By" />
+                    <CustomSelect
+                      options={storeStaffs || []}
+                      name="appliedby"
+                      placeHolder="Select Staff"
                     />
+                  </div>
+                  <div className="w-full">
+                    <InputTitle title="Priority" />
+                    <CustomSelect
+                      options={priorityOptions || []}
+                      name="priority"
+                      placeHolder="Select JobType"
+                    />
+                  </div>
+                  <div className="w-full">
+                    <InputTitle title="Notes" />
+                    <CustomTextArea name="notes" placeHolder="Notes " />
                   </div>
                 </div>
 
@@ -168,4 +186,4 @@ const WorkPermitStatusChangeModal: React.FC<WorkPermitStatusChangeModalProps> = 
   );
 };
 
-export default WorkPermitStatusChangeModal;
+export default AddWorkPermitModal;

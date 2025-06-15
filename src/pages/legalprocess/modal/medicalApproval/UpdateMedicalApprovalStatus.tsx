@@ -1,5 +1,5 @@
 import { IoCloseSharp } from "react-icons/io5";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import {
   FieldValues,
@@ -11,78 +11,63 @@ import { useClickOutside } from "../../../../hooks/useClickOutside";
 import { getValue } from "../../../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../../../utils/toast";
 import Transition from "../../../../lib/Transition";
-import InputTitle from "../../../custom/InputTitle";
-import Button from "../../../custom/Custombutton";
-import CustomSelect from "../../../form/custom/CustomSelect";
-import CustomTextArea from "../../../form/custom/CustomtextArea";
-import { useGetAllStaff } from "../../../../hooks/staff.hooks";
-import { useGetAllEmployee } from "../../../../hooks/employee.hook";
-import { priorityOptions } from "../../../../constants/option";
 
-import StartDate from "../../../custom/datepicker/StartDate";
-import { useAddMedicalInsurance } from "../../../../hooks/legalprocess/medicalInsurance.hook";
+import { useUpdateMedicalApprovalStatus } from "../../../../hooks/legalprocess/medicalApproval.hook";
+import InputTitle from "@/components/custom/InputTitle";
+import StartDate from "@/components/custom/datepicker/StartDate";
+import EndDate from "@/components/custom/datepicker/EndDate";
+import AddExpenseItem from "@/components/form/Finance/AddExpensesItems";
+import MultipleFile from "@/components/form/custom/CustomMultipleFiles";
+import Button from "@/components/custom/Custombutton";
 
 export interface Props {
   role: string;
   permission: string;
 }
 
-interface MedicalInsuranceProps {
+interface MedicalApprovalStatusChangeModalProps {
   visible: boolean;
   isPending?: boolean;
   onClose: () => void;
   setVisible: React.Dispatch<React.SetStateAction<boolean>>;
   title: string;
-  id?: string;
+  id: string;
 }
 
-const AddMedicalInsuranceModal: React.FC<MedicalInsuranceProps> = ({
-  visible,
-  isPending,
-  onClose,
-  setVisible,
-  title,
-}) => {
+const MedicalApprovalStatusChangeModal: React.FC<
+  MedicalApprovalStatusChangeModalProps
+> = ({ visible, isPending, onClose, setVisible, title, id }) => {
   const modalContent = useRef<HTMLDivElement>(null);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [expenses, setExpenses] = useState<
+    { description: string; category: string; amount: number }[]
+  >([]);
 
   const methods = useForm();
 
   useClickOutside(modalContent, visible, setVisible);
 
-  const { mutateAsync: AddMedicalInsurance } = useAddMedicalInsurance();
-
-  const { data: allStaffs } = useGetAllStaff({
-    limit: 100,
-    page: 1,
-  });
-  const { data: allEmployees } = useGetAllEmployee({
-    limit: 100,
-    page: 1,
-  });
-  const storeStaffs: any = [];
-  allStaffs &&
-    allStaffs?.staffs?.results?.map((item: any) => {
-      const formatTourType = { label: item.name, value: item._id };
-      storeStaffs.push(formatTourType);
-    });
-
-  const storeEmployees: any = [];
-  allEmployees &&
-    allEmployees?.employees?.results?.map((item: any) => {
-      const formatTourType = { label: item.name, value: item._id };
-      storeEmployees.push(formatTourType);
-    });
+  const { mutateAsync: updateStatus } = useUpdateMedicalApprovalStatus();
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
-      const resData = {
-        appliedDate: data.start_date,
-        appliedFor: data.appliedfor,
-        appliedBy: data.appliedby,
-        priority: data.priority,
-        notes: data.notes,
-      };
-      const response = await AddMedicalInsurance(resData);
+      const formData = new FormData();
+      formData.append("issueDate", data.start_date);
+      formData.append("expiryDate", data.end_date);
+      selectedFiles.forEach((file) => {
+        formData.append("documents", file);
+      });
+      const expensesData = expenses.map((exp) => ({
+        title: exp.category,
+        description: exp.description,
+        amount: exp.amount,
+      }));
+
+      expensesData.forEach((expense: any) => {
+        formData.append("expenses", JSON.stringify(expense));
+      });
+
+      const response = await updateStatus({ id: id, body: formData });
       showSuccessMessage(getValue(response, "message"));
       setVisible(false);
       methods.reset();
@@ -138,36 +123,28 @@ const AddMedicalInsuranceModal: React.FC<MedicalInsuranceProps> = ({
               <form onSubmit={methods.handleSubmit(onSubmit)}>
                 <div className="w-full flex flex-col gap-5 px-12 py-7 ">
                   <div className="w-full">
-                    <InputTitle title="Applied Date" />
-                    <StartDate/>
+                    <InputTitle title="Entry Date" />
+                    <StartDate />
                   </div>
+
                   <div className="w-full">
-                    <InputTitle title="Applied For" />
-                    <CustomSelect
-                      options={storeEmployees || []}
-                      name="appliedfor"
-                      placeHolder="Select Employee"
+                    <InputTitle title="Expiry Date" />
+                    <EndDate />
+                  </div>
+
+                  <div className="w-full">
+                    <InputTitle title="Expenses List" />
+                    <AddExpenseItem
+                      expenses={expenses}
+                      setExpenses={setExpenses}
                     />
                   </div>
                   <div className="w-full">
-                    <InputTitle title="Applied By" />
-                    <CustomSelect
-                      options={storeStaffs || []}
-                      name="appliedby"
-                      placeHolder="Select Staff"
+                    <InputTitle title="files" />
+                    <MultipleFile
+                      selectedFiles={selectedFiles}
+                      setSelectedFiles={setSelectedFiles}
                     />
-                  </div>
-                  <div className="w-full">
-                    <InputTitle title="Priority" />
-                    <CustomSelect
-                      options={priorityOptions || []}
-                      name="priority"
-                      placeHolder="Select JobType"
-                    />
-                  </div>
-                  <div className="w-full">
-                    <InputTitle title="Notes" />
-                    <CustomTextArea name="notes" placeHolder="Notes " />
                   </div>
                 </div>
 
@@ -187,4 +164,4 @@ const AddMedicalInsuranceModal: React.FC<MedicalInsuranceProps> = ({
   );
 };
 
-export default AddMedicalInsuranceModal;
+export default MedicalApprovalStatusChangeModal;

@@ -95,12 +95,37 @@ const CustomReactSelect = React.forwardRef<
     };
 
     const defaultStyles: StylesConfig<Option, false, GroupBase<Option>> = {
-      menuPortal: (base) => ({ ...base, zIndex: 9999 }),
       control: (provided) => ({
         ...provided,
+        minHeight: "32px",
+        height: "32px",
         pointerEvents: "auto",
       }),
-      ...styles,
+      placeholder: (base) => ({
+        ...base,
+        fontSize: "12px",
+      }),
+      valueContainer: (base) => ({
+        ...base,
+        height: "32px",
+        padding: "0 12px 12px 12px",
+        marginBottom: "10px",
+        fontSize: "14px",
+      }),
+      dropdownIndicator: (base, state) => ({
+        ...base,
+        marginTop: "-12px",
+        transform: state.selectProps.menuIsOpen
+          ? "rotate(180deg)"
+          : "rotate(0deg)", // rotate when open
+        transition: "transform 0.2s ease",
+        height: "32px",
+      }),
+      option: (base) => ({
+        ...base,
+        fontSize: "14px",
+        padding: "10px",
+      }),
     };
 
     return (
@@ -116,8 +141,8 @@ const CustomReactSelect = React.forwardRef<
             placeholder={placeholder}
             className={className}
             classNamePrefix={classNamePrefix}
+            components={{ IndicatorSeparator: null }}
             isClearable
-            menuPortalTarget={menuPortalTarget}
             styles={defaultStyles}
             onMenuOpen={handleMenuOpen}
             {...props}

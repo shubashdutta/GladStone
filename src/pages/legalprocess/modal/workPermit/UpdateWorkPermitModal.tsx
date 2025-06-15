@@ -6,28 +6,28 @@ import { useClickOutside } from "../../../../hooks/useClickOutside";
 import { getValue } from "../../../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../../../utils/toast";
 import Transition from "../../../../lib/Transition";
-import InputTitle from "../../../custom/InputTitle";
-import Button from "../../../custom/Custombutton";
+import InputTitle from "../../../../components/custom/InputTitle";
+import Button from "../../../../components/custom/Custombutton";
 
-import CustomSelect from "../../../custom/CustomInputSelect";
+import CustomSelect from "../../../../components/custom/CustomInputSelect";
 
 import { useGetAllStaff } from "../../../../hooks/staff.hooks";
 import { useGetAllEmployee } from "../../../../hooks/employee.hook";
 import { priorityOptions } from "../../../../constants/option";
-import CustomTextArea from "../../../form/custom/CustomtextArea";
+import CustomTextArea from "../../../../components/form/custom/CustomtextArea";
 
-import StartDate from "../../../custom/datepicker/StartDate";
+import StartDate from "../../../../components/custom/datepicker/StartDate";
 import {
-  useGetSingleMedicalApprovalDetails,
-  useUpdateMedicalApprovalDetails,
-} from "../../../../hooks/legalprocess/medicalApproval.hook";
+  useGetSingleworkPermitProcessDetails,
+  useUpdateworkPermitProcessDetails,
+} from "../../../../hooks/legalprocess/workPermit.hook";
 
 export interface Props {
   role: string;
   permission: string;
 }
 
-interface UpdateMedicalApprovalProps {
+interface UpdateWorkPermitModalProps {
   visible: boolean;
   isPending?: boolean;
   onClose: () => void;
@@ -37,7 +37,7 @@ interface UpdateMedicalApprovalProps {
   methods: any;
 }
 
-const UpdateMedicalApprovalModal: React.FC<UpdateMedicalApprovalProps> = ({
+const UpdateWorkPermitModal: React.FC<UpdateWorkPermitModalProps> = ({
   visible,
   isPending,
   onClose,
@@ -73,9 +73,9 @@ const UpdateMedicalApprovalModal: React.FC<UpdateMedicalApprovalProps> = ({
 
   useClickOutside(modalContent, visible, setVisible);
 
-  const { mutateAsync: updateMedicalApproval } =
-    useUpdateMedicalApprovalDetails();
-  const { data: details } = useGetSingleMedicalApprovalDetails(id!);
+  const { mutateAsync: updateWorkPermitProcess } =
+    useUpdateworkPermitProcessDetails();
+  const { data: details } = useGetSingleworkPermitProcessDetails(id!);
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
@@ -86,7 +86,7 @@ const UpdateMedicalApprovalModal: React.FC<UpdateMedicalApprovalProps> = ({
         priority: data.priority,
         notes: data.notes,
       };
-      const response = await updateMedicalApproval({ body: resData, id: id });
+      const response = await updateWorkPermitProcess({ body: resData, id: id });
       showSuccessMessage(getValue(response, "message"));
       setVisible(false);
       methods.reset();
@@ -204,4 +204,4 @@ const UpdateMedicalApprovalModal: React.FC<UpdateMedicalApprovalProps> = ({
   );
 };
 
-export default UpdateMedicalApprovalModal;
+export default UpdateWorkPermitModal;

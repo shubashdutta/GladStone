@@ -2,14 +2,14 @@ import { IoCloseSharp } from "react-icons/io5";
 
 import { FormProvider } from "react-hook-form";
 import Transition from "../../../../lib/Transition";
-import InputTitle from "../../../custom/InputTitle";
-import Button from "../../../custom/Custombutton";
-import CustomSelect from "../../../form/custom/CustomSelect";
-import CustomTextArea from "../../../form/custom/CustomtextArea";
+import InputTitle from "../../../../components/custom/InputTitle";
+import Button from "../../../../components/custom/Custombutton";
+import CustomSelect from "../../../../components/form/custom/CustomSelect";
+import CustomTextArea from "../../../../components/form/custom/CustomtextArea";
 import { priorityOptions } from "../../../../constants/option";
-import StartDate from "../../../custom/datepicker/StartDate";
+import StartDate from "../../../../components/custom/datepicker/StartDate";
 import CustomReactSelect from "@/components/custom/CustomReactSelect";
-import { useAddVisaModal } from "../hooks/useAddVisaModal";
+import { useAddVisaModal } from "../../hooks/useAddVisaModal";
 
 export interface Props {
   role: string;

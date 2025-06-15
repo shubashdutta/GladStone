@@ -13,11 +13,11 @@ import {
   useDeleteworkPermitProcess,
   useGetAllworkPermitProcess,
 } from "../../hooks/legalprocess/workPermit.hook";
-import AddWorkPermitModal from "../../components/modal/legalprocess/workPermit/AddWorkPermitModal";
+import AddWorkPermitModal from "./modal/workPermit/AddWorkPermitModal";
 import { useNavigate } from "react-router-dom";
-import UpdateWorkPermitModal from "../../components/modal/legalprocess/workPermit/UpdateWorkPermitModal";
+import UpdateWorkPermitModal from "./modal/workPermit/UpdateWorkPermitModal";
 import PATH from "../../constants/path";
-import WorkPermitStatusChangeModal from "../../components/modal/legalprocess/workPermit/UpdateWorkPermitStatus";
+import WorkPermitStatusChangeModal from "./modal/workPermit/UpdateWorkPermitStatus";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
