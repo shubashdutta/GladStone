@@ -3,6 +3,7 @@ import { useGetAllCompany } from "@/hooks/company.hook";
 import { useAuthContext } from "@/hooks/contextConsumer.hook";
 import { useGetAllWorkstationWithClient } from "@/hooks/workstation.hook";
 import { ICompaniesResult } from "@/interface/company/company.interface";
+import { useState } from "react";
 
 export const usePayrollChartFilter = () => {
   const {
@@ -17,7 +18,11 @@ export const usePayrollChartFilter = () => {
     toDate,
     setToDate,
   } = useAuthContext();
-
+  const [isOpen, setIsOpen] = useState(false);
+  const handleModalOpen = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    setIsOpen(true);
+  };
   const { data: allClient } = useGetAllClient({
     limit: 100,
     page: 1,
@@ -67,5 +72,8 @@ export const usePayrollChartFilter = () => {
     setFormDate,
     toDate,
     setToDate,
+    handleModalOpen,
+    isOpen,
+    setIsOpen,
   };
 };

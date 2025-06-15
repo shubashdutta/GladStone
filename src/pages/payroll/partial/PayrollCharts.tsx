@@ -11,7 +11,6 @@ import { IPayrollStatsPayrollsStats } from "../interface/payrollstats.interface"
 import { usePayrollChartFilter } from "../hook/usePayrollChartFilter";
 import AttendanceDurationModal from "@/pages/attendence/modal/AttendanceDurationModal";
 import Button from "@/components/custom/Custombutton";
-import { useState } from "react";
 
 const COLORS = ["#7134BE", "#00ce97"];
 
@@ -30,12 +29,11 @@ const PayrollChart: React.FC<IPayrollChartProps> = ({ data }) => {
     setGlobalClient,
     setGlobalWorkstation,
     setGlobalCompany,
+    handleModalOpen,
+    isOpen,
+    setIsOpen,
   } = usePayrollChartFilter();
-  const [isOpen, setIsOpen] = useState(false);
-  const handleModalOpen = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
-    setIsOpen(true);
-  };
+
   const pieData = [
     { name: "WPS Payments", value: parseInt(data?.wps?.percentage) || 0 },
     { name: "Cash Payments", value: parseInt(data?.cash?.percentage) || 0 },
