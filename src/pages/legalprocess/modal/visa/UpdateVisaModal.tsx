@@ -2,7 +2,6 @@ import { IoCloseSharp } from "react-icons/io5";
 import { useCallback, useMemo, useRef, useState } from "react";
 
 import { FieldValues, FormProvider, SubmitHandler } from "react-hook-form";
-import { useClickOutside } from "../../../../hooks/useClickOutside";
 import { getValue } from "../../../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../../../utils/toast";
 import Transition from "../../../../lib/Transition";
@@ -89,8 +88,6 @@ const UpdateVisaModal: React.FC<UpdateVisaModalProps> = ({
     });
 
   const modalContent = useRef<HTMLDivElement>(null);
-
-  useClickOutside(modalContent, visible, setVisible);
 
   const { mutateAsync: updateVisaProcess } = useUpdateVisaProcessDetails();
   const { data: details } = useGetSingleVisaProcessDetails(id!);

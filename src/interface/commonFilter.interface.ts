@@ -24,3 +24,20 @@ export interface CommonFilterProps {
   showDuration?: boolean;
   showCompany?: boolean;
 }
+
+export interface ICompany {
+  id: string;
+  name: string;
+}
+
+export interface IClient {
+  id: string;
+  name: string;
+  companyId?: string;
+}
+
+export interface IWorkstation {
+  id: string;
+  name: string;
+  clientId: string;
+}

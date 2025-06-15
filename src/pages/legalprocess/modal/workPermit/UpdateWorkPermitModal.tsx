@@ -52,7 +52,7 @@ const UpdateWorkPermitModal: React.FC<UpdateWorkPermitModalProps> = ({
     page: 1,
   });
   const { data: allEmployees } = useGetAllEmployee({
-    limit: 100,
+    limit: 1000,
     page: 1,
   });
   const storeStaffs: any = [];

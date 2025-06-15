@@ -226,6 +226,11 @@ export const SIDE_BAR_ITEMS = [
         link: PATH.approvedRejectedSalaryRequest,
         permissions: [PERMISSION.MANAGE_PAYROLL, PERMISSION.VIEW_PAYROLL],
       },
+      {
+        title: "Payroll Report",
+        link: PATH.payrollStats,
+        permissions: [PERMISSION.MANAGE_PAYROLL, PERMISSION.VIEW_PAYROLL],
+      },
     ],
     link: PATH.payroll,
     permissions: [PERMISSION.MANAGE_PAYROLL, PERMISSION.VIEW_PAYROLL],
