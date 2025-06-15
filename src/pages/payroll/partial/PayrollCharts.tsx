@@ -37,8 +37,8 @@ const PayrollChart: React.FC<IPayrollChartProps> = ({ data }) => {
     setIsOpen(true);
   };
   const pieData = [
-    { name: "WPS Payments", value: parseInt(data?.wps?.percentage) },
-    { name: "Cash Payments", value: parseInt(data?.cash?.percentage) },
+    { name: "WPS Payments", value: parseInt(data?.wps?.percentage) || 0 },
+    { name: "Cash Payments", value: parseInt(data?.cash?.percentage) || 0 },
   ];
 
   return (
@@ -76,11 +76,18 @@ const PayrollChart: React.FC<IPayrollChartProps> = ({ data }) => {
 
       {/* Dropdown Filters Card */}
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>Filter by Client, Company & Workstation</CardTitle>
+
+          <Button
+            title="Duration"
+            onClick={(e) => handleModalOpen(e)}
+            type="button"
+            styles="bg-primary text-white px-3 !py-1 rounded-xl flex items-center gap-2 text-sm h-10"
+          />
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 gap-6 py-2">
+          <div className="flex flex-col gap-6 py-2">
             {/* Company Select */}
             <div>
               <label className="block text-sm font-medium mb-1">Company</label>
@@ -150,15 +157,6 @@ const PayrollChart: React.FC<IPayrollChartProps> = ({ data }) => {
                   )}
                 </SelectContent>
               </Select>
-            </div>
-            <div className="w-full">
-              <p className="block text-sm font-medium mb-1"> Select Duration</p>
-              <Button
-                title="Duration"
-                onClick={(e) => handleModalOpen(e)}
-                type="button"
-                styles="bg-primary text-white px-3 py-1 rounded-xl flex items-center gap-2 text-sm h-10"
-              />
             </div>
           </div>
         </CardContent>
