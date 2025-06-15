@@ -11,12 +11,12 @@ import { useClickOutside } from "../../../../hooks/useClickOutside";
 import { getValue } from "../../../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../../../utils/toast";
 import Transition from "../../../../lib/Transition";
-import InputTitle from "../../../custom/InputTitle";
-import Button from "../../../custom/Custombutton";
-import StartDate from "../../../custom/datepicker/StartDate";
-import EndDate from "../../../custom/datepicker/EndDate";
-import AddExpenseItem from "../../../form/Finance/AddExpensesItems";
-import MultipleFile from "../../../form/custom/CustomMultipleFiles";
+import InputTitle from "../../../../components/custom/InputTitle";
+import Button from "../../../../components/custom/Custombutton";
+import StartDate from "../../../../components/custom/datepicker/StartDate";
+import EndDate from "../../../../components/custom/datepicker/EndDate";
+import AddExpenseItem from "../../../../components/form/Finance/AddExpensesItems";
+import MultipleFile from "../../../../components/form/custom/CustomMultipleFiles";
 import { useUpdateMedicalInsuranceStatus } from "../../../../hooks/legalprocess/medicalInsurance.hook";
 
 export interface Props {
@@ -56,16 +56,15 @@ const MedicalInsuranceStatusChangeModal: React.FC<
       selectedFiles.forEach((file) => {
         formData.append("documents", file);
       });
-      const expensesData = expenses.map((exp) =>({
+      const expensesData = expenses.map((exp) => ({
         title: exp.category,
         description: exp.description,
-        amount: exp.amount
-      }))
+        amount: exp.amount,
+      }));
 
       expensesData.forEach((expense: any) => {
         formData.append("expenses", JSON.stringify(expense));
       });
-
 
       const response = await updateStatus({ id: id, body: formData });
       showSuccessMessage(getValue(response, "message"));

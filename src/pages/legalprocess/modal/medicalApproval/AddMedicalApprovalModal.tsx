@@ -1,57 +1,62 @@
 import { IoCloseSharp } from "react-icons/io5";
 import { useRef } from "react";
 
-import { FieldValues, FormProvider, SubmitHandler } from "react-hook-form";
+import {
+  FieldValues,
+  FormProvider,
+  SubmitHandler,
+  useForm,
+} from "react-hook-form";
 import { useClickOutside } from "../../../../hooks/useClickOutside";
 import { getValue } from "../../../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../../../utils/toast";
 import Transition from "../../../../lib/Transition";
-import InputTitle from "../../../custom/InputTitle";
-import Button from "../../../custom/Custombutton";
-
-import CustomSelect from "../../../custom/CustomInputSelect";
 
 import { useGetAllStaff } from "../../../../hooks/staff.hooks";
 import { useGetAllEmployee } from "../../../../hooks/employee.hook";
 import { priorityOptions } from "../../../../constants/option";
-import CustomTextArea from "../../../form/custom/CustomtextArea";
-import {
-  useGetSingleVisaProcessDetails,
-  useUpdateVisaProcessDetails,
-} from "../../../../hooks/legalprocess/visaProcess.hook";
-import StartDate from "../../../custom/datepicker/StartDate";
+import { useAddMedicalApproval } from "../../../../hooks/legalprocess/medicalApproval.hook";
+import StartDate from "@/components/custom/datepicker/StartDate";
+import InputTitle from "@/components/custom/InputTitle";
+import CustomSelect from "@/components/custom/CustomInputSelect";
+import CustomTextArea from "@/components/form/custom/CustomtextArea";
+import Button from "@/components/custom/Custombutton";
 
 export interface Props {
   role: string;
   permission: string;
 }
 
-interface UpdateVisaModalProps {
+interface MedicalApprovalProps {
   visible: boolean;
   isPending?: boolean;
   onClose: () => void;
   setVisible: React.Dispatch<React.SetStateAction<boolean>>;
   title: string;
-  id: string;
-  methods: any;
+  id?: string;
 }
 
-const UpdateVisaModal: React.FC<UpdateVisaModalProps> = ({
+const AddMedicalApprovalModal: React.FC<MedicalApprovalProps> = ({
   visible,
   isPending,
   onClose,
   setVisible,
   title,
-  id,
-  methods,
 }) => {
-  /* Initial Options */
+  const modalContent = useRef<HTMLDivElement>(null);
+
+  const methods = useForm();
+
+  useClickOutside(modalContent, visible, setVisible);
+
+  const { mutateAsync: AddMedicalApproval } = useAddMedicalApproval();
+
   const { data: allStaffs } = useGetAllStaff({
     limit: 100,
     page: 1,
   });
   const { data: allEmployees } = useGetAllEmployee({
-    limit: 100,
+    limit: 1000,
     page: 1,
   });
   const storeStaffs: any = [];
@@ -68,13 +73,6 @@ const UpdateVisaModal: React.FC<UpdateVisaModalProps> = ({
       storeEmployees.push(formatTourType);
     });
 
-  const modalContent = useRef<HTMLDivElement>(null);
-
-  useClickOutside(modalContent, visible, setVisible);
-
-  const { mutateAsync: updateVisaProcess } = useUpdateVisaProcessDetails();
-  const { data: details } = useGetSingleVisaProcessDetails(id!);
-
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const resData = {
@@ -84,7 +82,7 @@ const UpdateVisaModal: React.FC<UpdateVisaModalProps> = ({
         priority: data.priority,
         notes: data.notes,
       };
-      const response = await updateVisaProcess({ body: resData, id: id });
+      const response = await AddMedicalApproval(resData);
       showSuccessMessage(getValue(response, "message"));
       setVisible(false);
       methods.reset();
@@ -138,58 +136,45 @@ const UpdateVisaModal: React.FC<UpdateVisaModalProps> = ({
             </div>
             <FormProvider {...methods}>
               <form onSubmit={methods.handleSubmit(onSubmit)}>
-                <div className="w-full flex flex-col gap-5 p-6">
-                  <div className="flex flex-col gap-5">
-                    <div className="flex flex-col  gap-5">
-                      <div className="w-full">
-                        <InputTitle title="Applied Date" />
-                        <StartDate
-                          defaultValue={getValue(details, "appliedDate")}
-                        />
-                      </div>
-                      <div className="w-full">
-                        <InputTitle title="Applied For" />
-                        <CustomSelect
-                          options={storeEmployees || []}
-                          name="appliedfor"
-                          placeHolder="Select Employee"
-                          defaultValue={getValue(details, "employee._id")}
-                        />
-                      </div>
-                      <div className="w-full">
-                        <InputTitle title="Applied By" />
-                        <CustomSelect
-                          options={storeStaffs || []}
-                          name="appliedby"
-                          placeHolder="Select Staff"
-                          defaultValue={getValue(details, "appliedBy._id")}
-                        />
-                      </div>
-                      <div className="w-full">
-                        <InputTitle title="Priority" />
-                        <CustomSelect
-                          options={priorityOptions || []}
-                          name="priority"
-                          placeHolder="Select JobType"
-                          defaultValue={getValue(details, "priority")}
-                        />
-                      </div>
-                      <div className="w-full">
-                        <InputTitle title="Notes" />
-                        <CustomTextArea
-                          name="notes"
-                          placeHolder="Notes "
-                          defaultValue={getValue(details, "notes")}
-                        />
-                      </div>
-                    </div>
+                <div className="w-full flex flex-col gap-5 px-12 py-7 ">
+                  <div className="w-full">
+                    <InputTitle title="Applied Date" />
+                    <StartDate />
+                  </div>
+                  <div className="w-full">
+                    <InputTitle title="Applied For" />
+                    <CustomSelect
+                      options={storeEmployees || []}
+                      name="appliedfor"
+                      placeHolder="Select Employee"
+                    />
+                  </div>
+                  <div className="w-full">
+                    <InputTitle title="Applied By" />
+                    <CustomSelect
+                      options={storeStaffs || []}
+                      name="appliedby"
+                      placeHolder="Select Staff"
+                    />
+                  </div>
+                  <div className="w-full">
+                    <InputTitle title="Priority" />
+                    <CustomSelect
+                      options={priorityOptions || []}
+                      name="priority"
+                      placeHolder="Select JobType"
+                    />
+                  </div>
+                  <div className="w-full">
+                    <InputTitle title="Notes" />
+                    <CustomTextArea name="notes" placeHolder="Notes " />
                   </div>
                 </div>
 
-                <div className="items-center p-6 border-t border-gray-200 rounded-b ">
+                <div className="items-center px-12 pb-6">
                   <Button
                     title={title}
-                    styles="bg-indigo-500 hover:bg-indigo-600 w-full text-white"
+                    styles="w-fit bg-primary text-base text-white px-8 py-2 rounded-xl"
                     disabled={isPending}
                   />
                 </div>
@@ -202,4 +187,4 @@ const UpdateVisaModal: React.FC<UpdateVisaModalProps> = ({
   );
 };
 
-export default UpdateVisaModal;
+export default AddMedicalApprovalModal;

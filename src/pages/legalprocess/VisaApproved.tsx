@@ -8,13 +8,13 @@ import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 import { useForm } from "react-hook-form";
 import { debounceApi } from "../../utils/debounce";
 import Pagination from "../../components/pagination/CustomPagination";
-import AddVisaModal from "../../components/modal/legalprocess/visa/AddVisaModal";
+import AddVisaModal from "./modal/visa/AddVisaModal";
 import {
   useDeleteVisaProcess,
   useGetAllVisaProcess,
 } from "../../hooks/legalprocess/visaProcess.hook";
-import VisaStatusChangeModal from "../../components/modal/legalprocess/visa/VisaStatusChangeModal";
-import UpdateVisaModal from "../../components/modal/legalprocess/visa/UpdateVisaModal";
+import VisaStatusChangeModal from "./modal/visa/VisaStatusChangeModal";
+import UpdateVisaModal from "./modal/visa/UpdateVisaModal";
 import { useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
 import { PERMISSION } from "../../config/permissions.config";
