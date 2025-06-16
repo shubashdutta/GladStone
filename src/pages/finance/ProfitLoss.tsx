@@ -28,6 +28,7 @@ const ProfitLoss = () => {
     { name: "Profit/Loss", path: `${PATH.profitloss}` },
     { name: "VAT", path: `${PATH.vat}` },
   ];
+  console.log(allProfitLossData, "allProfitLossData");
   return (
     <>
       <CustomPaginationTab pages={pages} />

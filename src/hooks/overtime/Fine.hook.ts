@@ -16,7 +16,7 @@ export const useGetAllFine = ({
   filter = null as Record<string, any> | null,
 }) =>
   useQuery({
-    queryKey: [FINE_QUERY.fine, limit, page, refetchData],
+    queryKey: [FINE_QUERY.fine, limit, page, refetchData, searchQuery],
     queryFn: () => {
       const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
       return get({

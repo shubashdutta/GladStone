@@ -1,12 +1,12 @@
 import { usePayrollStats } from "../hook/usePayrollStats";
 import PayrollChart from "./PayrollCharts";
 import StatsCard from "./StatsCard";
+import Heading from "../../../components/table/Heading";
 
 import { DollarSign, CreditCard, Users } from "lucide-react";
 
 const PayrollStats = () => {
   const { payrollStatsData } = usePayrollStats();
-  console.log(payrollStatsData);
   const statsData = [
     {
       title: "Total Monthly Payroll",
@@ -35,22 +35,27 @@ const PayrollStats = () => {
   ];
 
   return (
-    <div className="px-8 py-6 space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {statsData.map((stat, index) => (
-          <StatsCard
-            key={index}
-            title={stat.title}
-            value={stat.value}
-            subtitle={stat.subtitle}
-            icon={stat.icon}
-          />
-        ))}
-      </div>
+    <>
+      <div className="px-8 py-6 space-y-8">
+        <Heading
+          heading={`Payroll Stats for ${payrollStatsData?.monthLabel}`}
+        />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {statsData.map((stat, index) => (
+            <StatsCard
+              key={index}
+              title={stat.title}
+              value={stat.value}
+              subtitle={stat.subtitle}
+              icon={stat.icon}
+            />
+          ))}
+        </div>
 
-      {/* Charts Section */}
-      <PayrollChart data={payrollStatsData} />
-    </div>
+        {/* Charts Section */}
+        <PayrollChart data={payrollStatsData} />
+      </div>
+    </>
   );
 };
 
