@@ -4,6 +4,7 @@ interface Props {
   data: any;
 }
 const ProfitLossTable: React.FC<Props> = ({ data }) => {
+  console.log(data, "profit and lose");
   return (
     <>
       <div className="flex flex-col gap-10 ">

@@ -8,6 +8,7 @@ export interface IPayrollStatsPayrollsStats {
   totalPaidEmployees: number;
   wps: IPayrollStatsWps;
   cash: IPayrollStatsCash;
+  monthLabel: string;
 }
 
 export interface IPayrollStatsWps {

@@ -9,14 +9,14 @@ export const PAYROLLSTATS_QUERY = {
 };
 
 export const usePayrollStats = () => {
-  const { globalWorkstation, toDate, formDate } = useAuthContext();
+  const { globalWorkstation, toDate } = useAuthContext();
 
   const filter = {
     workStation: globalWorkstation,
-    toDate: toDate,
-    fromDate: formDate,
+    date: toDate
+      ? toDate.toLocaleDateString("en-CA") // "2025-04-30"
+      : null,
   };
-
   const {
     data: payrollStatsData,
     isLoading,

@@ -7,10 +7,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { IPayrollStatsPayrollsStats } from "../interface/payrollstats.interface";
 import { usePayrollChartFilter } from "../hook/usePayrollChartFilter";
-import AttendanceDurationModal from "@/pages/attendence/modal/AttendanceDurationModal";
-import Button from "@/components/custom/Custombutton";
+import { Calendar } from "@/components/ui/calendar";
+import { ChevronDownIcon } from "lucide-react";
 
 const COLORS = ["#7134BE", "#00ce97"];
 
@@ -29,9 +34,10 @@ const PayrollChart: React.FC<IPayrollChartProps> = ({ data }) => {
     setGlobalClient,
     setGlobalWorkstation,
     setGlobalCompany,
-    handleModalOpen,
     isOpen,
+    setToDate,
     setIsOpen,
+    toDate,
   } = usePayrollChartFilter();
 
   const pieData = [
@@ -76,17 +82,41 @@ const PayrollChart: React.FC<IPayrollChartProps> = ({ data }) => {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>Filter by Client, Company & Workstation</CardTitle>
-
-          <Button
-            title="Duration"
-            onClick={(e) => handleModalOpen(e)}
-            type="button"
-            styles="bg-primary text-white px-3 !py-1 rounded-xl flex items-center gap-2 text-sm h-10"
-          />
         </CardHeader>
         <CardContent>
           <div className="flex flex-col gap-6 py-2">
             {/* Company Select */}
+            <div>
+              <label className="block text-sm font-medium mb-1">
+                Select Month
+              </label>
+
+              <Popover open={isOpen} onOpenChange={setIsOpen}>
+                <PopoverTrigger asChild>
+                  <button
+                    type="button"
+                    className="w-full flex items-center justify-between rounded-md border border-gray-300 bg-white/10 px-3 py-2 text-sm text-gray-700 shadow-sm hover:bg-gray-100"
+                  >
+                    {toDate ? toDate.toLocaleDateString() : "Select date"}
+                    <ChevronDownIcon className="h-4 w-4 text-gray-500" />
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent
+                  className="w-auto overflow-hidden p-0"
+                  align="start"
+                >
+                  <Calendar
+                    mode="single"
+                    selected={toDate}
+                    captionLayout="dropdown"
+                    onSelect={(date) => {
+                      setToDate(date);
+                      setIsOpen(false);
+                    }}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
             <div>
               <label className="block text-sm font-medium mb-1">Company</label>
               <Select
@@ -159,11 +189,6 @@ const PayrollChart: React.FC<IPayrollChartProps> = ({ data }) => {
           </div>
         </CardContent>
       </Card>
-      <AttendanceDurationModal
-        onClose={() => setIsOpen(false)}
-        visible={isOpen}
-        setVisible={setIsOpen}
-      />
     </div>
   );
 };

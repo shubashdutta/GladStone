@@ -87,6 +87,6 @@ const PATH = {
   passwordBank: "/passwordBank",
   companyBranch: "/companyBranch",
   clientEmployee: "/clientEmployee",
-  payrollStats: "/payrollStats",
+  payrollStats: "/payroll-stats",
 };
 export default PATH;
