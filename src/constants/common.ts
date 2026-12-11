@@ -10,7 +10,7 @@ export const BASE_URL = ((env) => {
     case STAGING_ENV:
       return API_URL;
     default:
-      return API_URL || "https://admin.domehrms.com";
+      return API_URL || "http://13.200.149.212:3002/api";
   }
 })(import.meta.env.VITE_ENV);
 

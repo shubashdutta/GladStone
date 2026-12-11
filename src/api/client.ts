@@ -9,12 +9,12 @@ axios.interceptors.request.use(
   async (config) => {
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 axios.interceptors.response.use(
   (response: AxiosResponse) => response,
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 interface ApiRequestParams {
@@ -132,6 +132,24 @@ const put = async ({
     });
 };
 
+// const patch = async ({
+//   url,
+//   body,
+//   contentType = "application/json",
+// }: ApiRequestParams) => {
+//   const fullUrl = `${BASE_URL}/${url}`;
+//   const headers = {
+//     Accept: "application/json",
+//     "Content-Type": contentType,
+//   };
+//   return axios
+//     .patch(fullUrl, body, { headers, withCredentials: true })
+//     .then((response: AxiosResponse) => response.data)
+//     .catch((error) => {
+//       throw Error(parseApiError(error));
+//     });
+// };
+
 const patch = async ({
   url,
   body,
@@ -141,6 +159,7 @@ const patch = async ({
   const headers = {
     Accept: "application/json",
     "Content-Type": contentType,
+    Authorization: `{Bearer ${getToken()}`,
   };
   return axios
     .patch(fullUrl, body, { headers, withCredentials: true })
@@ -149,14 +168,12 @@ const patch = async ({
       throw Error(parseApiError(error));
     });
 };
-
 const getWithToken = async ({ url, params }: ApiRequestParams) => {
   const headers = {
     Accept: "application/json",
     "Content-Type": "application/json",
     Authorization: `Bearer ${getToken()}`,
   };
-
 
   const requestParams = {
     ...params,
