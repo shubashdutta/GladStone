@@ -141,6 +141,7 @@ const patch = async ({
   const headers = {
     Accept: "application/json",
     "Content-Type": contentType,
+    Authorization: `Bearer ${getToken()}`,
   };
   return axios
     .patch(fullUrl, body, { headers, withCredentials: true })

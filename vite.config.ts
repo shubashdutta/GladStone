@@ -10,4 +10,9 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    proxy: {
+      "^/+api": { target: "http://13.200.149.212:3002", changeOrigin: true },
+    },
+  },
 });
