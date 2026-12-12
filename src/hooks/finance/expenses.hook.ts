@@ -22,12 +22,41 @@ export const useGetAllExpenses = ({
       });
     },
   });
-
+export const useGetAllExpensesCategory = ({
+  page = 1,
+  limit = 10,
+  refetchData = false,
+  filter = null as Record<string, any> | null,
+}) =>
+  useQuery({
+    queryKey: [EXPENSES_QUERY.expense, limit, page, refetchData],
+    queryFn: () => {
+      const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
+      return get({
+        url: `api/v1/finance/expense-category/?page=${page}&limit=${limit}${filterQuery}`,
+      });
+    },
+  });
 export const useAddExpenses = () =>
   useMutation({
     mutationFn: (body: object) =>
       post({
         url: "api/v1/finance/expense",
+        body,
+        // contentType: "multipart/form-data",
+      }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [EXPENSES_QUERY.expense],
+      });
+      return response;
+    },
+  });
+export const useAddExpensesCategory = () =>
+  useMutation({
+    mutationFn: (body: object) =>
+      post({
+        url: "api/v1/finance/expense-category",
         body,
         // contentType: "multipart/form-data",
       }),
@@ -44,6 +73,21 @@ export const useUpdateExpensesDetails = () =>
     mutationFn: ({ body, id }: { body: object; id: string }) =>
       put({
         url: `api/v1/finance/expense/${id}`,
+        body,
+        // contentType: "multipart/form-data",
+      }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [EXPENSES_QUERY.expense],
+      });
+      return response;
+    },
+  });
+export const useUpdateExpensesCategoryDetails = () =>
+  useMutation({
+    mutationFn: ({ body, id }: { body: object; id: string }) =>
+      put({
+        url: `api/v1/finance/expense-category/${id}`,
         body,
         // contentType: "multipart/form-data",
       }),
@@ -72,6 +116,19 @@ export const useDeleteExpenses = () =>
     mutationFn: ({ id }: { id: string }) =>
       deleteApi({
         url: `api/v1/finance/expense/${id}`,
+      }),
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [EXPENSES_QUERY.expense],
+      });
+      return response;
+    },
+  });
+export const useDeleteExpensesCategory = () =>
+  useMutation({
+    mutationFn: ({ id }: { id: string }) =>
+      deleteApi({
+        url: `api/v1/finance/expense-category/${id}`,
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({

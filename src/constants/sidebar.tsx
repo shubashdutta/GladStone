@@ -134,10 +134,6 @@ export const SIDE_BAR_ITEMS = [
         title: "Branch",
         link: "/branches",
       },
-      {
-        title: "Category",
-        link: "/category",
-      },
     ],
   },
   {
@@ -199,6 +195,11 @@ export const SIDE_BAR_ITEMS = [
         permissions: [PERMISSION.MANAGE_FINANCE, PERMISSION.VIEW_FINANCE],
       },
       {
+        title: "Category",
+        link: PATH.category,
+        permissions: [PERMISSION.MANAGE_FINANCE, PERMISSION.VIEW_FINANCE],
+      },
+      {
         title: "Expenses",
         link: PATH.expenses,
         permissions: [PERMISSION.MANAGE_FINANCE, PERMISSION.VIEW_FINANCE],
@@ -218,6 +219,11 @@ export const SIDE_BAR_ITEMS = [
     permissions: [PERMISSION.MANAGE_FINANCE, PERMISSION.VIEW_FINANCE],
   },
   {
+    title: "settlement",
+    like: PATH.settlement,
+    // permissions: [PERMISSION.MANAGE_PAYROLL, PERMISSION.VIEW_PAYROLL],
+  },
+  {
     title: "Payroll",
     icon: <BsCashStack className="text-2xl text-[#dde5f6]" />,
     children: [
@@ -226,6 +232,7 @@ export const SIDE_BAR_ITEMS = [
         link: PATH.payroll,
         permissions: [PERMISSION.MANAGE_PAYROLL, PERMISSION.VIEW_PAYROLL],
       },
+
       // {
       //   title: "Manual Salary",
       //   link: PATH.manualSalary,

@@ -80,6 +80,7 @@ import BranchPage from "@/components/Branches/BranchPage";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 import ManualSalary from "../pages/payroll/AddManualSalary";
 import CategoryPage from "@/components/category/CategoryPage";
+import SettlementPage from "@/components/settlement/SettlementPage";
 
 const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -155,6 +156,7 @@ const Layout = () => {
                 <Route path={PATH.branches} element={<BranchPage />} />
                 {/* New Page */}
                 <Route path={PATH.category} element={<CategoryPage />} />
+                <Route path={PATH.settlement} element={<SettlementPage />} />
                 <Route path={PATH.client} element={<Client />} />
                 <Route path={PATH.clientBranch} element={<ClientBranch />} />
                 <Route path={PATH.vendor} element={<Vendor />} />

@@ -28,6 +28,7 @@ const ExpensesTable: React.FC<ExpensesProps> = ({
   onView,
   checkedBoxes,
 }) => {
+  console.log("🚀 ~ ExpensesTable ~ data:", data);
   return (
     <>
       {data &&

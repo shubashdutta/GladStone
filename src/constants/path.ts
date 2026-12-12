@@ -90,5 +90,7 @@ const PATH = {
   payrollStats: "/payroll-stats",
   branches: "/branches",
   category: "/category",
+
+  settlement: "/test",
 };
 export default PATH;

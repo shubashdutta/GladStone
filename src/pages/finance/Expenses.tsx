@@ -76,7 +76,7 @@ const Expenses = () => {
   useEffect(() => {
     const debounceSearchUser = debounceApi(
       () => setSearchQuery(searchValue),
-      1000
+      1000,
     );
     debounceSearchUser();
 
