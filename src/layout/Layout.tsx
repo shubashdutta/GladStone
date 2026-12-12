@@ -78,257 +78,260 @@ import Fine from "../pages/overtime/Fine";
 import PayrollStatsPage from "@/pages/payroll/PayrollStatsPage";
 import BranchPage from "@/components/Branches/BranchPage";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa6";
-// import ManualSalary from "../pages/payroll/AddManualSalary";
-
-// const Layout = () => {
-//   const [sidebarOpen, setSidebarOpen] = useState(false);
-//   const { data: profileDetails } = useGetAllProfile();
-//   const { setUserProfile } = useAuthContext();
-
-//   useEffect(() => {
-//     if (!checkIfEmpty(profileDetails)) {
-//       setUserProfile(getValue(profileDetails, "user"));
-//     }
-//   }, [profileDetails, setUserProfile]);
-
-//   return (
-//     <>
-//       <div className="">
-//         <div className="flex min-h-[100dvh] max-h-screen overflow-hidden font-inter">
-//           <SideBar setSidebarOpen={setSidebarOpen} sidebarOpen={sidebarOpen} />
-//           <div className="overflow-y-scroll overflow-hidden w-full ">
-//             <Navbar setSidebarOpen={setSidebarOpen} sidebarOpen={sidebarOpen} />
-
-//             <Main>
-//               <Routes>
-//                 <Route
-//                   path={PATH.attendancecalendar}
-//                   element={<AttendanceCalendar />}
-//                 />
-//                 <Route path={PATH.company} element={<Company />} />
-//                 <Route
-//                   path={`${PATH.companydetails}/:id`}
-//                   element={<CompanyDetails />}
-//                 />
-//                 <Route
-//                   path={`${PATH.companyBranchDetails}/:id`}
-//                   element={<CompanyBranchDetails />}
-//                 />
-
-//                 <Route
-//                   path={`${PATH.clientdetails}/:id`}
-//                   element={<ClientDetails />}
-//                 />
-//                 <Route
-//                   path={`${PATH.clientBranchDetails}/:id`}
-//                   element={<ClientBranchDetails />}
-//                 />
-
-//                 <Route
-//                   path={`${PATH.vendordetails}/:id`}
-//                   element={<VendorDetails />}
-//                 />
-//                 <Route
-//                   path={`${PATH.jobdetails}/:id`}
-//                   element={<JobDetails />}
-//                 />
-
-//                 <Route
-//                   path={`${PATH.visaDetails}/:id`}
-//                   element={<VisaDetails />}
-//                 />
-//                 <Route
-//                   path={`${PATH.workPermitDetails}/:id`}
-//                   element={<WorkPermitDetails />}
-//                 />
-//                 <Route
-//                   path={`${PATH.medicalApprovalDetails}/:id`}
-//                   element={<MedicalApprovalDetails />}
-//                 />
-//                 <Route
-//                   path={`${PATH.medicalInsuranceDetails}/:id`}
-//                   element={<MedicalInsuranceDetails />}
-//                 />
-
-//                 <Route path={PATH.companyBranch} element={<Branch />} />
-//                 <Route path={PATH.branches} element={<BranchPage />} />
-//                 <Route path={PATH.client} element={<Client />} />
-//                 <Route path={PATH.clientBranch} element={<ClientBranch />} />
-//                 <Route path={PATH.vendor} element={<Vendor />} />
-//                 <Route path={PATH.dashboard} element={<Dashboard />} />
-//                 <Route path={PATH.settings} element={<Settings />} />
-//                 <Route path={PATH.employees} element={<Employee />} />
-//                 <Route
-//                   path={`${PATH.employeedetail}/:id`}
-//                   element={<EmployeeDetails />}
-//                 />
-//                 <Route
-//                   path={PATH.attendence}
-//                   element={<EmployeeAttendance />}
-//                 />
-//                 <Route path={PATH.tawjeeh} element={<Tawjeeh />} />
-//                 <Route path={PATH.joblist} element={<Jobs />} />
-//                 <Route path={PATH.tasks} element={<Tasks />} />
-//                 <Route
-//                   path={`${PATH.tasksDetails}/:id`}
-//                   element={<TaskDetails />}
-//                 />
-
-//                 <Route path={PATH.addEmployee} element={<AddEmployee />} />
-//                 <Route
-//                   path={`${PATH.updateEmployee}/:id`}
-//                   element={<EditEmployee />}
-//                 />
-//                 <Route path={PATH.workstation} element={<WorkStation />} />
-//                 <Route
-//                   path={`${PATH.workstationEmployee}/:id`}
-//                   element={<WorkstationEmployeeDetails />}
-//                 />
-
-//                 <Route path={PATH.role} element={<Role />} />
-//                 <Route path={`${PATH.addRoles}`} element={<AddRoles />} />
-//                 <Route
-//                   path={`${PATH.updateRoles}/:id`}
-//                   element={<UpdateRoles />}
-//                 />
-//                 <Route path={PATH.overtime} element={<Overtime />} />
-//                 <Route path={PATH.fine} element={<Fine />} />
-//                 <Route path={PATH.staff} element={<Staff />} />
-//                 <Route path={PATH.supervisor} element={<Supervisor />} />
-//                 <Route path={PATH.others} element={<Others />} />
-//                 <Route path={PATH.visa} element={<Visa />} />
-//                 <Route path={PATH.visaApprove} element={<VisaApproved />} />
-//                 <Route path={PATH.visaRejected} element={<VisaRejected />} />
-//                 <Route
-//                   path={PATH.medicalApproval}
-//                   element={<MedicalApproval />}
-//                 />
-//                 <Route
-//                   path={PATH.medicalInsurance}
-//                   element={<MedicalInsurance />}
-//                 />
-//                 <Route path={PATH.workPermit} element={<WorkPermit />} />
-
-//                 <Route path={PATH.payroll} element={<PayRoll />} />
-//                 <Route
-//                   path={`${PATH.payrollDetails}/:id`}
-//                   element={<PayrollDetails />}
-//                 />
-//                 <Route
-//                   path={PATH.advanceSalaryRequest}
-//                   element={<AdvanceSalaryRequest />}
-//                 />
-//                 <Route
-//                   path={PATH.approvedRejectedSalaryRequest}
-//                   element={<ApprovedAndRejectedSalaryRequest />}
-//                 />
-//                 {/* <Route path={PATH.manualSalary} element={<ManualSalary />} /> */}
-
-//                 <Route path={PATH.department} element={<Departments />} />
-//                 <Route path={PATH.shift} element={<Shifts />} />
-
-//                 <Route path={PATH.leaveRequest} element={<LeaveRequest />} />
-//                 <Route
-//                   path={PATH.leaveRequestApproved}
-//                   element={<LeaveRequestApproved />}
-//                 />
-//                 <Route
-//                   path={PATH.leaveRequestRejected}
-//                   element={<LeaveRequestRejected />}
-//                 />
-//                 <Route path={PATH.leaveHistory} element={<LeaveHistory />} />
-//                 <Route path={PATH.manageLeave} element={<ManageLeave />} />
-//                 <Route
-//                   path={PATH.leaveEmployeelist}
-//                   element={<LeaveEmployeeList />}
-//                 />
-//                 <Route
-//                   path={`${PATH.leaverequestdetails}/:id`}
-//                   element={<LeaveRequestDetails />}
-//                 />
-
-//                 <Route path={PATH.income} element={<Income />} />
-//                 <Route
-//                   path={`${PATH.incomeDetails}/:id`}
-//                   element={<IncomeDetails />}
-//                 />
-//                 <Route
-//                   path={`${PATH.expenseDetails}/:id`}
-//                   element={<ExpensesDetails />}
-//                 />
-//                 <Route path={PATH.expenses} element={<Expenses />} />
-//                 <Route path={PATH.profitloss} element={<ProfitLoss />} />
-//                 <Route path={PATH.vat} element={<Vat />} />
-//                 <Route path={PATH.passwordBank} element={<PasswordBank />} />
-
-//                 <Route
-//                   path={PATH.accountSettings}
-//                   element={<AccountSettings />}
-//                 />
-//                 <Route
-//                   path={PATH.changePassword}
-//                   element={<ChangePassword />}
-//                 />
-//                 <Route
-//                   path={PATH.changePasswordAccount}
-//                   element={<ChangePasswordAccount />}
-//                 />
-//                 <Route
-//                   path={`${PATH.clientEmployee}/:id`}
-//                   element={<ClientEmployee />}
-//                 />
-//                 <Route
-//                   path={PATH.payrollStats}
-//                   element={<PayrollStatsPage />}
-//                 />
-//               </Routes>
-//             </Main>
-//           </div>
-//         </div>
-//       </div>
-//     </>
-//   );
-// };
-
-// export default Layout;
+import ManualSalary from "../pages/payroll/AddManualSalary";
+import CategoryPage from "@/components/category/CategoryPage";
 
 const Layout = () => {
-  const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
-  const [sidebarExpanded, setSidebarExpanded] = useState<boolean>(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { data: profileDetails } = useGetAllProfile();
+  const { setUserProfile } = useAuthContext();
 
   useEffect(() => {
-    localStorage.setItem("sidebar-expanded", String(sidebarExpanded));
-  }, [sidebarExpanded]);
+    if (!checkIfEmpty(profileDetails)) {
+      setUserProfile(getValue(profileDetails, "user"));
+    }
+  }, [profileDetails, setUserProfile]);
 
   return (
-    <div className="relative flex min-h-[100dvh] h-screen overflow-hidden font-inter bg-slate-50">
-      <SideBar
-        setSidebarOpen={setSidebarOpen}
-        sidebarOpen={sidebarOpen}
-        sidebarExpanded={sidebarExpanded}
-        setSidebarExpanded={setSidebarExpanded}
-      />
+    <>
+      <div className="">
+        <div className="flex min-h-[100dvh] max-h-screen overflow-hidden font-inter">
+          <SideBar setSidebarOpen={setSidebarOpen} sidebarOpen={sidebarOpen} />
+          <div className="overflow-y-scroll overflow-hidden w-full ">
+            <Navbar setSidebarOpen={setSidebarOpen} sidebarOpen={sidebarOpen} />
 
-      {/* Visible desktop toggle button right next to the sidebar */}
+            <Main>
+              <Routes>
+                <Route
+                  path={PATH.attendancecalendar}
+                  element={<AttendanceCalendar />}
+                />
+                <Route path={PATH.company} element={<Company />} />
+                <Route
+                  path={`${PATH.companydetails}/:id`}
+                  element={<CompanyDetails />}
+                />
+                <Route
+                  path={`${PATH.companyBranchDetails}/:id`}
+                  element={<CompanyBranchDetails />}
+                />
 
-      <div className="flex flex-col flex-1 min-w-0 h-full overflow-y-auto overflow-x-hidden">
-        <Navbar
-          setSidebarOpen={setSidebarOpen}
-          sidebarOpen={sidebarOpen}
-          sidebarExpanded={sidebarExpanded}
-          setSidebarExpanded={setSidebarExpanded}
-        />
+                <Route
+                  path={`${PATH.clientdetails}/:id`}
+                  element={<ClientDetails />}
+                />
+                <Route
+                  path={`${PATH.clientBranchDetails}/:id`}
+                  element={<ClientBranchDetails />}
+                />
 
-        <Main>
-          <Routes>
-            <Route path={PATH.dashboard} element={<Dashboard />} />
-            <Route path={PATH.branches} element={<BranchPage />} />
-            {/* Keep your remaining existing <Route /> entries here */}
-          </Routes>
-        </Main>
+                <Route
+                  path={`${PATH.vendordetails}/:id`}
+                  element={<VendorDetails />}
+                />
+                <Route
+                  path={`${PATH.jobdetails}/:id`}
+                  element={<JobDetails />}
+                />
+
+                <Route
+                  path={`${PATH.visaDetails}/:id`}
+                  element={<VisaDetails />}
+                />
+                <Route
+                  path={`${PATH.workPermitDetails}/:id`}
+                  element={<WorkPermitDetails />}
+                />
+                <Route
+                  path={`${PATH.medicalApprovalDetails}/:id`}
+                  element={<MedicalApprovalDetails />}
+                />
+                <Route
+                  path={`${PATH.medicalInsuranceDetails}/:id`}
+                  element={<MedicalInsuranceDetails />}
+                />
+
+                <Route path={PATH.companyBranch} element={<Branch />} />
+                <Route path={PATH.branches} element={<BranchPage />} />
+                {/* New Page */}
+                <Route path={PATH.category} element={<CategoryPage />} />
+                <Route path={PATH.client} element={<Client />} />
+                <Route path={PATH.clientBranch} element={<ClientBranch />} />
+                <Route path={PATH.vendor} element={<Vendor />} />
+                <Route path={PATH.dashboard} element={<Dashboard />} />
+                <Route path={PATH.settings} element={<Settings />} />
+                <Route path={PATH.employees} element={<Employee />} />
+                <Route
+                  path={`${PATH.employeedetail}/:id`}
+                  element={<EmployeeDetails />}
+                />
+                <Route
+                  path={PATH.attendence}
+                  element={<EmployeeAttendance />}
+                />
+                <Route path={PATH.tawjeeh} element={<Tawjeeh />} />
+                <Route path={PATH.joblist} element={<Jobs />} />
+                <Route path={PATH.tasks} element={<Tasks />} />
+                <Route
+                  path={`${PATH.tasksDetails}/:id`}
+                  element={<TaskDetails />}
+                />
+
+                <Route path={PATH.addEmployee} element={<AddEmployee />} />
+                <Route
+                  path={`${PATH.updateEmployee}/:id`}
+                  element={<EditEmployee />}
+                />
+                <Route path={PATH.workstation} element={<WorkStation />} />
+                <Route
+                  path={`${PATH.workstationEmployee}/:id`}
+                  element={<WorkstationEmployeeDetails />}
+                />
+
+                <Route path={PATH.role} element={<Role />} />
+                <Route path={`${PATH.addRoles}`} element={<AddRoles />} />
+                <Route
+                  path={`${PATH.updateRoles}/:id`}
+                  element={<UpdateRoles />}
+                />
+                <Route path={PATH.overtime} element={<Overtime />} />
+                <Route path={PATH.fine} element={<Fine />} />
+                <Route path={PATH.staff} element={<Staff />} />
+                <Route path={PATH.supervisor} element={<Supervisor />} />
+                <Route path={PATH.others} element={<Others />} />
+                <Route path={PATH.visa} element={<Visa />} />
+                <Route path={PATH.visaApprove} element={<VisaApproved />} />
+                <Route path={PATH.visaRejected} element={<VisaRejected />} />
+                <Route
+                  path={PATH.medicalApproval}
+                  element={<MedicalApproval />}
+                />
+                <Route
+                  path={PATH.medicalInsurance}
+                  element={<MedicalInsurance />}
+                />
+                <Route path={PATH.workPermit} element={<WorkPermit />} />
+
+                <Route path={PATH.payroll} element={<PayRoll />} />
+                <Route
+                  path={`${PATH.payrollDetails}/:id`}
+                  element={<PayrollDetails />}
+                />
+                <Route
+                  path={PATH.advanceSalaryRequest}
+                  element={<AdvanceSalaryRequest />}
+                />
+                <Route
+                  path={PATH.approvedRejectedSalaryRequest}
+                  element={<ApprovedAndRejectedSalaryRequest />}
+                />
+                {/* <Route path={PATH.manualSalary} element={<ManualSalary />} /> */}
+
+                <Route path={PATH.department} element={<Departments />} />
+                <Route path={PATH.shift} element={<Shifts />} />
+
+                <Route path={PATH.leaveRequest} element={<LeaveRequest />} />
+                <Route
+                  path={PATH.leaveRequestApproved}
+                  element={<LeaveRequestApproved />}
+                />
+                <Route
+                  path={PATH.leaveRequestRejected}
+                  element={<LeaveRequestRejected />}
+                />
+                <Route path={PATH.leaveHistory} element={<LeaveHistory />} />
+                <Route path={PATH.manageLeave} element={<ManageLeave />} />
+                <Route
+                  path={PATH.leaveEmployeelist}
+                  element={<LeaveEmployeeList />}
+                />
+                <Route
+                  path={`${PATH.leaverequestdetails}/:id`}
+                  element={<LeaveRequestDetails />}
+                />
+
+                <Route path={PATH.income} element={<Income />} />
+                <Route
+                  path={`${PATH.incomeDetails}/:id`}
+                  element={<IncomeDetails />}
+                />
+                <Route
+                  path={`${PATH.expenseDetails}/:id`}
+                  element={<ExpensesDetails />}
+                />
+                <Route path={PATH.expenses} element={<Expenses />} />
+                <Route path={PATH.profitloss} element={<ProfitLoss />} />
+                <Route path={PATH.vat} element={<Vat />} />
+                <Route path={PATH.passwordBank} element={<PasswordBank />} />
+
+                <Route
+                  path={PATH.accountSettings}
+                  element={<AccountSettings />}
+                />
+                <Route
+                  path={PATH.changePassword}
+                  element={<ChangePassword />}
+                />
+                <Route
+                  path={PATH.changePasswordAccount}
+                  element={<ChangePasswordAccount />}
+                />
+                <Route
+                  path={`${PATH.clientEmployee}/:id`}
+                  element={<ClientEmployee />}
+                />
+                <Route
+                  path={PATH.payrollStats}
+                  element={<PayrollStatsPage />}
+                />
+              </Routes>
+            </Main>
+          </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 
 export default Layout;
+
+// const Layout = () => {
+//   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
+//   const [sidebarExpanded, setSidebarExpanded] = useState<boolean>(true);
+
+//   useEffect(() => {
+//     localStorage.setItem("sidebar-expanded", String(sidebarExpanded));
+//   }, [sidebarExpanded]);
+
+//   return (
+//     <div className="relative flex min-h-[100dvh] h-screen overflow-hidden font-inter bg-slate-50">
+//       <SideBar
+//         setSidebarOpen={setSidebarOpen}
+//         sidebarOpen={sidebarOpen}
+//         sidebarExpanded={sidebarExpanded}
+//         setSidebarExpanded={setSidebarExpanded}
+//       />
+
+//       {/* Visible desktop toggle button right next to the sidebar */}
+
+//       <div className="flex flex-col flex-1 min-w-0 h-full overflow-y-auto overflow-x-hidden">
+//         <Navbar
+//           setSidebarOpen={setSidebarOpen}
+//           sidebarOpen={sidebarOpen}
+//           sidebarExpanded={sidebarExpanded}
+//           setSidebarExpanded={setSidebarExpanded}
+//         />
+
+//         <Main>
+//           <Routes>
+//             <Route path={PATH.dashboard} element={<Dashboard />} />
+//             <Route path={PATH.branches} element={<BranchPage />} />
+//             {/* Keep your remaining existing <Route /> entries here */}
+//           </Routes>
+//         </Main>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default Layout;

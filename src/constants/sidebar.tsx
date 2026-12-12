@@ -134,6 +134,10 @@ export const SIDE_BAR_ITEMS = [
         title: "Branch",
         link: "/branches",
       },
+      {
+        title: "Category",
+        link: "/category",
+      },
     ],
   },
   {
