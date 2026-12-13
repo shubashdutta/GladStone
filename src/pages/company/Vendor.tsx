@@ -14,11 +14,12 @@ import {
 } from "../../hooks/company/vendor.hook";
 import AddVendorModal from "../../components/modal/company/vendor/AddVendorModal";
 import UpdateVendorModal from "../../components/modal/company/vendor/UpdateVendorModal";
-import { useNavigate } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import PATH from "../../constants/path";
 import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import VendorTable from "./table/VendorTable";
+import CustomPaginationTab from "@/components/tabs/CustomPaginationTab";
 
 const Vendor = () => {
   const [id, setId] = useState<string>("");
@@ -54,7 +55,7 @@ const Vendor = () => {
   useEffect(() => {
     const debounceSearchUser = debounceApi(
       () => setSearchQuery(searchValue),
-      1000
+      1000,
     );
     debounceSearchUser();
 
@@ -140,10 +141,17 @@ const Vendor = () => {
 
   const exportData = allVendorsData?.vendors?.results || [];
   const filterData = exportData.filter((item: any) =>
-    checkedBoxes.includes(item._id)
+    checkedBoxes.includes(item._id),
   );
+
+  const pages = [
+    { name: "Vendor", path: `${PATH.vendor}` },
+    { name: "Branch", path: `${PATH.vendorBranch}` },
+  ];
   return (
     <>
+      <CustomPaginationTab pages={pages} />
+      <Outlet />
       <div className="px-8">
         <Heading heading={"Vendor"} />
         <CommonFilter

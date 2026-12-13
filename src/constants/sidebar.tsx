@@ -218,11 +218,7 @@ export const SIDE_BAR_ITEMS = [
     link: PATH.expenses,
     permissions: [PERMISSION.MANAGE_FINANCE, PERMISSION.VIEW_FINANCE],
   },
-  {
-    title: "settlement",
-    like: PATH.settlement,
-    // permissions: [PERMISSION.MANAGE_PAYROLL, PERMISSION.VIEW_PAYROLL],
-  },
+
   {
     title: "Payroll",
     icon: <BsCashStack className="text-2xl text-[#dde5f6]" />,
@@ -246,6 +242,11 @@ export const SIDE_BAR_ITEMS = [
       {
         title: "Approved Rejected Salary Request",
         link: PATH.approvedRejectedSalaryRequest,
+        permissions: [PERMISSION.MANAGE_PAYROLL, PERMISSION.VIEW_PAYROLL],
+      },
+      {
+        title: "Settlement",
+        link: PATH.settlement,
         permissions: [PERMISSION.MANAGE_PAYROLL, PERMISSION.VIEW_PAYROLL],
       },
       {

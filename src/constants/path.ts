@@ -91,6 +91,8 @@ const PATH = {
   branches: "/branches",
   category: "/category",
 
-  settlement: "/test",
+  settlement: "/settlement",
+  vendorBranch: "/vendorbranch",
+  vendorBranchDetails: "/vendorbranch/details",
 };
 export default PATH;

@@ -81,6 +81,8 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 import ManualSalary from "../pages/payroll/AddManualSalary";
 import CategoryPage from "@/components/category/CategoryPage";
 import SettlementPage from "@/components/settlement/SettlementPage";
+import VendorBranch from "@/pages/company/vendorBranch";
+import VendorBranchDetails from "@/pages/company/VendorBranchDetails";
 
 const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -160,6 +162,11 @@ const Layout = () => {
                 <Route path={PATH.client} element={<Client />} />
                 <Route path={PATH.clientBranch} element={<ClientBranch />} />
                 <Route path={PATH.vendor} element={<Vendor />} />
+                <Route path={PATH.vendorBranch} element={<VendorBranch />} />
+                <Route
+                  path={`${PATH.vendorBranchDetails}/:id`}
+                  element={<VendorBranchDetails />}
+                />
                 <Route path={PATH.dashboard} element={<Dashboard />} />
                 <Route path={PATH.settings} element={<Settings />} />
                 <Route path={PATH.employees} element={<Employee />} />
