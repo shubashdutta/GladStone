@@ -91,14 +91,13 @@
 
 // export default VendorBranch;
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import CommonFilter from "../../components/filter/CommonFilter";
 import BaseTable, { TableHeader } from "../../components/table/BaseTable";
 import Heading from "../../components/table/Heading";
 import DeleteModal from "../../components/modal/DeleteModal";
 import { getValue } from "../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
-import { useForm } from "react-hook-form";
 import { debounceApi } from "../../utils/debounce";
 import Pagination from "../../components/pagination/CustomPagination";
 import {
@@ -121,14 +120,12 @@ const VendorBranch = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [branchData, setBranchData] = useState<any>(null);
-  const [refetchData, setRefetchData] = useState(false);
 
   const { data: allBranchesData, isLoading: branchLoading } =
     useGetVendorBranch({
       limit: 10,
       page: currentPage,
       search: searchQuery,
-      ...(refetchData ? {} : {}),
     });
 
   useEffect(() => {
@@ -152,7 +149,6 @@ const VendorBranch = () => {
   const { mutateAsync: deleteBranch, isPending: isDeleting } =
     useDeleteVendorBranch();
   const navigate = useNavigate();
-  const methods = useForm();
 
   const Header: TableHeader[] = [
     { title: "BRANCH NAME" },
@@ -169,11 +165,12 @@ const VendorBranch = () => {
     setVisible(false);
     setModalVisible(false);
     setUpdateModal(false);
+    setId("");
   };
 
   const onDeleteClick = (branchId: string) => {
-    setVisible(true);
     setId(branchId);
+    setVisible(true);
   };
 
   const onAddBtnClick = () => {
@@ -185,8 +182,28 @@ const VendorBranch = () => {
     setUpdateModal(true);
   };
 
+  const setUpdateModalVisible: Dispatch<SetStateAction<boolean>> = (
+    nextVisible,
+  ) => {
+    const isVisible =
+      typeof nextVisible === "function"
+        ? nextVisible(updateModal)
+        : nextVisible;
+    setUpdateModal(isVisible);
+    if (!isVisible) setId("");
+  };
+
+  const setDeleteModalVisible: Dispatch<SetStateAction<boolean>> = (
+    nextVisible,
+  ) => {
+    const isVisible =
+      typeof nextVisible === "function" ? nextVisible(visible) : nextVisible;
+    setVisible(isVisible);
+    if (!isVisible) setId("");
+  };
+
   const onViewClick = (branchId: string) => {
-    navigate(`${PATH.vendorBranch}/${branchId}`);
+    navigate(`${PATH.vendorBranchDetails}/${branchId}`);
   };
 
   const onSearchChange = (val: string) => {
@@ -194,14 +211,33 @@ const VendorBranch = () => {
   };
 
   const onBranchDelete = async () => {
+    if (!id) {
+      showErrorMessage("Select a vendor branch to delete.");
+      return;
+    }
+
+    const branchId = id;
     try {
-      const response = await deleteBranch(id);
+      const response = await deleteBranch(branchId);
       showSuccessMessage(
         getValue(response, "message") || "Vendor branch deleted.",
       );
       setVisible(false);
-      setCheckedBoxes((prev) => prev.filter((itemId) => itemId !== id));
-      setRefetchData((prev) => !prev);
+      setId("");
+
+      const nextCheckedBoxes = checkedBoxes.filter(
+        (itemId) => itemId !== branchId,
+      );
+      setCheckedBoxes(nextCheckedBoxes);
+      const remainingRows = rawResults.filter(
+        (item: any) => item._id !== branchId,
+      );
+      setMasterChecked(
+        remainingRows.length > 0 &&
+          remainingRows.every((item: any) =>
+            nextCheckedBoxes.includes(item._id),
+          ),
+      );
     } catch (error) {
       showErrorMessage(
         getValue(error, "message") || "Failed to delete vendor branch.",
@@ -236,6 +272,7 @@ const VendorBranch = () => {
   const pages = [
     { name: "Vendor", path: `${PATH.vendor}` },
     { name: "Branch", path: `${PATH.vendorBranch}` },
+    { name: "Payment", path: `${PATH.vendorPayment}` },
   ];
 
   return (
@@ -286,7 +323,7 @@ const VendorBranch = () => {
       <DeleteModal
         visible={visible}
         onClose={onCloseClick}
-        setVisible={setVisible}
+        setVisible={setDeleteModalVisible}
         isPending={isDeleting}
         handleDelete={onBranchDelete}
         title="Delete Vendor Branch"
@@ -297,12 +334,12 @@ const VendorBranch = () => {
         setVisible={setModalVisible}
         title={"Add Vendor Branch"}
       />
-      {/* Add UpdateVendorBranchModal here when ready, passing id, visible={updateModal}, and methods */}
       {updateModal && (
         <AddVendorBranchModal
           visible={updateModal}
+          branchId={id}
           onClose={onCloseClick}
-          setVisible={setUpdateModal}
+          setVisible={setUpdateModalVisible}
           title={"Update Vendor Branch"}
         />
       )}

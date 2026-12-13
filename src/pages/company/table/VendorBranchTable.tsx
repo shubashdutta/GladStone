@@ -104,7 +104,10 @@ const VendorBranchTable: React.FC<VendorBranchTableProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => onEdit(row._id)}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onEdit(row._id);
+                  }}
                   title="Edit"
                   className="rounded-lg border border-indigo-200 bg-indigo-50 p-2 text-indigo-700 hover:bg-indigo-100"
                 >
@@ -112,7 +115,10 @@ const VendorBranchTable: React.FC<VendorBranchTableProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => onDelete(row._id)}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onDelete(row._id);
+                  }}
                   title="Delete"
                   className="rounded-lg border border-rose-200 bg-rose-50 p-2 text-rose-700 hover:bg-rose-100"
                 >

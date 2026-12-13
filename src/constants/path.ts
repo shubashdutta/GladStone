@@ -93,6 +93,7 @@ const PATH = {
 
   settlement: "/settlement",
   vendorBranch: "/vendorbranch",
-  vendorBranchDetails: "/vendorbranch/details",
+  vendorBranchDetails: "/vendorbranch",
+  vendorPayment: "/vender/payment",
 };
 export default PATH;

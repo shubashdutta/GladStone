@@ -147,6 +147,7 @@ const Vendor = () => {
   const pages = [
     { name: "Vendor", path: `${PATH.vendor}` },
     { name: "Branch", path: `${PATH.vendorBranch}` },
+    { name: "Payment", path: `${PATH.vendorPayment}` },
   ];
   return (
     <>
