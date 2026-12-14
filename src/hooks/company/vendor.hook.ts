@@ -8,15 +8,20 @@ const VENDOR_QUERY = {
 };
 
 export const useGetAllVendor = ({
-  page = 1,
-  limit = 10,
+  page,
+  limit,
   refetchData = false,
+}: {
+  page?: number;
+  limit?: number;
+  refetchData?: boolean;
 } = {}) =>
   useQuery({
     queryKey: [VENDOR_QUERY.vendor, limit, page, refetchData],
     queryFn: () =>
       get({
-        url: `api/v1/vendor/?page=${page}&limit=${limit}`,
+        url: "api/v1/vendor/",
+        params: { page, limit },
       }),
   });
 

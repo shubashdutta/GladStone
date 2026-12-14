@@ -91,10 +91,7 @@ const AddVendorBranchModal: React.FC<AddVendorBranchModalProps> = ({
   useClickOutside(modalContent, visible, setVisible);
   const [currentPage] = useState<number>(1);
 
-  const { data: allVendorsData, isLoading: vendorLoading } = useGetAllVendor({
-    limit: 10,
-    page: currentPage,
-  });
+  const { data: allVendorsData, isLoading: vendorLoading } = useGetAllVendor();
 
   const vendorList = useMemo<VendorItem[]>(() => {
     const res = allVendorsData as AllVendorsResponse | undefined;
@@ -135,8 +132,7 @@ const AddVendorBranchModal: React.FC<AddVendorBranchModalProps> = ({
       vendor:
         (typeof branch.vendor === "string"
           ? branch.vendor
-          : branch.vendor?._id) ||
-        vendorId,
+          : branch.vendor?._id) || vendorId,
       branchName: branch.branchName ?? "",
       branchEmail: branch.branchEmail ?? "",
       branchPhoneNumber: branch.branchPhoneNumber ?? "",
@@ -172,7 +168,9 @@ const AddVendorBranchModal: React.FC<AddVendorBranchModalProps> = ({
       let response: unknown;
       if (isUpdateMode) {
         if (!branchId || !branch) {
-          showErrorMessage("Vendor branch details are not available to update.");
+          showErrorMessage(
+            "Vendor branch details are not available to update.",
+          );
           return;
         }
         response = await updateVendorBranch({ id: branchId, payload });
@@ -184,9 +182,7 @@ const AddVendorBranchModal: React.FC<AddVendorBranchModalProps> = ({
 
       showSuccessMessage(
         getValue(response, "message") ||
-          (isUpdateMode
-            ? "Vendor branch updated."
-            : "Vendor branch saved."),
+          (isUpdateMode ? "Vendor branch updated." : "Vendor branch saved."),
       );
       methods.reset({ ...emptyFormValues, vendor: "" });
       onClose();
@@ -206,8 +202,7 @@ const AddVendorBranchModal: React.FC<AddVendorBranchModalProps> = ({
     (branchVendor?._id ??
       (branch && typeof branch.vendor === "string" ? branch.vendor : "")) ||
     vendorId;
-  const selectedVendorName =
-    branchVendor?.companyName || selectedVendorId;
+  const selectedVendorName = branchVendor?.companyName || selectedVendorId;
   const showSelectedVendor =
     Boolean(selectedVendorId) &&
     !vendorList.some((vendor) => vendor._id === selectedVendorId);
@@ -372,8 +367,8 @@ const AddVendorBranchModal: React.FC<AddVendorBranchModalProps> = ({
                 {isUpdateMode &&
                   (branchError || (!branchLoading && !branch)) && (
                     <p className="px-6 text-sm text-red-600">
-                      Unable to load vendor branch details. Close and reopen
-                      the modal to try again.
+                      Unable to load vendor branch details. Close and reopen the
+                      modal to try again.
                     </p>
                   )}
 

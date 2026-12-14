@@ -64,12 +64,18 @@ const AddVendorPaymentModal: React.FC<Props> = ({
   const [branchPage, setBranchPage] = useState(1);
   const [selectedVendor, setSelectedVendor] = useState<Option | null>(
     payment?.vendor
-      ? { _id: payment.vendor._id, name: payment.vendor.companyName || payment.vendor._id }
+      ? {
+          _id: payment.vendor._id,
+          name: payment.vendor.companyName || payment.vendor._id,
+        }
       : null,
   );
   const [selectedBranch, setSelectedBranch] = useState<Option | null>(
     payment?.vendorBranch
-      ? { _id: payment.vendorBranch._id, name: payment.vendorBranch.branchName || payment.vendorBranch._id }
+      ? {
+          _id: payment.vendorBranch._id,
+          name: payment.vendorBranch.branchName || payment.vendorBranch._id,
+        }
       : null,
   );
   const methods = useForm<PaymentForm>({
@@ -86,14 +92,13 @@ const AddVendorPaymentModal: React.FC<Props> = ({
     },
   });
   const vendorId = methods.watch("vendor");
-  const vendors = useGetAllVendor({ page: vendorPage, limit: 10 });
-  const branches = useGetVendorBranch({
-    page: branchPage,
-    limit: 10,
-    vendor: vendorId,
-  });
-  const { mutateAsync: createPayment, isPending: isCreating } = useCreateVendorPayment();
-  const { mutateAsync: updatePayment, isPending: isUpdating } = useUpdateVendorPayment();
+  const vendorBranchId = methods.watch("vendorBranch");
+  const vendors = useGetAllVendor();
+  const branches = useGetVendorBranch();
+  const { mutateAsync: createPayment, isPending: isCreating } =
+    useCreateVendorPayment();
+  const { mutateAsync: updatePayment, isPending: isUpdating } =
+    useUpdateVendorPayment();
   const isPending = isCreating || isUpdating;
   useClickOutside(modalContent, visible, (nextVisible) => {
     if (!isPending) setVisible(nextVisible);
@@ -127,7 +132,9 @@ const AddVendorPaymentModal: React.FC<Props> = ({
     } catch (error) {
       showErrorMessage(
         getValue(error, "message") ||
-          (payment ? "Could not update vendor payment." : "Could not create vendor payment."),
+          (payment
+            ? "Could not update vendor payment."
+            : "Could not create vendor payment."),
       );
     }
   });
@@ -159,11 +166,20 @@ const AddVendorPaymentModal: React.FC<Props> = ({
         leaveStart="opacity-100 translate-y-0"
         leaveEnd="opacity-0 translate-y-4"
       >
-        <div ref={modalContent} className="bg-white border border-transparent overflow-auto max-w-xl w-full max-h-full rounded shadow-lg">
+        <div
+          ref={modalContent}
+          className="bg-white border border-transparent overflow-auto max-w-xl w-full max-h-full rounded shadow-lg"
+        >
           <div className="relative bg-white rounded-lg shadow">
             <div className="flex items-start justify-between p-5 border-b rounded-t">
               <h3 className="text-xl font-semibold">{title}</h3>
-              <button type="button" onClick={onClose} disabled={isPending} aria-label="Close" className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5">
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={isPending}
+                aria-label="Close"
+                className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5"
+              >
                 <IoCloseSharp className="text-3xl" />
               </button>
             </div>
@@ -174,11 +190,18 @@ const AddVendorPaymentModal: React.FC<Props> = ({
                     <InputTitle title="Vendor" />
                     <select
                       {...methods.register("vendor", { required: true })}
+                      value={vendorId}
                       className={fieldClass}
                       disabled={vendors.isLoading}
                       onChange={(event) => {
-                        const vendor = vendorResults.find((item) => item._id === event.target.value);
-                        setSelectedVendor(vendor ? { _id: vendor._id, name: vendor.companyName } : null);
+                        const vendor = vendorResults.find(
+                          (item) => item._id === event.target.value,
+                        );
+                        setSelectedVendor(
+                          vendor
+                            ? { _id: vendor._id, name: vendor.companyName }
+                            : null,
+                        );
                         methods.setValue("vendor", event.target.value);
                         methods.setValue("vendorBranch", "");
                         setSelectedBranch(null);
@@ -186,67 +209,137 @@ const AddVendorPaymentModal: React.FC<Props> = ({
                       }}
                     >
                       <option value="">Select vendor</option>
-                      {selectedVendor && !vendorResults.some((item) => item._id === selectedVendor._id) && (
-                        <option value={selectedVendor._id}>{selectedVendor.name}</option>
-                      )}
+                      {selectedVendor &&
+                        !vendorResults.some(
+                          (item) => item._id === selectedVendor._id,
+                        ) && (
+                          <option value={selectedVendor._id}>
+                            {selectedVendor.name}
+                          </option>
+                        )}
                       {vendorResults.map((item) => (
-                        <option key={item._id} value={item._id}>{item.companyName}</option>
+                        <option key={item._id} value={item._id}>
+                          {item.companyName}
+                        </option>
                       ))}
                     </select>
-                    {methods.formState.errors.vendor && <p className="text-sm text-red-600">Select a vendor.</p>}
-                    {vendors.isError && <p className="text-sm text-red-600">Unable to load vendors.</p>}
-                    <div className="flex gap-4 mt-2 text-sm">
-                      <button type="button" disabled={vendorPage <= 1} onClick={() => setVendorPage((page) => page - 1)} className="disabled:opacity-40">Previous</button>
-                      <span>Page {vendorPage} of {vendorPages}</span>
-                      <button type="button" disabled={vendorPage >= vendorPages || vendors.isLoading} onClick={() => setVendorPage((page) => page + 1)} className="disabled:opacity-40">Next</button>
-                    </div>
+                    {methods.formState.errors.vendor && (
+                      <p className="text-sm text-red-600">Select a vendor.</p>
+                    )}
+                    {vendors.isError && (
+                      <p className="text-sm text-red-600">
+                        Unable to load vendors.
+                      </p>
+                    )}
                   </div>
                   <div>
                     <InputTitle title="Vendor Branch" />
                     <select
                       {...methods.register("vendorBranch", { required: true })}
+                      value={vendorBranchId}
                       className={fieldClass}
                       disabled={!vendorId || branches.isLoading}
                       onChange={(event) => {
                         const branch = branchResults.find(
                           (item) => item._id === event.target.value,
                         );
-                        setSelectedBranch(branch ? { _id: branch._id, name: branch.branchName } : null);
+                        setSelectedBranch(
+                          branch
+                            ? { _id: branch._id, name: branch.branchName }
+                            : null,
+                        );
                         methods.setValue("vendorBranch", event.target.value);
                       }}
                     >
                       <option value="">Select vendor branch</option>
-                      {selectedBranch && !branchResults.some((item) => item._id === selectedBranch._id) && (
-                        <option value={selectedBranch._id}>{selectedBranch.name}</option>
-                      )}
+                      {selectedBranch &&
+                        !branchResults.some(
+                          (item) => item._id === selectedBranch._id,
+                        ) && (
+                          <option value={selectedBranch._id}>
+                            {selectedBranch.name}
+                          </option>
+                        )}
                       {branchResults.map((item) => (
-                        <option key={item._id} value={item._id}>{item.branchName}</option>
+                        <option key={item._id} value={item._id}>
+                          {item.branchName}
+                        </option>
                       ))}
                     </select>
-                    {methods.formState.errors.vendorBranch && <p className="text-sm text-red-600">Select a vendor branch.</p>}
-                    {vendorId && branches.isError && <p className="text-sm text-red-600">Unable to load vendor branches.</p>}
-                    {vendorId && (
-                      <div className="flex gap-4 mt-2 text-sm">
-                        <button type="button" disabled={branchPage <= 1} onClick={() => setBranchPage((page) => page - 1)} className="disabled:opacity-40">Previous</button>
-                        <span>Page {branchPage} of {branchPages}</span>
-                        <button type="button" disabled={branchPage >= branchPages || branches.isLoading} onClick={() => setBranchPage((page) => page + 1)} className="disabled:opacity-40">Next</button>
-                      </div>
+                    {methods.formState.errors.vendorBranch && (
+                      <p className="text-sm text-red-600">
+                        Select a vendor branch.
+                      </p>
                     )}
                   </div>
-                  <div><InputTitle title="Salary Month" /><CustomInput type="date" name="salaryMonth" placeHolder="Salary Month" /></div>
-                  <div><InputTitle title="Amount" /><input className={fieldClass} type="number" step="any" {...methods.register("amount")} /></div>
-                  <div><InputTitle title="Payment Method" /><CustomInput type="text" name="paymentMethod" placeHolder="e.g. bank_transfer" /></div>
-                  <div><InputTitle title="Payment Date" /><CustomInput type="date" name="paymentDate" placeHolder="Payment Date" /></div>
-                  <div><InputTitle title="Reference" /><CustomInput type="text" name="reference" placeHolder="Reference" /></div>
-                  <div><InputTitle title="Status" /><CustomInput type="text" name="status" placeHolder="e.g. received" /></div>
-                  <div><InputTitle title="Remarks" /><CustomInput type="text" name="remarks" placeHolder="Remarks" /></div>
+                  <div>
+                    <InputTitle title="Salary Month" />
+                    <CustomInput
+                      type="date"
+                      name="salaryMonth"
+                      placeHolder="Salary Month"
+                    />
+                  </div>
+                  <div>
+                    <InputTitle title="Amount" />
+                    <input
+                      className={fieldClass}
+                      type="number"
+                      step="any"
+                      {...methods.register("amount")}
+                    />
+                  </div>
+                  <div>
+                    <InputTitle title="Payment Method" />
+                    <CustomInput
+                      type="text"
+                      name="paymentMethod"
+                      placeHolder="e.g. bank_transfer"
+                    />
+                  </div>
+                  <div>
+                    <InputTitle title="Payment Date" />
+                    <CustomInput
+                      type="date"
+                      name="paymentDate"
+                      placeHolder="Payment Date"
+                    />
+                  </div>
+                  <div>
+                    <InputTitle title="Reference" />
+                    <CustomInput
+                      type="text"
+                      name="reference"
+                      placeHolder="Reference"
+                    />
+                  </div>
+                  <div>
+                    <InputTitle title="Status" />
+                    <CustomInput
+                      type="text"
+                      name="status"
+                      placeHolder="e.g. received"
+                    />
+                  </div>
+                  <div>
+                    <InputTitle title="Remarks" />
+                    <CustomInput
+                      type="text"
+                      name="remarks"
+                      placeHolder="Remarks"
+                    />
+                  </div>
                 </div>
                 <div className="items-center p-6 border-t border-gray-200 rounded-b">
                   <Button
                     title={title}
                     type="submit"
                     styles="bg-indigo-500 hover:bg-indigo-600 w-full text-white"
-                    disabled={isPending || vendors.isLoading || (Boolean(vendorId) && branches.isLoading)}
+                    disabled={
+                      isPending ||
+                      vendors.isLoading ||
+                      (Boolean(vendorId) && branches.isLoading)
+                    }
                   />
                 </div>
               </form>

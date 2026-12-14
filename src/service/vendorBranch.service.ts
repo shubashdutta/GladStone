@@ -58,22 +58,22 @@ export const VendorBranchService = {
 
     const queryString = query.toString();
     const url = queryString
-      ? `/api/v1/vendor-branch?${queryString}`
-      : "/api/v1/vendor-branch";
+      ? `api/v1/vendor-branch?${queryString}`
+      : "api/v1/vendor-branch";
 
     return await getWithToken({ url });
   },
 
   createVendorBranch: async (payload: CreateVendorBranchPayload) => {
     return await postWithToken({
-      url: "/api/v1/vendor-branch",
+      url: "api/v1/vendor-branch",
       body: payload,
     });
   },
 
   getVendorBranchById: async (id: string) => {
     return await getWithToken({
-      url: `/api/v1/vendor-branch/${id}`,
+      url: `api/v1/vendor-branch/${id}`,
     });
   },
 
