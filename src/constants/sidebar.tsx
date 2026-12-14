@@ -126,23 +126,17 @@ export const SIDE_BAR_ITEMS = [
   },
 
   {
-    title: "Branches",
-    icon: <HiOutlineBuildingOffice2 className="text-2xl text-[#dde5f6]" />,
-    link: "/branch",
-    children: [
-      {
-        title: "Branch",
-        link: "/branches",
-      },
-    ],
-  },
-  {
     title: "Employees",
     icon: <FaUsers className="text-2xl text-[#dde5f6]" />,
     link: PATH.employees,
     permissions: [PERMISSION.MANAGE_EMPLOYEE, PERMISSION.VIEW_EMPLOYEE],
 
     children: [
+      {
+        title: "Company",
+        link: PATH.employeeCompany,
+        permissions: [PERMISSION.MANAGE_SHIFT, PERMISSION.MANAGE_SHIFT],
+      },
       {
         title: "General Employee",
         link: PATH.employees,

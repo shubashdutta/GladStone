@@ -12,8 +12,10 @@ export const useGetAllCompany = ({
   page = 1,
   limit = 10,
   refetchData = false,
+  enabled = true,
 }) =>
   useQuery({
+    enabled,
     queryKey: [COMPANY_QUERY.company, limit, page, refetchData],
     queryFn: () =>
       get({

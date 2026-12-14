@@ -97,8 +97,10 @@ export const useGetAllWorkstationWithClient = ({
   limit = 100,
   filter = null as string | null,
   searchQuery = "",
+  enabled = true,
 }) => {
   return useQuery({
+    enabled,
     queryKey: [WORKSTATION_QUERY.workstationclient],
     queryFn: () => {
       const filterQuery = filter ? `{"client":"${filter}"}` : "";

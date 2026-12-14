@@ -4,9 +4,10 @@ import { Link } from "react-router-dom";
 interface Props {
   handlePageChange: (data: { selected: number }) => void;
   total: number;
+  currentPage?: number;
 }
 
-const Pagination: React.FC<Props> = ({ handlePageChange, total }) => {
+const Pagination: React.FC<Props> = ({ handlePageChange, total, currentPage }) => {
   return (
     <div className="flex justify-end py-5">
       <ReactPaginate
@@ -28,6 +29,7 @@ const Pagination: React.FC<Props> = ({ handlePageChange, total }) => {
         }
         breakLabel={"..."}
         pageCount={Math.ceil(total)}
+        forcePage={currentPage !== undefined ? currentPage - 1 : undefined}
         marginPagesDisplayed={2}
         pageRangeDisplayed={3}
         onPageChange={handlePageChange}

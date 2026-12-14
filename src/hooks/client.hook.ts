@@ -13,8 +13,10 @@ export const useGetAllClient = ({
   page = 1,
   limit = 10,
   refetchData = false,
+  enabled = true,
 }) =>
   useQuery({
+    enabled,
     queryKey: [CLIENT_QUERY.client, limit, page, refetchData],
     queryFn: () =>
       get({

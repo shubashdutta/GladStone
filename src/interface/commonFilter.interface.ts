@@ -23,6 +23,8 @@ export interface CommonFilterProps {
   showWorkstation?: boolean;
   showDuration?: boolean;
   showCompany?: boolean;
+  loadFilterOptions?: boolean;
+  preventSearchSubmit?: boolean;
 }
 
 export interface ICompany {

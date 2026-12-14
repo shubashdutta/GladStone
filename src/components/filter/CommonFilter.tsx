@@ -36,6 +36,8 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
   showDuration,
   showWorkstation = true,
   showCompany = false,
+  loadFilterOptions = true,
+  preventSearchSubmit = false,
 }) => {
   const {
     globalClient,
@@ -50,16 +52,19 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
   const { data: allClient } = useGetAllClient({
     limit: 100,
     page: 1,
+    enabled: loadFilterOptions,
   });
   const { data: allCompany } = useGetAllCompany({
     limit: 100,
     page: 1,
+    enabled: loadFilterOptions,
   });
   const { data: allWorkStationData, refetch: refetchWorkstation } =
     useGetAllWorkstationWithClient({
       limit: 100,
       page: 1,
       filter: globalClient,
+      enabled: loadFilterOptions,
     });
   const location = useLocation();
   const { exportToExcel } = useExportToExcel();
@@ -91,13 +96,17 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
   }));
 
   useEffect(() => {
-    refetchWorkstation();
-    setGlobalWorkstation(null);
-  }, [globalClient, refetchWorkstation]);
+    if (loadFilterOptions) {
+      refetchWorkstation();
+      setGlobalWorkstation(null);
+    }
+  }, [globalClient, refetchWorkstation, loadFilterOptions]);
   useEffect(() => {
-    setGlobalClient("");
-    setGlobalWorkstation(null);
-  }, [location.pathname]);
+    if (loadFilterOptions) {
+      setGlobalClient("");
+      setGlobalWorkstation(null);
+    }
+  }, [location.pathname, loadFilterOptions]);
   const handlExport = () => {
     const selectedCompany = companyData.find(
       (c: any) => c.value === globalCompany
@@ -158,7 +167,12 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
           )}
 
           {showSearch && (
-            <form className="lg:pr-3" action="#" method="GET">
+            <form
+              className="lg:pr-3"
+              action="#"
+              method="GET"
+              onSubmit={preventSearchSubmit ? (event) => event.preventDefault() : undefined}
+            >
               <label htmlFor="users-search" className="sr-only">
                 Search
               </label>
