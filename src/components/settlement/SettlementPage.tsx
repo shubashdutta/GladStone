@@ -86,12 +86,13 @@ const createEmptyForm = (): SettlementFormData => ({
 });
 
 const normalizeSettlement = (item: ApiSettlement): SettlementRecord => {
-  const isObj = typeof item.employee === "object" && item.employee !== null;
+  const employee = item.employee;
 
   return {
     _id: item._id,
-    employee: isObj ? item.employee._id : item.employee,
-    employeeName: isObj ? item.employee.name : "Unknown Employee",
+    employee: typeof employee === "string" ? employee : employee._id,
+    employeeName:
+      typeof employee === "string" ? "Unknown Employee" : employee.name,
     exitType: item.exitType,
     reason: item.reason ?? "",
     lastWorkingDate: item.lastWorkingDate

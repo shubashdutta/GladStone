@@ -1,5 +1,5 @@
 import { IoCloseSharp } from "react-icons/io5";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { useClickOutside } from "../../../../hooks/useClickOutside";
 import { getValue } from "../../../../utils/object";
@@ -89,8 +89,6 @@ const AddVendorBranchModal: React.FC<AddVendorBranchModalProps> = ({
 }) => {
   const modalContent = useRef<HTMLDivElement>(null);
   useClickOutside(modalContent, visible, setVisible);
-  const [currentPage] = useState<number>(1);
-
   const { data: allVendorsData, isLoading: vendorLoading } = useGetAllVendor();
 
   const vendorList = useMemo<VendorItem[]>(() => {

@@ -259,7 +259,7 @@ const VendorBranch = () => {
     { label: "ADDRESS", key: "area" },
   ];
 
-  const rawResults = getValue<any[]>(branchData, "results", []);
+  const rawResults = getValue(branchData, "results", []);
   const exportData = rawResults.map((item: any) => ({
     ...item,
     companyName: item?.vendor?.companyName || "",

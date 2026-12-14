@@ -21,7 +21,19 @@ export interface SettlementFormData {
 
 export interface SettlementRecord extends SettlementFormData {
   _id: string;
+  employeeName: string;
+  totalEarnings: number;
+  totalDeductions: number;
+  netPayable: number;
+  status?: string;
   createdAt?: string;
+}
+
+export interface SettlementBreakdown {
+  gratuity: number;
+  earnings: number;
+  deductions: number;
+  netTotal: number;
 }
 
 export interface EmployeeOption {

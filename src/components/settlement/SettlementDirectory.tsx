@@ -1,12 +1,5 @@
 import React from "react";
-import type { SettlementRecord } from "./SettlementTypes";
-
-export interface SettlementBreakdown {
-  gratuity: number;
-  earnings: number;
-  deductions: number;
-  netTotal: number;
-}
+import type { SettlementBreakdown, SettlementRecord } from "./SettlementTypes";
 
 interface SettlementDirectoryProps {
   records: SettlementRecord[];

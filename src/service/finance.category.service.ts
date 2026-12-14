@@ -1,11 +1,4 @@
-import {
-  deleteApi,
-  get,
-  getWithToken,
-  post,
-  postWithToken,
-  put,
-} from "../src/api/client";
+import { getWithToken, postWithToken } from "@/api/client";
 
 export interface ExpenseCategory {
   _id: string;

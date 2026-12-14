@@ -89,7 +89,6 @@ import {
   useGetAllNotification,
   useMarkAsRead,
 } from "../../../hooks/notification.hook";
-import { FaBars } from "react-icons/fa6";
 import { BiLeftArrow, BiRightArrow } from "react-icons/bi";
 
 interface NavbarProps {

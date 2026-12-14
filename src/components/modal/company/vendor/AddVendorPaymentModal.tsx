@@ -60,8 +60,6 @@ const AddVendorPaymentModal: React.FC<Props> = ({
   payment,
 }) => {
   const modalContent = useRef<HTMLDivElement>(null);
-  const [vendorPage, setVendorPage] = useState(1);
-  const [branchPage, setBranchPage] = useState(1);
   const [selectedVendor, setSelectedVendor] = useState<Option | null>(
     payment?.vendor
       ? {
@@ -106,8 +104,6 @@ const AddVendorPaymentModal: React.FC<Props> = ({
   const title = payment ? "Update Vendor Payment" : "Add Vendor Payment";
   const vendorResults: Vendor[] = vendors.data?.vendors?.results ?? [];
   const branchResults: Branch[] = branches.data?.vendorBranches?.results ?? [];
-  const vendorPages: number = vendors.data?.vendors?.totalPages ?? 1;
-  const branchPages: number = branches.data?.vendorBranches?.totalPages ?? 1;
 
   const submit = methods.handleSubmit(async (data) => {
     const amount = Number(data.amount);
@@ -205,7 +201,6 @@ const AddVendorPaymentModal: React.FC<Props> = ({
                         methods.setValue("vendor", event.target.value);
                         methods.setValue("vendorBranch", "");
                         setSelectedBranch(null);
-                        setBranchPage(1);
                       }}
                     >
                       <option value="">Select vendor</option>
