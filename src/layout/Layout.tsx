@@ -83,7 +83,8 @@ import CategoryPage from "@/components/category/CategoryPage";
 import SettlementPage from "@/components/settlement/SettlementPage";
 import VendorBranch from "@/pages/company/vendorBranch";
 import VendorBranchDetails from "@/pages/company/VendorBranchDetails";
-import VendorPayment from "@/pages/company/vendorPayment";
+import VendorPayment from "@/pages/company/VendorPayment";
+import VendorPaymentDetails from "@/pages/company/VendorPaymentDetails";
 
 const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -169,6 +170,10 @@ const Layout = () => {
                   element={<VendorBranchDetails />}
                 />
                 <Route path={PATH.vendorPayment} element={<VendorPayment />} />
+                <Route
+                  path={`${PATH.vendorPaymentDetails}/:id`}
+                  element={<VendorPaymentDetails />}
+                />
                 <Route path={PATH.dashboard} element={<Dashboard />} />
                 <Route path={PATH.settings} element={<Settings />} />
                 <Route path={PATH.employees} element={<Employee />} />

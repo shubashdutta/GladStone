@@ -11,7 +11,7 @@ export const useGetAllVendor = ({
   page = 1,
   limit = 10,
   refetchData = false,
-}) =>
+} = {}) =>
   useQuery({
     queryKey: [VENDOR_QUERY.vendor, limit, page, refetchData],
     queryFn: () =>
