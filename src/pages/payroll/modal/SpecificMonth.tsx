@@ -26,7 +26,8 @@ interface PopupProps {
   hidePresent?: boolean;
 }
 const SpecificMonth = ({ isOpen, setIsOpen }: PopupProps) => {
-  const { mutateAsync: generatePayroll } = useGenerateSpecificMonthlyPayroll();
+  const { mutateAsync: generatePayroll, isPending } =
+    useGenerateSpecificMonthlyPayroll();
   const methods = useForm();
   const [openEmployee, setOpenEmployee] = useState(false);
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
@@ -36,14 +37,20 @@ const SpecificMonth = ({ isOpen, setIsOpen }: PopupProps) => {
         date: convertDate,
       };
       await generatePayroll(res);
-      close();
       methods.reset();
+      setIsOpen(false);
     } catch (err) {
-      showErrorMessage("An error occurred while setting the duration.");
+      showErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "An error occurred while generating payroll."
+      );
     }
   };
 
   const close = () => {
+    if (isPending) return;
+    methods.reset();
     setIsOpen(false);
   };
   const handleModal = () => {
@@ -91,10 +98,11 @@ const SpecificMonth = ({ isOpen, setIsOpen }: PopupProps) => {
                           </div>
 
                           <button
-                            className="w-52 bg-red-500 text-white rounded-md p-2 my-2"
+                            className="w-52 bg-red-500 text-white rounded-md p-2 my-2 disabled:opacity-50"
                             type="submit"
+                            disabled={isPending}
                           >
-                            Generate
+                            {isPending ? "Generating..." : "Generate"}
                           </button>
                         </form>
                       </FormProvider>

@@ -22,6 +22,9 @@ import StatusChangeModal from "../../payroll/modal/StatusChangeModal";
 import Heading from "../../../components/table/Heading";
 
 import SpecificMonth from "../../payroll/modal/SpecificMonth";
+import WpsImportModal from "../../payroll/modal/WpsImportModal";
+import PermissionWrapper from "../../../layout/PermissionWrapper";
+import { FiUpload } from "react-icons/fi";
 import { PERMISSION } from "../../../config/permissions.config";
 import PATH from "../../../constants/path";
 import { format } from "date-fns";
@@ -39,6 +42,7 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
   const [payrollData, setPayrollData] = useState([]);
 
   const [specificMonth, setSpecificMonth] = useState<boolean>(false);
+  const [wpsImportOpen, setWpsImportOpen] = useState<boolean>(false);
 
   const toDateFormat = toDate && formatDate(toDate, "YYYY-MM-DD");
   const fromDateFormat = formDate && formatDate(formDate, "YYYY-MM-DD");
@@ -230,7 +234,21 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
   return (
     <>
       <div className="px-8">
-        <Heading heading={"Payroll Management"} />
+        <div className="flex items-center justify-between gap-4">
+          <Heading heading={"Payroll Management"} />
+          <PermissionWrapper
+            permissions={[PERMISSION.MANAGE_PAYROLL, PERMISSION.CREATE_PAYROLL]}
+          >
+            <button
+              type="button"
+              onClick={() => setWpsImportOpen(true)}
+              className="bg-primary text-white px-3 py-2 rounded-xl flex items-center gap-2 text-sm h-10 hover:opacity-90"
+            >
+              <FiUpload />
+              Import WPS
+            </button>
+          </PermissionWrapper>
+        </div>
         <CommonFilter
           showSearch
           showCSV={true}
@@ -300,6 +318,11 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
           methods={methods}
         />
         <SpecificMonth isOpen={specificMonth} setIsOpen={setSpecificMonth} />
+        <WpsImportModal
+          isOpen={wpsImportOpen}
+          setIsOpen={setWpsImportOpen}
+          onSuccess={() => payrollRefetch()}
+        />
       </div>
     </>
   );

@@ -10,6 +10,7 @@ import {
 import { showErrorMessage } from "../../../utils/toast";
 import InputTitle from "../../../components/custom/InputTitle";
 import CustomDatePicker from "../../../components/custom/datepicker/CstomDatePicker";
+import { formatDate } from "../../../utils/date";
 import { useGenerateSpecificEmployeePayroll } from "../../../hooks/payroll/monthlyPayroll.hook";
 import { useGetAllEmployee } from "../../../hooks/employee.hook";
 import CustomSelect from "../../../components/form/custom/CustomSelect";
@@ -24,7 +25,8 @@ interface PopupProps {
   hidePresent?: boolean;
 }
 const SpecificEmployeePayroll = ({ isOpen, setIsOpen }: PopupProps) => {
-  const { mutateAsync: generatePayroll } = useGenerateSpecificEmployeePayroll();
+  const { mutateAsync: generatePayroll, isPending } =
+    useGenerateSpecificEmployeePayroll();
   const { data: allEmployee } = useGetAllEmployee({
     limit: 1000,
     page: 1,
@@ -41,18 +43,24 @@ const SpecificEmployeePayroll = ({ isOpen, setIsOpen }: PopupProps) => {
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const res = {
-        date: data.monthlyPayroll,
+        date: formatDate(data.monthlyPayroll, "YYYY-MM-DD"),
         employeeId: data.employee,
       };
       await generatePayroll(res);
-      close();
       methods.reset();
+      setIsOpen(false);
     } catch (err) {
-      showErrorMessage("An error occurred while setting the duration.");
+      showErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "An error occurred while generating employee payroll."
+      );
     }
   };
 
   const close = () => {
+    if (isPending) return;
+    methods.reset();
     setIsOpen(false);
   };
 
@@ -100,10 +108,11 @@ const SpecificEmployeePayroll = ({ isOpen, setIsOpen }: PopupProps) => {
                           />
                         </div>
                         <button
-                          className="w-52 bg-red-500 text-white rounded-md p-2 my-2"
+                          className="w-52 bg-red-500 text-white rounded-md p-2 my-2 disabled:opacity-50"
                           type="submit"
+                          disabled={isPending}
                         >
-                          Generate
+                          {isPending ? "Generating..." : "Generate"}
                         </button>
                       </form>
                     </FormProvider>

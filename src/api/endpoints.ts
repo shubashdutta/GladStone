@@ -12,5 +12,9 @@ export const Endpoints = {
     UPDATE: "/api/payroll/update-payroll",
     DELETE: "/api/payroll/delete-payroll",
     STATS: "api/v1/payroll/stats",
+    WPS_IMPORT: "api/v1/payroll/wps/import",
+    WPS_RECONCILIATION: "api/v1/payroll/wps/reconciliation",
+    WPS_TRANSACTIONS: "api/v1/payroll/wps/transactions",
+    WPS_SIF: "api/v1/payroll/wps-sif",
   },
 };

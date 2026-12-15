@@ -1,8 +1,13 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../main";
 import { deleteApi, get, post, put } from "../../api/client";
+import { Endpoints } from "../../api/endpoints";
+import {
+  IWpsImportPayload,
+  IWpsImportResponse,
+} from "../../interface/payroll/wps.interface";
 import { getValue } from "../../utils/object";
-import { showSuccessMessage } from "../../utils/toast";
+import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 
 const PAYROLL_QUERY = {
   payroll: "payroll",
@@ -112,8 +117,9 @@ export const useGenerateMonthlyPayroll = () =>
       return response;
     },
     onError: (error) => {
-      const errorMessage = getValue(error, "response.data.message");
-      showSuccessMessage(errorMessage);
+      const errorMessage =
+        error instanceof Error ? error.message : "Failed to generate payroll";
+      showErrorMessage(errorMessage);
     },
   });
 export const useGenerateSpecificMonthlyPayroll = () =>
@@ -144,5 +150,42 @@ export const useGenerateSpecificEmployeePayroll = () =>
       });
       showSuccessMessage(response?.message);
       return response;
+    },
+  });
+
+export const importWpsPayroll = async ({
+  file,
+  date,
+}: IWpsImportPayload): Promise<IWpsImportResponse> => {
+  const formData = new FormData();
+  formData.append("file", file);
+  if (date?.trim()) {
+    formData.append("date", date.trim());
+  }
+
+  return post({
+    url: Endpoints.PAYROLL.WPS_IMPORT,
+    body: formData,
+    contentType: "multipart/form-data",
+  });
+};
+
+export const useImportWpsPayroll = () =>
+  useMutation({
+    mutationFn: importWpsPayroll,
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({
+        queryKey: [PAYROLL_QUERY.payroll],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["payrollStats"],
+      });
+      showSuccessMessage(response?.message || "WPS file imported successfully");
+      return response;
+    },
+    onError: (error) => {
+      const errorMessage =
+        error instanceof Error ? error.message : "Failed to import WPS file";
+      showErrorMessage(errorMessage);
     },
   });
