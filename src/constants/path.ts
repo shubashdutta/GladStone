@@ -46,6 +46,8 @@ const PATH = {
   medicalInsuranceDetails: "/medicalInsurance/details",
 
   payroll: "/payroll",
+  payrollPayment: "/payroll/payment",
+  payrollReconciliation: "/payroll/reconciliation",
   payrollDetails: "/payrolldetails",
   manualSalary: "/manualSalary",
   advanceSalaryRequest: "/advanceSalaryRequest",

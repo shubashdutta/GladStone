@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import SideBar from "../components/commons/Sidebar/Sidebar";
 import Navbar from "../components/commons/navbar/Navbar";
 import Main from "./Main";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import PATH from "../constants/path";
 import AttendanceCalendar from "../pages/attendence/partial/AttendanceCalendar";
 import Company from "../pages/company/Company";
@@ -15,6 +15,8 @@ import Jobs from "../pages/resources/Jobs";
 import Tasks from "../pages/task/Tasks";
 import Others from "../pages/others/Others";
 import PayRoll from "../pages/payroll/PayRoll";
+import PayrollLayout from "../pages/payroll/PayrollLayout";
+import WpsReconciliation from "../pages/payroll/WpsReconciliation";
 import Departments from "../pages/resources/Departments";
 import Shifts from "../pages/overtime/Shifts";
 import EmployeeAttendance from "../pages/attendence/Attendencepage";
@@ -232,7 +234,17 @@ const Layout = () => {
                 />
                 <Route path={PATH.workPermit} element={<WorkPermit />} />
 
-                <Route path={PATH.payroll} element={<PayRoll />} />
+                <Route path={PATH.payroll} element={<PayrollLayout />}>
+                  <Route
+                    index
+                    element={<Navigate to={PATH.payrollPayment} replace />}
+                  />
+                  <Route path="payment" element={<PayRoll />} />
+                  <Route
+                    path="reconciliation"
+                    element={<WpsReconciliation />}
+                  />
+                </Route>
                 <Route
                   path={`${PATH.payrollDetails}/:id`}
                   element={<PayrollDetails />}
