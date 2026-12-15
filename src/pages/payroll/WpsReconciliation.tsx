@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { FiRefreshCw } from "react-icons/fi";
+import { FiDownload, FiRefreshCw } from "react-icons/fi";
 import Heading from "../../components/table/Heading";
 import { useWpsReconciliation } from "../../hooks/payroll/wpsReconciliation.hook";
 import { useAcceptBankAmount } from "../../hooks/payroll/wpsTransactions.hook";
+import { useDownloadWpsSif } from "../../hooks/payroll/wpsSif.hook";
 import { useAuthContext } from "../../hooks/contextConsumer.hook";
 import { formatDate } from "../../utils/date";
 import WpsTransactionsTable from "./table/WpsTransactionsTable";
@@ -56,6 +57,8 @@ const WpsReconciliation: React.FC<WpsReconciliationProps> = ({ company }) => {
 
   const { mutateAsync: acceptBankAmount, isPending: isAccepting } =
     useAcceptBankAmount();
+  const { mutateAsync: downloadWpsSif, isPending: isDownloadingSif } =
+    useDownloadWpsSif();
 
   const handleAcceptBankAmount = async (id: string) => {
     if (!window.confirm("Accept the bank amount for this transaction?")) return;
@@ -245,6 +248,27 @@ const WpsReconciliation: React.FC<WpsReconciliationProps> = ({ company }) => {
           <FiRefreshCw className={isFetching ? "animate-spin" : ""} />
           Refresh
         </button>
+        <PermissionWrapper
+          permissions={[PERMISSION.MANAGE_PAYROLL, PERMISSION.VIEW_PAYROLL]}
+        >
+          <button
+            type="button"
+            onClick={() => {
+              if (!resolvedCompany || !date) return;
+              downloadWpsSif({ date, company: resolvedCompany });
+            }}
+            disabled={!resolvedCompany || !date || isDownloadingSif}
+            title={
+              !resolvedCompany
+                ? "Select a company to download SIF"
+                : "Download WPS SIF file"
+            }
+            className="px-3.5 py-2 rounded-lg bg-primary text-white text-xs font-medium hover:opacity-90 flex items-center gap-1.5 disabled:opacity-50"
+          >
+            <FiDownload />
+            {isDownloadingSif ? "Downloading..." : "Download SIF"}
+          </button>
+        </PermissionWrapper>
       </div>
 
       {isLoading ? (

@@ -26,7 +26,8 @@ import WpsImportModal from "../../payroll/modal/WpsImportModal";
 import WpsReconciliation from "../../payroll/WpsReconciliation";
 import WpsTransactionsTable from "../../payroll/table/WpsTransactionsTable";
 import PermissionWrapper from "../../../layout/PermissionWrapper";
-import { FiUpload } from "react-icons/fi";
+import { FiDownload, FiUpload } from "react-icons/fi";
+import { useDownloadWpsSif } from "../../../hooks/payroll/wpsSif.hook";
 import { PERMISSION } from "../../../config/permissions.config";
 import PATH from "../../../constants/path";
 import { format } from "date-fns";
@@ -68,6 +69,9 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
     },
   });
   const { mutateAsync: generateMonthlyPayroll } = useGenerateMonthlyPayroll();
+  const { mutateAsync: downloadWpsSif, isPending: isDownloadingSif } =
+    useDownloadWpsSif();
+  const sifDate = toDateFormat || new Date().toISOString().slice(0, 10);
 
   const handlePayroll = () => {
     generateMonthlyPayroll();
@@ -286,18 +290,43 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
         <div className="px-8">
           <div className="flex items-center justify-between gap-4">
             <Heading heading={"Payroll Management"} />
-            <PermissionWrapper
-              permissions={[PERMISSION.MANAGE_PAYROLL, PERMISSION.CREATE_PAYROLL]}
-            >
-              <button
-                type="button"
-                onClick={() => setWpsImportOpen(true)}
-                className="bg-primary text-white px-3 py-2 rounded-xl flex items-center gap-2 text-sm h-10 hover:opacity-90"
+            <div className="flex items-center gap-2">
+              {id && (
+                <PermissionWrapper
+                  permissions={[
+                    PERMISSION.MANAGE_PAYROLL,
+                    PERMISSION.VIEW_PAYROLL,
+                  ]}
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadWpsSif({ date: sifDate, company: id })
+                    }
+                    disabled={!id || !sifDate || isDownloadingSif}
+                    className="border border-primary text-primary px-3 py-2 rounded-xl flex items-center gap-2 text-sm h-10 hover:bg-primary/5 disabled:opacity-50"
+                  >
+                    <FiDownload />
+                    {isDownloadingSif ? "Downloading..." : "Download SIF"}
+                  </button>
+                </PermissionWrapper>
+              )}
+              <PermissionWrapper
+                permissions={[
+                  PERMISSION.MANAGE_PAYROLL,
+                  PERMISSION.CREATE_PAYROLL,
+                ]}
               >
-                <FiUpload />
-                Import WPS
-              </button>
-            </PermissionWrapper>
+                <button
+                  type="button"
+                  onClick={() => setWpsImportOpen(true)}
+                  className="bg-primary text-white px-3 py-2 rounded-xl flex items-center gap-2 text-sm h-10 hover:opacity-90"
+                >
+                  <FiUpload />
+                  Import WPS
+                </button>
+              </PermissionWrapper>
+            </div>
           </div>
         <CommonFilter
           showSearch
