@@ -1,10 +1,11 @@
 import { FaRegEdit } from "react-icons/fa";
 import { getValue } from "../../../utils/object";
-import { FaDownload, FaEye } from "react-icons/fa6";
+import { FaDownload, FaEye, FaFilePdf } from "react-icons/fa6";
 import { FiRefreshCw } from "react-icons/fi";
 import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { PERMISSION } from "../../../config/permissions.config";
 import { IPayrollResult } from "../../../interface/payroll/payroll.interface";
+import { useDownloadCashReceipt } from "../../../hooks/payroll/cashReceipt.hook";
 // import { RiDeleteBin6Line } from "react-icons/ri";
 import { format } from "date-fns";
 
@@ -34,6 +35,12 @@ const PayrollTable: React.FC<ShiftsProps> = ({
   onDownLoad,
   checkedBoxes,
 }) => {
+  const {
+    mutateAsync: downloadCashReceipt,
+    isPending: isDownloadingReceipt,
+    downloadingId,
+  } = useDownloadCashReceipt();
+
   return (
     <>
       {data &&
@@ -199,6 +206,36 @@ const PayrollTable: React.FC<ShiftsProps> = ({
                       >
                         <FaEye className="text-error" />
                       </button>
+
+                      {String(getValue(item, "paymentMethod") || "").toLowerCase() ===
+                        "cash" && (
+                        <PermissionWrapper
+                          permissions={[
+                            PERMISSION.MANAGE_PAYROLL,
+                            PERMISSION.VIEW_PAYROLL,
+                          ]}
+                        >
+                          <button
+                            type="button"
+                            title="Download Cash Receipt"
+                            disabled={
+                              isDownloadingReceipt && downloadingId === item._id
+                            }
+                            className="dark:hover:bg-gray-700 hover:bg-gray-200 w-7 h-7 flex items-center justify-center rounded-full disabled:opacity-50"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              downloadCashReceipt({
+                                id: item._id,
+                                fileName: `cash-receipt-${
+                                  item?.employee?.name || item._id
+                                }.pdf`,
+                              });
+                            }}
+                          >
+                            <FaFilePdf className="text-emerald-600" />
+                          </button>
+                        </PermissionWrapper>
+                      )}
                     </>
                   )}
                 </div>

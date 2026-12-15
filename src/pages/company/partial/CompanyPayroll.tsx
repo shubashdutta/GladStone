@@ -23,6 +23,8 @@ import Heading from "../../../components/table/Heading";
 
 import SpecificMonth from "../../payroll/modal/SpecificMonth";
 import WpsImportModal from "../../payroll/modal/WpsImportModal";
+import WpsReconciliation from "../../payroll/WpsReconciliation";
+import WpsTransactionsTable from "../../payroll/table/WpsTransactionsTable";
 import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { FiUpload } from "react-icons/fi";
 import { PERMISSION } from "../../../config/permissions.config";
@@ -43,6 +45,9 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
 
   const [specificMonth, setSpecificMonth] = useState<boolean>(false);
   const [wpsImportOpen, setWpsImportOpen] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<
+    "payment" | "reconciliation" | "transactions"
+  >("payment");
 
   const toDateFormat = toDate && formatDate(toDate, "YYYY-MM-DD");
   const fromDateFormat = formDate && formatDate(formDate, "YYYY-MM-DD");
@@ -234,21 +239,66 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
   return (
     <>
       <div className="px-8">
-        <div className="flex items-center justify-between gap-4">
-          <Heading heading={"Payroll Management"} />
-          <PermissionWrapper
-            permissions={[PERMISSION.MANAGE_PAYROLL, PERMISSION.CREATE_PAYROLL]}
+        <div className="flex gap-5 mb-4">
+          <button
+            type="button"
+            onClick={() => setActiveTab("payment")}
+            className={`px-4 py-2 ${
+              activeTab === "payment"
+                ? "border-b-2 border-blue-500 text-blue-500"
+                : "border-b-2 border-transparent text-gray-500"
+            }`}
           >
-            <button
-              type="button"
-              onClick={() => setWpsImportOpen(true)}
-              className="bg-primary text-white px-3 py-2 rounded-xl flex items-center gap-2 text-sm h-10 hover:opacity-90"
-            >
-              <FiUpload />
-              Import WPS
-            </button>
-          </PermissionWrapper>
+            Payment
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("reconciliation")}
+            className={`px-4 py-2 ${
+              activeTab === "reconciliation"
+                ? "border-b-2 border-blue-500 text-blue-500"
+                : "border-b-2 border-transparent text-gray-500"
+            }`}
+          >
+            Reconciliation
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("transactions")}
+            className={`px-4 py-2 ${
+              activeTab === "transactions"
+                ? "border-b-2 border-blue-500 text-blue-500"
+                : "border-b-2 border-transparent text-gray-500"
+            }`}
+          >
+            Transactions
+          </button>
         </div>
+      </div>
+
+      {activeTab === "reconciliation" ? (
+        <WpsReconciliation company={id} />
+      ) : activeTab === "transactions" ? (
+        <div className="px-8 pb-8">
+          <WpsTransactionsTable company={id} />
+        </div>
+      ) : (
+        <div className="px-8">
+          <div className="flex items-center justify-between gap-4">
+            <Heading heading={"Payroll Management"} />
+            <PermissionWrapper
+              permissions={[PERMISSION.MANAGE_PAYROLL, PERMISSION.CREATE_PAYROLL]}
+            >
+              <button
+                type="button"
+                onClick={() => setWpsImportOpen(true)}
+                className="bg-primary text-white px-3 py-2 rounded-xl flex items-center gap-2 text-sm h-10 hover:opacity-90"
+              >
+                <FiUpload />
+                Import WPS
+              </button>
+            </PermissionWrapper>
+          </div>
         <CommonFilter
           showSearch
           showCSV={true}
@@ -323,7 +373,8 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
           setIsOpen={setWpsImportOpen}
           onSuccess={() => payrollRefetch()}
         />
-      </div>
+        </div>
+      )}
     </>
   );
 };
