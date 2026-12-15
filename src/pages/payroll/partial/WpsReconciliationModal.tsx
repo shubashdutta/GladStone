@@ -221,10 +221,19 @@ const WpsReconciliationModal: React.FC<WpsReconciliationModalProps> = ({
                             {reconciliation?.wps?.amount ?? 0} (
                             {reconciliation?.wps?.count ?? 0})
                           </div>
-                          <div className="text-xs text-gray-600 mt-1">
-                            Paid: {reconciliation?.wps?.paid ?? 0} • Pending:{" "}
-                            {reconciliation?.wps?.pending ?? 0} • Failed:{" "}
-                            {reconciliation?.wps?.failed ?? 0}
+                          <div className="text-xs text-gray-600 mt-1 space-y-0.5">
+                            <div>
+                              Paid: {reconciliation?.wps?.paid?.count ?? 0} (
+                              {reconciliation?.wps?.paid?.amount ?? 0})
+                            </div>
+                            <div>
+                              Pending: {reconciliation?.wps?.pending?.count ?? 0}{" "}
+                              ({reconciliation?.wps?.pending?.amount ?? 0})
+                            </div>
+                            <div>
+                              Failed: {reconciliation?.wps?.failed?.count ?? 0} (
+                              {reconciliation?.wps?.failed?.amount ?? 0})
+                            </div>
                           </div>
                         </div>
 
