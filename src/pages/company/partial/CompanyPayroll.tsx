@@ -28,6 +28,7 @@ import WpsTransactionsTable from "../../payroll/table/WpsTransactionsTable";
 import PermissionWrapper from "../../../layout/PermissionWrapper";
 import { FiDownload, FiUpload } from "react-icons/fi";
 import { useDownloadWpsSif } from "../../../hooks/payroll/wpsSif.hook";
+import { downloadWpsSample } from "../../../lib/export/downloadWpsSample";
 import { PERMISSION } from "../../../config/permissions.config";
 import PATH from "../../../constants/path";
 import { format } from "date-fns";
@@ -317,14 +318,24 @@ const CompanyPayroll = ({ id }: { id: string | undefined }) => {
                   PERMISSION.CREATE_PAYROLL,
                 ]}
               >
-                <button
-                  type="button"
-                  onClick={() => setWpsImportOpen(true)}
-                  className="bg-primary text-white px-3 py-2 rounded-xl flex items-center gap-2 text-sm h-10 hover:opacity-90"
-                >
-                  <FiUpload />
-                  Import WPS
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => void downloadWpsSample()}
+                    className="border border-primary text-primary px-3 py-2 rounded-xl flex items-center gap-2 text-sm h-10 hover:bg-primary/10"
+                  >
+                    <FiDownload />
+                    Export WPS Sample
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setWpsImportOpen(true)}
+                    className="bg-primary text-white px-3 py-2 rounded-xl flex items-center gap-2 text-sm h-10 hover:opacity-90"
+                  >
+                    <FiUpload />
+                    Import WPS
+                  </button>
+                </div>
               </PermissionWrapper>
             </div>
           </div>

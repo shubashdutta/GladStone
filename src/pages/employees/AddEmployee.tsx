@@ -90,6 +90,13 @@ const AddEmployee: React.FC = () => {
     emiratesId: "",
     client: "",
     entryPermitId: "",
+    vendor: "",
+    vendorBranch: "",
+    molPersonId: "",
+    accountNumber: "",
+    bankName: "",
+    iban: "",
+    bankRoutingCode: "",
     cv: "",
     contract: "",
     jobDetailsDoc: "",
@@ -103,7 +110,7 @@ const AddEmployee: React.FC = () => {
       expiryDate: `${emiratesExpiryDate.year}-${emiratesExpiryDate.month}-${emiratesExpiryDate.day}`,
     },
     entryPermit: {
-      issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
+      arrivalDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
       expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
     },
     joiningDate: `${joiningDate.year}-${joiningDate.month}-${joiningDate.day}`,
@@ -229,8 +236,25 @@ const AddEmployee: React.FC = () => {
         formData.append("workType", employeeFormData.workType);
         formData.append("joiningDate", employeeFormData.joiningDate);
 
+        const optionalFields: Array<keyof typeof employeeFormData> = [
+          "visaId",
+          "vendor",
+          "vendorBranch",
+          "molPersonId",
+          "accountNumber",
+          "bankName",
+          "iban",
+          "bankRoutingCode",
+        ];
+        optionalFields.forEach((field) => {
+          const val = employeeFormData[field];
+          if (!checkIfEmpty(val)) {
+            formData.append(field, String(val).trim());
+          }
+        });
+
         const entryPermitData = {
-          issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
+          arrivalDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
           expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
           idNumber: employeeFormData.entryPermitId,
         };
