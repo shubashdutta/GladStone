@@ -5,7 +5,7 @@ import Heading from "../../components/table/Heading";
 import { getValue } from "../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 import { debounceApi } from "../../utils/debounce";
-import Pagination from "../../components/pagination/CustomPagination";
+import { CustomPagination, usePaginationState } from "../../lib/pagination";
 import DeleteModal from "../../components/modal/DeleteModal";
 import {
   useDeletePayroll,
@@ -53,7 +53,8 @@ const Payroll = () => {
   const [updateStatus, setUpdateStatus] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  const { currentPage, limit, handlePageChange, getPaginationProps } =
+    usePaginationState({ initialPage: 1, initialPageSize: 100 });
   const [selectedVendor, setSelectedVendor] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
   const [paymentStatus, setPaymentStatus] = useState("");
@@ -93,7 +94,7 @@ const Payroll = () => {
   const toDateFormat = toDate && formatDate(toDate, "YYYY-MM-DD");
   const fromDateFormat = formDate && formatDate(formDate, "YYYY-MM-DD");
   const { data: allPayrollsData, refetch: payrollRefetch } = useGetAllPayroll({
-    limit: 100,
+    limit,
     page: currentPage,
     searchQuery: searchQuery,
     filter: {
@@ -124,6 +125,21 @@ const Payroll = () => {
       debounceSearchUser.cancel();
     };
   }, [searchValue]);
+
+  useEffect(() => {
+    handlePageChange(1);
+  }, [
+    searchQuery,
+    globalClient,
+    globalWorkstation,
+    toDate,
+    formDate,
+    globalCompany,
+    selectedVendor,
+    paymentMethod,
+    paymentStatus,
+    handlePageChange,
+  ]);
 
   useEffect(() => {
     payrollRefetch();
@@ -233,10 +249,6 @@ const Payroll = () => {
     }
   };
 
-  const handlePageChange = (data: any) => {
-    const currentPage = data.selected + 1;
-    setCurrentPage(currentPage);
-  };
   const exportHeaders = [
     { label: "S.N", key: "serialNumber" },
     { label: "NAME", key: "employee.name" },
@@ -258,6 +270,11 @@ const Payroll = () => {
   ];
 
   const exportData = allPayrollsData?.payrolls?.results || [];
+  const totalItems =
+    allPayrollsData?.payrolls?.totalCount ??
+    (allPayrollsData?.payrolls?.totalPages
+      ? allPayrollsData.payrolls.totalPages * limit
+      : exportData.length);
 
   const updated = exportData?.map((item: any, index: number) => {
     return {
@@ -406,10 +423,7 @@ const Payroll = () => {
             />
           }
         />
-        <Pagination
-          handlePageChange={handlePageChange}
-          total={getValue(allPayrollsData, "payrolls.totalPages")}
-        />
+        <CustomPagination {...getPaginationProps(totalItems)} />
 
         <UpdatePayrollDataModal
           visible={updateVisible}
