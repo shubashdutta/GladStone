@@ -38,6 +38,8 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
   showCompany = false,
   loadFilterOptions = true,
   preventSearchSubmit = false,
+  responsiveLayout = false,
+  extraFilters,
 }) => {
   const {
     globalClient,
@@ -138,16 +140,24 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
 
   return (
     <div
-      className="w-full overflow-x-auto bg-tableColor rounded-t-xl"
+      className={`w-full bg-tableColor rounded-t-xl ${
+        responsiveLayout ? "min-w-0 overflow-x-visible" : "overflow-x-auto"
+      }`}
       style={{
         scrollbarWidth: "thin",
       }}
     >
-      <div className=" px-5 py-3 flex md:justify-between gap-5 ">
-        <div className="flex  space-x-5">
+      <div className={responsiveLayout
+        ? "px-5 py-3 flex flex-wrap items-center justify-between gap-3"
+        : " px-5 py-3 flex md:justify-between gap-5 "
+      }>
+        <div className={responsiveLayout
+          ? "flex min-w-0 max-w-full flex-wrap items-center gap-3"
+          : "flex  space-x-5"
+        }>
           {showCSV && (
             <div
-              className="bg-white border border-[#bfc2c8] px-3 rounded-lg mt-1 h-8 flex items-center justify-center"
+              className={`bg-white border border-[#bfc2c8] px-3 rounded-lg h-8 flex items-center justify-center ${responsiveLayout ? "" : "mt-1"}`}
               onClick={handlExport}
             >
               <LuUpload className="text-xl text-secondaryText " />
@@ -168,7 +178,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
 
           {showSearch && (
             <form
-              className="lg:pr-3"
+              className={responsiveLayout ? "w-full sm:w-52" : "lg:pr-3"}
               action="#"
               method="GET"
               onSubmit={preventSearchSubmit ? (event) => event.preventDefault() : undefined}
@@ -176,7 +186,7 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
               <label htmlFor="users-search" className="sr-only">
                 Search
               </label>
-              <div className="relative mt-1 lg:w-52 xl:w-56">
+              <div className={responsiveLayout ? "relative w-full" : "relative mt-1 lg:w-52 xl:w-56"}>
                 <input
                   type="text"
                   name="email"
@@ -195,9 +205,9 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
           )}
           {showCompany && (
             <>
-              <div className="flex items-center ">
+              <div className={responsiveLayout ? "flex w-full items-center sm:w-auto" : "flex items-center "}>
                 <select
-                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-1.5"
+                  className={`bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block p-1.5 ${responsiveLayout ? "w-full sm:w-[150px]" : "w-[150px]"}`}
                   value={globalCompany}
                   style={{
                     textOverflow: "ellipsis",
@@ -228,9 +238,9 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
           )}
           {showWorkstation && (
             <>
-              <div className="flex items-center">
+              <div className={responsiveLayout ? "flex w-full items-center sm:w-auto" : "flex items-center"}>
                 <select
-                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-1.5"
+                  className={`bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block p-1.5 ${responsiveLayout ? "w-full sm:w-[150px]" : "w-[150px]"}`}
                   value={globalClient}
                   style={{
                     textOverflow: "ellipsis",
@@ -258,9 +268,9 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
                 </select>
               </div>
               {globalClient?.length > 0 && (
-                <div className="flex items-center">
+                <div className={responsiveLayout ? "flex w-full items-center sm:w-auto" : "flex items-center"}>
                   <select
-                    className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-[150px] p-1.5"
+                    className={`bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block p-1.5 ${responsiveLayout ? "w-full sm:w-[150px]" : "w-[150px]"}`}
                     value={globalWorkstation}
                     style={{
                       textOverflow: "ellipsis",
@@ -290,8 +300,12 @@ const CommonFilter: React.FC<CommonFilterProps> = ({
               )}
             </>
           )}
+          {extraFilters}
         </div>
-        <div className="flex gap-5 h-10">
+        <div className={responsiveLayout
+          ? "flex max-w-full flex-wrap items-center gap-3"
+          : "flex gap-5 h-10"
+        }>
           {showExtraButton && (
             <Button
               title={extraButtonName!}

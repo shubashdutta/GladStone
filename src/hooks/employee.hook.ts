@@ -16,9 +16,11 @@ export const useGetAllEmployee = ({
   refetchData = false,
   filter = null as Record<string, any> | null,
   searchQuery = "",
+  enabled = true,
 }) =>
   useQuery({
     queryKey: [EMPLOYEE_QUERY.employee, limit, page, refetchData, searchQuery],
+    enabled,
     queryFn: () => {
       const filterQuery = filter
         ? `&filter=${encodeURIComponent(JSON.stringify(filter))}`

@@ -10,16 +10,19 @@ import {
   useUpdateSettlement,
 } from "@/hooks/usesettlement.hook";
 
-import type { CreateSettlementPayload } from "@/service/settlements.service";
-
 import SettlementForm from "./SettlementForm";
 import SettlementDirectory from "./SettlementDirectory";
 import SettlementSummary from "./SettlementSummary";
+import {
+  createAdjustment,
+  createEmptyForm,
+  createSettlementPayload,
+  getBreakdown,
+} from "./settlementUtils";
 
 import type {
   EmployeeOption,
   SettlementAdjustment,
-  SettlementBreakdown,
   SettlementFormData,
   SettlementRecord,
   SettlementSummaryData,
@@ -67,24 +70,6 @@ interface SettlementApiResponse {
   };
 }
 
-const createAdjustment = (): SettlementAdjustment => ({
-  id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-  label: "",
-  type: "earning",
-  amount: 0,
-  remarks: "",
-});
-
-const createEmptyForm = (): SettlementFormData => ({
-  employee: "",
-  exitType: "resignation",
-  reason: "",
-  lastWorkingDate: new Date().toISOString().slice(0, 10),
-  gratuityOverride: 0,
-  leaveEncashmentDays: 0,
-  adjustments: [],
-});
-
 const normalizeSettlement = (item: ApiSettlement): SettlementRecord => {
   const employee = item.employee;
 
@@ -112,41 +97,6 @@ const normalizeSettlement = (item: ApiSettlement): SettlementRecord => {
     totalDeductions: Number(item.totalDeductions ?? 0),
     netPayable: Number(item.netPayable ?? 0),
     status: item.status,
-  };
-};
-
-const getBreakdown = (
-  record: SettlementFormData | SettlementRecord,
-): SettlementBreakdown => {
-  if ("netPayable" in record && record.netPayable !== undefined) {
-    const gratuity = Number(record.gratuityOverride ?? 0);
-    const totalEarnings = Number(record.totalEarnings ?? 0);
-
-    return {
-      gratuity,
-      earnings: totalEarnings - gratuity,
-      deductions: Number(record.totalDeductions ?? 0),
-      netTotal: Number(record.netPayable),
-    };
-  }
-
-  const { earnings, deductions } = record.adjustments.reduce(
-    (acc, adj) => {
-      const amount = Number(adj.amount) || 0;
-      if (adj.type === "earning") acc.earnings += amount;
-      else acc.deductions += amount;
-      return acc;
-    },
-    { earnings: 0, deductions: 0 },
-  );
-
-  const gratuity = Number(record.gratuityOverride) || 0;
-
-  return {
-    gratuity,
-    earnings,
-    deductions,
-    netTotal: gratuity + earnings - deductions,
   };
 };
 
@@ -254,22 +204,7 @@ const SettlementPage: React.FC = () => {
       return;
     }
 
-    const payload: CreateSettlementPayload = {
-      employee: formData.employee,
-      exitType: formData.exitType,
-      reason: formData.reason.trim(),
-      lastWorkingDate: formData.lastWorkingDate,
-      gratuityOverride: Number(formData.gratuityOverride) || 0,
-      leaveEncashmentDays: Number(formData.leaveEncashmentDays) || 0,
-      adjustments: formData.adjustments
-        .filter((adj) => adj.label.trim() || adj.amount > 0)
-        .map((adj) => ({
-          label: adj.label.trim() || "Adjustment",
-          type: adj.type,
-          amount: Number(adj.amount) || 0,
-          remarks: adj.remarks?.trim() || "",
-        })),
-    };
+    const payload = createSettlementPayload(formData);
 
     try {
       if (editingId) {

@@ -13,6 +13,7 @@ interface ShiftsProps {
   data: IPayrollResult[];
   showCheckBox?: boolean;
   showAction?: boolean;
+  showVendor?: boolean;
   handleChange?: (e: any) => void;
   checkedBoxes: string[];
   masterChecked: boolean;
@@ -27,6 +28,7 @@ const PayrollTable: React.FC<ShiftsProps> = ({
   data,
   showCheckBox = true,
   showAction = true,
+  showVendor = false,
   handleChange,
   onEdit,
   onStatusClick,
@@ -66,6 +68,11 @@ const PayrollTable: React.FC<ShiftsProps> = ({
             <td className="font-medium text-sm text-start p-5 ">
               {item?.company?.name}
             </td>
+            {showVendor && (
+              <td className="font-medium text-sm text-start p-5 ">
+                {item?.vendor?.companyName || "-"}
+              </td>
+            )}
             <td className="font-medium text-sm text-start p-5 ">
               {item?.client?.name}
             </td>

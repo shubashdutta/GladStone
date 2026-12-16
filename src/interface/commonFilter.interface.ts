@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export interface CommonFilterProps {
   buttonName?: string;
   extraButtonName?: string;
@@ -25,6 +27,8 @@ export interface CommonFilterProps {
   showCompany?: boolean;
   loadFilterOptions?: boolean;
   preventSearchSubmit?: boolean;
+  responsiveLayout?: boolean;
+  extraFilters?: ReactNode;
 }
 
 export interface ICompany {
