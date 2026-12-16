@@ -34,6 +34,11 @@ type DateDetails = {
   expiryDate: string;
 };
 
+type EntryPermitDetails = {
+  arrivalDate: string;
+  expiryDate: string;
+};
+
 type EmployeeDetails = {
   company: string;
   companyBranch: string;
@@ -46,6 +51,13 @@ type EmployeeDetails = {
   nationality: string;
   gender: string;
   visaId: string;
+  vendor: string;
+  vendorBranch: string;
+  molPersonId: string;
+  accountNumber: string;
+  bankName: string;
+  iban: string;
+  bankRoutingCode: string;
   basicSalary: number;
   workingHours: number;
   workingDays: number;
@@ -59,7 +71,7 @@ type EmployeeDetails = {
   emirateIdDetails: DateDetails;
   passportNumber: string;
   joiningDate: string;
-  entryPermit: DateDetails;
+  entryPermit: EntryPermitDetails;
   client: string;
   cv: any;
   contract: any;
@@ -127,6 +139,13 @@ const EditEmployee: React.FC = () => {
     passportId: "",
     emiratesId: "",
     visaId: "",
+    vendor: "",
+    vendorBranch: "",
+    molPersonId: "",
+    accountNumber: "",
+    bankName: "",
+    iban: "",
+    bankRoutingCode: "",
     entryPermitId: "",
     basicSalary: 0,
     workingHours: 0,
@@ -140,7 +159,7 @@ const EditEmployee: React.FC = () => {
     contract: "",
     jobDetailsDoc: "",
     entryPermit: {
-      issueDate: `${entryPermitIssueDate?.year}-${entryPermitIssueDate?.month}-${entryPermitIssueDate?.day}`,
+      arrivalDate: `${entryPermitIssueDate?.year}-${entryPermitIssueDate?.month}-${entryPermitIssueDate?.day}`,
       expiryDate: `${entryPermitExpiryDate?.year}-${entryPermitExpiryDate?.month}-${entryPermitExpiryDate?.day}`,
     },
     passport: {
@@ -271,6 +290,23 @@ const EditEmployee: React.FC = () => {
           formData.append("companyBranch", employeeFormData.companyBranch);
         }
 
+        const optionalFields: Array<keyof EmployeeDetails> = [
+          "visaId",
+          "vendor",
+          "vendorBranch",
+          "molPersonId",
+          "accountNumber",
+          "bankName",
+          "iban",
+          "bankRoutingCode",
+        ];
+        optionalFields.forEach((field) => {
+          const val = employeeFormData[field];
+          if (!checkIfEmpty(val)) {
+            formData.append(field, String(val).trim());
+          }
+        });
+
         const passportData = {
           ...employeeFormData.passport,
           idNumber: employeeFormData.passportId,
@@ -285,7 +321,8 @@ const EditEmployee: React.FC = () => {
           documents: emiratesFiles,
         };
         const entryPermitData = {
-          ...employeeFormData.entryPermit,
+          arrivalDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
+          expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
           idNumber: employeeFormData.entryPermitId,
           documents: entryPermitFiles,
         };
@@ -376,7 +413,14 @@ const EditEmployee: React.FC = () => {
         month: entryPermitIssueMonth,
         day: entryPermitIssueDay,
       } = getYearMonthDay(
-        getValue(singleEmployeeDetails, "legalDocuments.entryPermit.issueDate")
+        getValue(
+          singleEmployeeDetails,
+          "legalDocuments.entryPermit.arrivalDate"
+        ) ||
+          getValue(
+            singleEmployeeDetails,
+            "legalDocuments.entryPermit.issueDate"
+          )
       );
       setEntryPermitIssueDate({
         year: entryPermitIssueYear,
@@ -514,6 +558,47 @@ const EditEmployee: React.FC = () => {
             singleEmployeeDetails,
             "legalDocuments.entryPermit.idNumber"
           ) || "",
+        visaId:
+          getValue(singleEmployeeDetails, "legalDocuments.visa.idNumber") ||
+          getValue(singleEmployeeDetails, "visaId") ||
+          "",
+        vendor:
+          getValue(
+            singleEmployeeDetails,
+            "employmentInformation.vendorDetails._id"
+          ) ||
+          getValue(singleEmployeeDetails, "vendor._id") ||
+          getValue(singleEmployeeDetails, "vendor") ||
+          "",
+        vendorBranch:
+          getValue(
+            singleEmployeeDetails,
+            "employmentInformation.vendorBranchDetails._id"
+          ) ||
+          getValue(singleEmployeeDetails, "vendorBranch._id") ||
+          getValue(singleEmployeeDetails, "vendorBranch") ||
+          "",
+        molPersonId:
+          getValue(singleEmployeeDetails, "personalDetails.molPersonId") ||
+          getValue(singleEmployeeDetails, "molPersonId") ||
+          "",
+        accountNumber:
+          getValue(singleEmployeeDetails, "bankDetails.accountNumber") ||
+          getValue(singleEmployeeDetails, "personalDetails.accountNumber") ||
+          getValue(singleEmployeeDetails, "accountNumber") ||
+          "",
+        bankName:
+          getValue(singleEmployeeDetails, "bankDetails.bankName") ||
+          getValue(singleEmployeeDetails, "bankName") ||
+          "",
+        iban:
+          getValue(singleEmployeeDetails, "bankDetails.iban") ||
+          getValue(singleEmployeeDetails, "iban") ||
+          "",
+        bankRoutingCode:
+          getValue(singleEmployeeDetails, "bankDetails.bankRoutingCode") ||
+          getValue(singleEmployeeDetails, "bankRoutingCode") ||
+          "",
         basicSalary:
           getValue(
             singleEmployeeDetails,
@@ -554,7 +639,7 @@ const EditEmployee: React.FC = () => {
         },
         joiningDate: `${joiningDate.year}-${joiningDate.month}-${joiningDate.day}`,
         entryPermit: {
-          issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
+          arrivalDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
           expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
         },
       }));
@@ -667,7 +752,7 @@ const EditEmployee: React.FC = () => {
       },
       entryPermit: {
         ...prevData.entryPermit,
-        issueDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
+        arrivalDate: `${entryPermitIssueDate.year}-${entryPermitIssueDate.month}-${entryPermitIssueDate.day}`,
         expiryDate: `${entryPermitExpiryDate.year}-${entryPermitExpiryDate.month}-${entryPermitExpiryDate.day}`,
       },
       joiningDate: `${joiningDate.year}-${joiningDate.month}-${joiningDate.day}`,
