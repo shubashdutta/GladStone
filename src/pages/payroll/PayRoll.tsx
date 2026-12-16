@@ -71,7 +71,7 @@ const Payroll = () => {
   useEffect(() => {
     const debounceSearchUser = debounceApi(
       () => setSearchQuery(searchValue),
-      1000
+      1000,
     );
     debounceSearchUser();
 
@@ -163,7 +163,7 @@ const Payroll = () => {
   useEffect(() => {
     const debounceSearchUser = debounceApi(
       () => setSearchQuery(searchValue),
-      1000
+      1000,
     );
     debounceSearchUser();
 
@@ -227,7 +227,7 @@ const Payroll = () => {
     }
   }, [exportData, selectedMonth]);
   const filterData = updated?.filter((item: any) =>
-    checkedBoxes.includes(item?._id)
+    checkedBoxes.includes(item?._id),
   );
 
   return (
