@@ -13,8 +13,10 @@ interface Props {
   style?: boolean;
   options?: Option[];
   required?: boolean;
+  disabled?: boolean;
   setContinentId?: (value: string) => void;
   handleChange?: (val: string) => void;
+  onValueChange?: (value: string) => void;
   setSelectValue?: any;
 }
 
@@ -26,7 +28,9 @@ const CustomSelect: React.FC<Props> = ({
   options,
   setContinentId,
   required,
+  disabled,
   handleChange,
+  onValueChange,
   setSelectValue,
 }) => {
   const {
@@ -42,6 +46,8 @@ const CustomSelect: React.FC<Props> = ({
 
   const onChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedOption = event.target.value;
+
+    onValueChange?.(selectedOption);
 
     if (handleChange) {
       handleChange(selectedOption);
@@ -64,6 +70,7 @@ const CustomSelect: React.FC<Props> = ({
       >
         <select
           defaultValue={defaultValue}
+          disabled={disabled}
           className={`w-full outline-none py-3 pl-4 rounded-md   border border-[#CACACA]
            text-sm text-slate-500 `}
           {...register(`${name}`, {

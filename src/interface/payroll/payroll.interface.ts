@@ -16,6 +16,7 @@ export interface IPayrollResult {
   client: IPayrollClient;
   workStation: IPayrollWorkStation;
   company: IPayrollCompany;
+  vendor?: { _id: string; companyName: string } | null;
   totalPresentDay: number;
   advanceSalaryAmount: number;
   leaveTaken: number;

@@ -14,7 +14,9 @@ import { Outlet, useNavigate } from "react-router-dom";
 import {
   useDeleteExpenses,
   useGetAllExpenses,
+  useGetAllExpensesCategory,
 } from "../../hooks/finance/expenses.hook";
+import { useGetAllCompanyBranch } from "../../hooks/company.hook";
 import AddExpenseModal from "../../components/modal/finance/AddExpenseModal";
 import UpdateExpensesModal from "../../components/modal/finance/UpdateExpenseModal";
 import ExpensesTable from "../../components/table/fininace/income/ExpensesTable";
@@ -22,9 +24,17 @@ import { PERMISSION } from "../../config/permissions.config";
 import { get } from "../../api/client";
 import { exportToCSV } from "../../utils/export";
 import { useAuthContext } from "../../hooks/contextConsumer.hook";
+import { formatDate } from "../../utils/date";
+
+const PAYMENT_METHOD_OPTIONS = [
+  { value: "cash", label: "Cash" },
+  { value: "bank_transfer", label: "Bank Transfer" },
+  { value: "card", label: "Card" },
+  { value: "cheque", label: "Cheque" },
+];
 
 const Expenses = () => {
-  const { formDate, toDate } = useAuthContext();
+  const { formDate, toDate, setFormDate, setToDate } = useAuthContext();
   const [clientId, setClientId] = useState<string>("");
   const [visible, setVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -34,6 +44,12 @@ const Expenses = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [expenseData, setExpenseData] = useState([]);
   const [refetchData, setRefetchData] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedBranch, setSelectedBranch] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("");
+  const [fromDateInput, setFromDateInput] = useState("");
+  const [toDateInput, setToDateInput] = useState("");
+
   const getDefaultDateRange = () => {
     const currentYear = new Date().getFullYear();
     const startDate = `${currentYear}-01-01`;
@@ -46,32 +62,71 @@ const Expenses = () => {
   };
   const { defaultFromDate, defaultToDate } = getDefaultDateRange();
 
-  const fromDates = formDate || defaultFromDate;
-  const toDates = toDate || defaultToDate;
+  useEffect(() => {
+    setFromDateInput(formDate ? formatDate(formDate, "YYYY-MM-DD") : "");
+  }, [formDate]);
+
+  useEffect(() => {
+    setToDateInput(toDate ? formatDate(toDate, "YYYY-MM-DD") : "");
+  }, [toDate]);
+
+  const { data: categoriesResponse, isLoading: categoriesLoading } =
+    useGetAllExpensesCategory({
+      page: 1,
+      limit: 100,
+    });
+  const categoryCandidate = Array.isArray(categoriesResponse)
+    ? categoriesResponse
+    : categoriesResponse?.categories ||
+      categoriesResponse?.expenses ||
+      categoriesResponse?.data?.categories ||
+      categoriesResponse?.data?.expenses ||
+      categoriesResponse?.data ||
+      [];
+  const categories = (
+    Array.isArray(categoryCandidate) ? categoryCandidate : []
+  ).filter((item: any) => !item?.isDeleted);
+
+  const { data: branchesResponse, isLoading: branchesLoading } =
+    useGetAllCompanyBranch({
+      page: 1,
+      limit: 100,
+      refetchData: false,
+    });
+  const branches = branchesResponse?.companyBranches?.results ?? [];
+
+  const fromDates = fromDateInput || defaultFromDate;
+  const toDates = toDateInput || defaultToDate;
+  const activeFilter = {
+    fromDate: fromDates,
+    toDate: toDates,
+    ...(selectedCategory && { category: selectedCategory }),
+    ...(selectedBranch && { companyBranch: selectedBranch }),
+    ...(paymentMethod && { paymentMethod }),
+  };
+
   const { data: allExpensesData, isLoading: expenseLoading } =
     useGetAllExpenses({
       limit: 10,
       page: currentPage,
       refetchData,
-      filter: {
-        fromDate: fromDates,
-        toDate: toDates,
-      },
+      filter: activeFilter,
     });
 
   const fetchSearchedEmployees = async () => {
+    const filterQuery = `&filter=${encodeURIComponent(JSON.stringify(activeFilter))}`;
     const response = await get({
-      url: `api/v1/finance/expense/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
+      url: `api/v1/finance/expense/search/?page=${currentPage}&limit=${10}&search=${searchQuery}${filterQuery}`,
     });
 
     setExpenseData(getValue(response, "expenses"));
   };
 
   useEffect(() => {
-    if (!expenseLoading && allExpensesData) {
+    if (!expenseLoading && allExpensesData && !searchQuery) {
       setExpenseData(getValue(allExpensesData, "expenses"));
     }
-  }, [allExpensesData, expenseLoading]);
+  }, [allExpensesData, expenseLoading, searchQuery]);
 
   useEffect(() => {
     const debounceSearchUser = debounceApi(
@@ -92,7 +147,15 @@ const Expenses = () => {
       setRefetchData((prev) => !prev);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+  }, [
+    searchQuery,
+    currentPage,
+    selectedCategory,
+    selectedBranch,
+    paymentMethod,
+    fromDates,
+    toDates,
+  ]);
   const navigate = useNavigate();
 
   const { mutateAsync: deleteExpenses, isPending: isDeleting } =
@@ -115,7 +178,10 @@ const Expenses = () => {
   const [masterChecked, setMasterChecked] = useState(false);
 
   const onExport = async () => {
-    const data = await get({ url: `api/v1/finance/expense` });
+    const filterQuery = encodeURIComponent(JSON.stringify(activeFilter));
+    const data = await get({
+      url: `api/v1/finance/expense?filter=${filterQuery}`,
+    });
     exportToCSV(getValue(data, "expenses.results"), "Expenses Data");
   };
 
@@ -184,6 +250,109 @@ const Expenses = () => {
           onSearchChange={onSearchChange}
           showDuration={true}
           permissions={[PERMISSION.MANAGE_FINANCE, PERMISSION.CREATE_FINANCE]}
+          extraFilters={
+            <>
+              <select
+                aria-label="Filter by category"
+                className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg p-1.5 w-[150px] shrink-0 whitespace-nowrap"
+                value={selectedCategory}
+                disabled={categoriesLoading}
+                onChange={(e) => {
+                  setSelectedCategory(e.target.value);
+                  setCurrentPage(1);
+                }}
+              >
+                <option value="">
+                  {categoriesLoading ? "Loading categories..." : "All Categories"}
+                </option>
+                {categories.map((cat: any) => (
+                  <option key={cat._id || cat.name} value={cat.name}>
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label="Filter by branch"
+                className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg p-1.5 w-[150px] shrink-0 whitespace-nowrap"
+                value={selectedBranch}
+                disabled={branchesLoading}
+                onChange={(e) => {
+                  setSelectedBranch(e.target.value);
+                  setCurrentPage(1);
+                }}
+              >
+                <option value="">
+                  {branchesLoading ? "Loading branches..." : "All Branches"}
+                </option>
+                {branches.map((branch: any) => (
+                  <option key={branch._id} value={branch._id}>
+                    {branch.branchName}
+                  </option>
+                ))}
+              </select>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <input
+                  type="date"
+                  aria-label="From date"
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg p-1.5 w-36 shrink-0"
+                  value={fromDateInput}
+                  onChange={(e) => {
+                    setFromDateInput(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                />
+                <span className="text-xs text-gray-500 shrink-0">to</span>
+                <input
+                  type="date"
+                  aria-label="To date"
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg p-1.5 w-36 shrink-0"
+                  value={toDateInput}
+                  onChange={(e) => {
+                    setToDateInput(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                />
+              </div>
+              <select
+                aria-label="Filter by payment method"
+                className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg p-1.5 w-[160px] shrink-0 whitespace-nowrap"
+                value={paymentMethod}
+                onChange={(e) => {
+                  setPaymentMethod(e.target.value);
+                  setCurrentPage(1);
+                }}
+              >
+                <option value="">All Payment Methods</option>
+                {PAYMENT_METHOD_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              {(selectedCategory ||
+                selectedBranch ||
+                paymentMethod ||
+                fromDateInput ||
+                toDateInput) && (
+                <button
+                  type="button"
+                  className="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 whitespace-nowrap shrink-0"
+                  onClick={() => {
+                    setSelectedCategory("");
+                    setSelectedBranch("");
+                    setPaymentMethod("");
+                    setFromDateInput("");
+                    setToDateInput("");
+                    setFormDate(null);
+                    setToDate(null);
+                    setCurrentPage(1);
+                  }}
+                >
+                  Clear filters
+                </button>
+              )}
+            </>
+          }
         />
         <BaseTable
           showCheckBox={true}
@@ -208,6 +377,7 @@ const Expenses = () => {
         <Pagination
           handlePageChange={handlePageChange}
           total={expenseData && getValue(expenseData, "totalPages")}
+          currentPage={currentPage}
         />
       </div>
       <DeleteModal

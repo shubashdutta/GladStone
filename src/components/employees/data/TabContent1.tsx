@@ -294,7 +294,7 @@ const TabContent1: React.FC<Props> = ({
                   />
                 </div>
                 <div className="w-full">
-                  <InputTitle title="Entry Permit Issue Date" />
+                  <InputTitle title="Arrival Date" />
                   <PassportExpiryDateChange
                     initialYear={entryPermitIssueDate.year}
                     initialMonth={entryPermitIssueDate.month}
@@ -303,7 +303,7 @@ const TabContent1: React.FC<Props> = ({
                   />
                 </div>
 
-                <div className="w-full">
+                {/* <div className="w-full">
                   <InputTitle title="Entry Permit Expiry Date" />
                   <PassportExpiryDateChange
                     initialYear={entryPermitExpiryDate.year}
@@ -311,7 +311,7 @@ const TabContent1: React.FC<Props> = ({
                     initialDay={entryPermitExpiryDate.day}
                     onPassportExpiryDateChange={onEntryPermitExpiryDateChange}
                   />
-                </div>
+                </div> */}
 
                 <div className="w-full">
                   <InputTitle title="Entry Permit Documents" />

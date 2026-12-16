@@ -26,6 +26,15 @@ import { FiUpload } from "react-icons/fi";
 import { useAuthContext } from "../../hooks/contextConsumer.hook";
 import { formatDate } from "../../utils/date";
 import { format } from "date-fns";
+import { useGetAllVendor } from "../../hooks/company/vendor.hook";
+import { StatusOptions } from "../../constants/option";
+import { useQueries } from "@tanstack/react-query";
+import { get } from "../../api/client";
+
+interface VendorOption {
+  _id: string;
+  companyName: string;
+}
 
 const Payroll = () => {
   const {
@@ -44,9 +53,41 @@ const Payroll = () => {
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [selectedVendor, setSelectedVendor] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("");
+  const [paymentStatus, setPaymentStatus] = useState("");
 
   const [specificMonth, setSpecificMonth] = useState<boolean>(false);
   const [wpsImportOpen, setWpsImportOpen] = useState<boolean>(false);
+
+  const {
+    data: vendorsData,
+    isLoading: vendorsLoading,
+    isError: vendorsError,
+  } = useGetAllVendor({ limit: 100, page: 1 });
+  const remainingVendorPages = useQueries({
+    queries: Array.from(
+      { length: Math.max(0, (vendorsData?.vendors?.totalPages ?? 1) - 1) },
+      (_, index) => {
+        const page = index + 2;
+        return {
+          queryKey: ["vendor", 100, page, false],
+          queryFn: (): Promise<{ vendors: { results: VendorOption[] } }> =>
+            get({ url: "api/v1/vendor/", params: { page, limit: 100 } }),
+        };
+      },
+    ),
+  });
+  const loadingVendors =
+    vendorsLoading || remainingVendorPages.some((query) => query.isLoading);
+  const vendorLoadError =
+    vendorsError || remainingVendorPages.some((query) => query.isError);
+  const vendors: VendorOption[] = [
+    ...(vendorsData?.vendors?.results ?? []),
+    ...remainingVendorPages.flatMap(
+      (query) => query.data?.vendors.results ?? [],
+    ),
+  ];
 
   const toDateFormat = toDate && formatDate(toDate, "YYYY-MM-DD");
   const fromDateFormat = formDate && formatDate(formDate, "YYYY-MM-DD");
@@ -60,6 +101,9 @@ const Payroll = () => {
       workStation: globalWorkstation,
       toDate: toDateFormat,
       fromDate: fromDateFormat,
+      vendor: selectedVendor,
+      paymentMethod,
+      paymentStatus,
     },
   });
   const { mutateAsync: generateMonthlyPayroll } = useGenerateMonthlyPayroll();
@@ -71,7 +115,7 @@ const Payroll = () => {
   useEffect(() => {
     const debounceSearchUser = debounceApi(
       () => setSearchQuery(searchValue),
-      1000
+      1000,
     );
     debounceSearchUser();
 
@@ -89,6 +133,9 @@ const Payroll = () => {
     toDate,
     formDate,
     globalCompany,
+    selectedVendor,
+    paymentMethod,
+    paymentStatus,
   ]);
   const methods = useForm();
 
@@ -100,6 +147,7 @@ const Payroll = () => {
   const Header: TableHeader[] = [
     { title: "NAME" },
     { title: "COMPANY" },
+    { title: "VENDOR" },
     { title: "CLIENT" },
     { title: "WORKSTATION" },
     { title: "WORKING DAYS" },
@@ -163,7 +211,7 @@ const Payroll = () => {
   useEffect(() => {
     const debounceSearchUser = debounceApi(
       () => setSearchQuery(searchValue),
-      1000
+      1000,
     );
     debounceSearchUser();
 
@@ -227,7 +275,7 @@ const Payroll = () => {
     }
   }, [exportData, selectedMonth]);
   const filterData = updated?.filter((item: any) =>
-    checkedBoxes.includes(item?._id)
+    checkedBoxes.includes(item?._id),
   );
 
   return (
@@ -265,6 +313,64 @@ const Payroll = () => {
           showDuration={true}
           showCompany={true}
           permissions={[PERMISSION.MANAGE_PAYROLL, PERMISSION.CREATE_PAYROLL]}
+          extraFilters={
+            <>
+              <div className="flex items-center shrink-0">
+                <select
+                  aria-label="Filter by vendor"
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg p-1.5 w-[150px] shrink-0"
+                  value={selectedVendor}
+                  disabled={loadingVendors || vendorLoadError}
+                  onChange={(e) => setSelectedVendor(e.target.value)}
+                >
+                  <option value="">
+                    {loadingVendors ? "Loading vendors..." : "All Vendors"}
+                  </option>
+                  {vendors.map((vendor) => (
+                    <option key={vendor._id} value={vendor._id}>
+                      {vendor.companyName}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {vendorLoadError && (
+                <span
+                  role="alert"
+                  className="self-center text-sm text-red-600 shrink-0"
+                >
+                  Unable to load vendors.
+                </span>
+              )}
+              <div className="flex items-center shrink-0">
+                <select
+                  aria-label="Filter by payment method"
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg p-1.5 w-[150px] shrink-0"
+                  value={paymentMethod}
+                  onChange={(e) => setPaymentMethod(e.target.value)}
+                >
+                  <option value="">All Payment Methods</option>
+                  {StatusOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="flex items-center shrink-0">
+                <select
+                  aria-label="Filter by payment status"
+                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg p-1.5 w-[150px] shrink-0"
+                  value={paymentStatus}
+                  onChange={(e) => setPaymentStatus(e.target.value)}
+                >
+                  <option value="">All Payment Statuses</option>
+                  <option value="paid">Paid</option>
+                  <option value="pending">Pending</option>
+                  <option value="failed">Failed</option>
+                </select>
+              </div>
+            </>
+          }
         />
         <BaseTable
           showCheckBox={true}
@@ -277,6 +383,7 @@ const Payroll = () => {
           tableCheckedData={getValue(allPayrollsData, "payrolls.results", [])}
           tableData={
             <PayrollTable
+              showVendor
               data={getValue(allPayrollsData, "payrolls.results", [])}
               onStatusClick={onStatusClick}
               checkedBoxes={checkedBoxes}
