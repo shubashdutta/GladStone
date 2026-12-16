@@ -75,11 +75,9 @@ const TabContent1: React.FC<Props> = ({
   onPassportIssueDateChange,
   onPassportExpiryDateChange,
   onEntryPermitIssueDateChange,
-  onEntryPermitExpiryDateChange,
   passportIssuedDate,
   passportExpiredDate,
   entryPermitIssueDate,
-  entryPermitExpiryDate,
 }) => {
   const methods = useForm();
   const { data: allCompanyData } = useGetAllCompany({ page: 1, limit: 100 });
