@@ -5,6 +5,7 @@ import { getValue } from "../../utils/object";
 
 const EXPENSES_QUERY = {
   expense: "expense",
+  expenseCategory: "expenseCategory",
 };
 
 export const useGetAllExpenses = ({
@@ -14,7 +15,7 @@ export const useGetAllExpenses = ({
   filter = null as Record<string, any> | null,
 }) =>
   useQuery({
-    queryKey: [EXPENSES_QUERY.expense, limit, page, refetchData],
+    queryKey: [EXPENSES_QUERY.expense, limit, page, refetchData, filter],
     queryFn: () => {
       const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
       return get({
@@ -29,7 +30,7 @@ export const useGetAllExpensesCategory = ({
   filter = null as Record<string, any> | null,
 }) =>
   useQuery({
-    queryKey: [EXPENSES_QUERY.expense, limit, page, refetchData],
+    queryKey: [EXPENSES_QUERY.expenseCategory, limit, page, refetchData, filter],
     queryFn: () => {
       const filterQuery = filter ? `&filter=${JSON.stringify(filter)}` : "";
       return get({
@@ -62,7 +63,7 @@ export const useAddExpensesCategory = () =>
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({
-        queryKey: [EXPENSES_QUERY.expense],
+        queryKey: [EXPENSES_QUERY.expenseCategory],
       });
       return response;
     },
@@ -93,7 +94,7 @@ export const useUpdateExpensesCategoryDetails = () =>
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({
-        queryKey: [EXPENSES_QUERY.expense],
+        queryKey: [EXPENSES_QUERY.expenseCategory],
       });
       return response;
     },
@@ -132,7 +133,7 @@ export const useDeleteExpensesCategory = () =>
       }),
     onSuccess: (response) => {
       queryClient.invalidateQueries({
-        queryKey: [EXPENSES_QUERY.expense],
+        queryKey: [EXPENSES_QUERY.expenseCategory],
       });
       return response;
     },
