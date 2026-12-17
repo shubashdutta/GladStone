@@ -27,7 +27,7 @@ const Company = () => {
   const [updateModal, setUpdateModal] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const { currentPage, limit, handlePageChange, getPaginationProps } =
+  const { currentPage, limit, getPaginationProps } =
     usePaginationState({ initialPage: 1, initialPageSize: 50 });
   const [companyData, setCompanyData] = useState([]);
   const [refetchData, setRefetchData] = useState(false);
