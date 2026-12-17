@@ -297,11 +297,14 @@ const AddEmployeeCompanyModal: React.FC<AddEmployeeCompanyModalProps> = ({
 
                     <div className="w-full">
                       <InputTitle title="Type" />
-                      <CustomInput
-                        type="text"
-                        name="type"
-                        placeHolder="Optional company type"
-                      />
+                      <select
+                        className="w-full outline-none py-2 pl-4 rounded-md bg-white border border-[#CACACA] text-sm text-slate-500"
+                        {...methods.register("type")}
+                      >
+                        <option value="">Select type (optional)</option>
+                        <option value="vendor">Vendor</option>
+                        <option value="self">Self</option>
+                      </select>
                     </div>
 
                     <div className="w-full">

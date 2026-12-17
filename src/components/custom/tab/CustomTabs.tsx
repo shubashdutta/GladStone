@@ -75,10 +75,17 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
             </button> */}
             <button
               onClick={() => handleSubmit(currentIndex)}
-              className="px-6 py-3 bg-gradient-to-br from-purple-500 to-purple-700 text-white rounded-lg transition duration-200"
+              className="px-6 py-3 bg-gradient-to-br from-purple-500 to-purple-700 text-white rounded-lg transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               disabled={isPending}
             >
-              Submit
+              {isPending ? (
+                <span className="flex items-center gap-2" role="status">
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  Submitting...
+                </span>
+              ) : (
+                "Submit"
+              )}
             </button>
           </>
         ) : (
