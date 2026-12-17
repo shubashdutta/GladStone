@@ -423,6 +423,11 @@ const TabContent1: React.FC<Props> = ({
     { value: "Female", label: "Female" },
   ];
 
+  const employeeTypeOptions = [
+    { value: "self", label: "Self" },
+    { value: "vendor", label: "Vendor" },
+  ];
+
   return (
     <div className="w-full">
       <FormProvider {...methods}>
@@ -472,6 +477,20 @@ const TabContent1: React.FC<Props> = ({
                     />
                   </div>
                 )}
+
+
+                <div className="w-full">
+                  <InputTitle title="Employee Type" />
+                  <CustomSelect
+                    name="employeeType"
+                    placeHolder="Select Employee Type"
+                    defaultValue={employeeFormData.employeeType || ""}
+                    options={employeeTypeOptions}
+                    handleChange={(value) => handleChange("employeeType", value)}
+                    setSelectValue={() => {}}
+                    required
+                  />
+                </div>
               </div>
             </div>
           </div>
