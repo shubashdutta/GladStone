@@ -5,95 +5,25 @@ import BaseTable, { type TableHeader } from "@/components/table/BaseTable";
 import Heading from "@/components/table/Heading";
 import { PERMISSION } from "@/config/permissions.config";
 import { exportToCSV } from "@/utils/export";
-import AddEmployeeCompanyModal from "./AddEmployeeCompanyModal";
-
-interface EmployeeCompanyRow {
-  _id: string;
-  employee: string;
-  company: string;
-  department: string;
-}
-
-const rows: EmployeeCompanyRow[] = [
-  {
-    _id: "1",
-    employee: "Alex Morgan",
-    company: "Example Company A",
-    department: "Operations",
-  },
-  {
-    _id: "2",
-    employee: "Taylor Reed",
-    company: "Example Company B",
-    department: "Finance",
-  },
-  {
-    _id: "3",
-    employee: "Jordan Lee",
-    company: "Example Company A",
-    department: "Support",
-  },
-  {
-    _id: "4",
-    employee: "Casey Bell",
-    company: "Example Company C",
-    department: "Operations",
-  },
-  {
-    _id: "5",
-    employee: "Riley Gray",
-    company: "Example Company B",
-    department: "Administration",
-  },
-  {
-    _id: "6",
-    employee: "Jamie Lane",
-    company: "Example Company C",
-    department: "Finance",
-  },
-  {
-    _id: "7",
-    employee: "Avery Parker",
-    company: "Example Company A",
-    department: "Support",
-  },
-  {
-    _id: "8",
-    employee: "Cameron Blake",
-    company: "Example Company B",
-    department: "Operations",
-  },
-  {
-    _id: "9",
-    employee: "Morgan Ellis",
-    company: "Example Company C",
-    department: "Administration",
-  },
-  {
-    _id: "10",
-    employee: "Quinn Bailey",
-    company: "Example Company A",
-    department: "Finance",
-  },
-  {
-    _id: "11",
-    employee: "Robin Hayes",
-    company: "Example Company B",
-    department: "Support",
-  },
-];
+import { useGetAllCompany } from "@/hooks/company.hook";
+import type { ICompaniesResult } from "@/interface/company/company.interface";
+import AddCompanyModal from "@/components/modal/company/companyList/AddCompanyModal";
 
 const pageSize = 5;
 const headers: TableHeader[] = [
-  { title: "EMPLOYEE" },
-  { title: "COMPANY" },
-  { title: "DEPARTMENT" },
+  { title: "COMPANY NAME" },
+  { title: "TYPE" },
+  { title: "ADDRESS" },
+  { title: "TAX NUMBER" },
+  { title: "CONTACT" },
 ];
 
 interface EmployeeCompanyTableProps {
-  data: EmployeeCompanyRow[];
+  data: ICompaniesResult[];
   checkedBoxes: string[];
   page: number;
+  isLoading: boolean;
+  isError: boolean;
   handleChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
@@ -101,13 +31,27 @@ const EmployeeCompanyTable = ({
   data,
   checkedBoxes,
   page,
+  isLoading,
+  isError,
   handleChange,
 }: EmployeeCompanyTableProps) => (
   <>
-    {data.length === 0 ? (
+    {isLoading ? (
       <tr>
-        <td colSpan={5} className="p-5 text-center text-sm text-gray-500">
-          No employee companies found.
+        <td colSpan={7} className="p-5 text-center text-sm text-gray-500">
+          Loading companies...
+        </td>
+      </tr>
+    ) : isError ? (
+      <tr>
+        <td colSpan={7} className="p-5 text-center text-sm text-red-500">
+          Failed to load companies.
+        </td>
+      </tr>
+    ) : data.length === 0 ? (
+      <tr>
+        <td colSpan={7} className="p-5 text-center text-sm text-gray-500">
+          No companies found.
         </td>
       </tr>
     ) : (
@@ -119,14 +63,18 @@ const EmployeeCompanyTable = ({
               id={row._id}
               checked={checkedBoxes.includes(row._id)}
               onChange={handleChange}
-              aria-label={`Select ${row.employee}`}
+              aria-label={`Select ${row.companyName}`}
               className="text-blue-600"
             />
           </td>
           <td className="p-5 text-sm">{(page - 1) * pageSize + index + 1}</td>
-          <td className="p-5 text-sm">{row.employee}</td>
-          <td className="p-5 text-sm">{row.company}</td>
-          <td className="p-5 text-sm">{row.department}</td>
+          <td className="p-5 text-sm">{row.companyName}</td>
+          <td className="p-5 text-sm">{row.type || "-"}</td>
+          <td className="p-5 text-sm">
+            {[row.area, row.state].filter(Boolean).join(", ") || "-"}
+          </td>
+          <td className="p-5 text-sm">{row.taxNumber || "-"}</td>
+          <td className="p-5 text-sm">{row.companyPhoneNumber || "-"}</td>
         </tr>
       ))
     )}
@@ -139,11 +87,21 @@ const EmloyeeCompany = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [checkedBoxes, setCheckedBoxes] = useState<string[]>([]);
   const [masterChecked, setMasterChecked] = useState(false);
+  const { data: companyResponse, isLoading, isError } = useGetAllCompany({
+    page: 1,
+    limit: 100,
+  });
+  const rows: ICompaniesResult[] = companyResponse?.companies?.results ?? [];
   const query = search.trim().toLowerCase();
   const filteredRows = rows.filter((row) =>
-    [row.employee, row.company, row.department].some((value) =>
-      value.toLowerCase().includes(query),
-    ),
+    [
+      row.companyName,
+      row.type ?? "",
+      row.area,
+      row.state,
+      row.taxNumber,
+      row.companyPhoneNumber,
+    ].some((value) => value.toLowerCase().includes(query)),
   );
   const pageCount = Math.max(1, Math.ceil(filteredRows.length / pageSize));
   const pageRows = filteredRows.slice(
@@ -177,10 +135,12 @@ const EmloyeeCompany = () => {
           showExportButton
           onExportButton={() =>
             exportToCSV(
-              filteredRows.map(({ employee, company, department }) => ({
-                employee,
-                company,
-                department,
+              filteredRows.map((row) => ({
+                companyName: row.companyName,
+                type: row.type ?? "",
+                address: [row.area, row.state].filter(Boolean).join(", "),
+                taxNumber: row.taxNumber,
+                companyPhoneNumber: row.companyPhoneNumber,
               })),
               "Employee Company",
             )
@@ -211,6 +171,8 @@ const EmloyeeCompany = () => {
               data={pageRows}
               checkedBoxes={checkedBoxes}
               page={currentPage}
+              isLoading={isLoading}
+              isError={isError}
             />
           }
         />
@@ -223,7 +185,7 @@ const EmloyeeCompany = () => {
           }}
         />
       </div>
-      <AddEmployeeCompanyModal
+      <AddCompanyModal
         visible={modalVisible}
         setVisible={setModalVisible}
         onClose={onClose}

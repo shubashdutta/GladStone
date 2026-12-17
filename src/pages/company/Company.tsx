@@ -8,7 +8,7 @@ import { getValue } from "../../utils/object";
 import { showErrorMessage, showSuccessMessage } from "../../utils/toast";
 import { useForm } from "react-hook-form";
 import { debounceApi } from "../../utils/debounce";
-import Pagination from "../../components/pagination/CustomPagination";
+import { CustomPagination, usePaginationState } from "../../lib/pagination";
 import { useDeleteCompany, useGetAllCompany } from "../../hooks/company.hook";
 import AddCompanyModal from "../../components/modal/company/companyList/AddCompanyModal";
 import UpdateCompanyModal from "../../components/modal/company/companyList/UpdateCompanyModal";
@@ -27,20 +27,21 @@ const Company = () => {
   const [updateModal, setUpdateModal] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  const { currentPage, limit, handlePageChange, getPaginationProps } =
+    usePaginationState({ initialPage: 1, initialPageSize: 50 });
   const [companyData, setCompanyData] = useState([]);
   const [refetchData, setRefetchData] = useState(false);
 
   const { data: allCompaniesData, isLoading: companyLoading } =
     useGetAllCompany({
-      limit: 50,
+      limit,
       page: currentPage,
       refetchData,
     });
 
   const fetchSearchedCompanies = async () => {
     const response = await get({
-      url: `api/v1/company/search/?page=${currentPage}&limit=${10}&search=${searchQuery}`,
+      url: `api/v1/company/search/?page=${currentPage}&limit=${limit}&search=${searchQuery}`,
     });
 
     setCompanyData(getValue(response, "companies"));
@@ -143,10 +144,9 @@ const Company = () => {
     }
   };
 
-  const handlePageChange = (data: any) => {
-    const currentPage = data.selected + 1;
-    setCurrentPage(currentPage);
-  };
+  const totalItems: number =
+    getValue(companyData, "totalCount", 0) ||
+    getValue(companyData, "totalPages", 0) * limit;
 
   const pages = [
     { name: "Company", path: `${PATH.company}` },
@@ -193,10 +193,7 @@ const Company = () => {
             />
           }
         />
-        <Pagination
-          handlePageChange={handlePageChange}
-          total={companyData && getValue(companyData, "totalPages")}
-        />
+        <CustomPagination {...getPaginationProps(totalItems)} />
       </div>
       <DeleteModal
         visible={visible}

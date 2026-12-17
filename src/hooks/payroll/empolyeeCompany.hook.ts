@@ -12,6 +12,7 @@ export const useCreateEmployeeCompany = () => {
       EmployeeCompanyService.createEmployeeCompany(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: EMPLOYEE_COMPANY_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: ["company"] });
     },
   });
 };

@@ -70,7 +70,20 @@ const UpdateCompanyModal: React.FC<UpdateCompanyModalProps> = ({
       formData.append("city", data.city);
       formData.append("street", data.street);
       formData.append("area", data.area);
-      formData.append("type", data.companyType);
+      if (data.companyType) {
+        formData.append("type", data.companyType);
+      }
+      [
+        "molEstablishmentId",
+        "htaAccountNumber",
+        "bankName",
+        "bankRoutingCode",
+      ].forEach((field) => {
+        const value = data[field]?.trim();
+        if (value) {
+          formData.append(field, value);
+        }
+      });
       if (selectedImage) {
         formData.append("logo", selectedImage);
       }
@@ -151,7 +164,6 @@ const UpdateCompanyModal: React.FC<UpdateCompanyModalProps> = ({
                         name="companyType"
                         placeHolder="Company Type"
                         options={CompanyTypes}
-                        required={true}
                         defaultValue={getValue(details, "type")}
                       />
                     </div>
@@ -234,6 +246,42 @@ const UpdateCompanyModal: React.FC<UpdateCompanyModalProps> = ({
                         name="area"
                         placeHolder="Area"
                         defaultValue={getValue(details, "area")}
+                      />
+                    </div>
+                    <div className="w-full">
+                      <InputTitle title="MOL Establishment ID" />
+                      <CustomInput
+                        type="text"
+                        name="molEstablishmentId"
+                        placeHolder="MOL / MOHRE ID"
+                        defaultValue={getValue(details, "molEstablishmentId")}
+                      />
+                    </div>
+                    <div className="w-full">
+                      <InputTitle title="HTA Account Number" />
+                      <CustomInput
+                        type="text"
+                        name="htaAccountNumber"
+                        placeHolder="HTA Account Number"
+                        defaultValue={getValue(details, "htaAccountNumber")}
+                      />
+                    </div>
+                    <div className="w-full">
+                      <InputTitle title="Bank Name" />
+                      <CustomInput
+                        type="text"
+                        name="bankName"
+                        placeHolder="Bank Name"
+                        defaultValue={getValue(details, "bankName")}
+                      />
+                    </div>
+                    <div className="w-full">
+                      <InputTitle title="Bank Routing Code" />
+                      <CustomInput
+                        type="text"
+                        name="bankRoutingCode"
+                        placeHolder="Bank Routing Code"
+                        defaultValue={getValue(details, "bankRoutingCode")}
                       />
                     </div>
 

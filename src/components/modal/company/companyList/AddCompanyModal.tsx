@@ -37,7 +37,10 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
   title,
 }) => {
   const modalContent = useRef<HTMLDivElement>(null);
+  const legalDocsInput = useRef<HTMLInputElement>(null);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [legalDocs, setLegalDocs] = useState<File[]>([]);
+  const [fileError, setFileError] = useState("");
   useClickOutside(modalContent, visible, setVisible);
   const { mutateAsync: addCompany, isPending } = useAddCompany();
   const methods = useForm();
@@ -51,6 +54,17 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
       label: "vendor",
     },
   ];
+
+  const handleLegalDocsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFiles = Array.from(e.target.files ?? []);
+    if (selectedFiles.length > 5) {
+      setFileError("You can upload up to 5 legal documents.");
+      setLegalDocs(selectedFiles.slice(0, 5));
+      return;
+    }
+    setFileError("");
+    setLegalDocs(selectedFiles);
+  };
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     console.log({ datas: data });
@@ -66,14 +80,35 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
       formData.append("city", data.city);
       formData.append("street", data.street);
       formData.append("area", data.area);
-      formData.append("type", data.companyType);
+      if (data.companyType) {
+        formData.append("type", data.companyType);
+      }
+      [
+        "molEstablishmentId",
+        "htaAccountNumber",
+        "bankName",
+        "bankRoutingCode",
+      ].forEach((field) => {
+        const value = data[field]?.trim();
+        if (value) {
+          formData.append(field, value);
+        }
+      });
       if (selectedImage) {
         formData.append("logo", selectedImage);
       }
+      legalDocs.slice(0, 5).forEach((doc) => {
+        formData.append("legalDocs", doc);
+      });
       const response = await addCompany(formData);
       showSuccessMessage(getValue(response, "message"));
       setVisible(false);
       methods.reset();
+      setLegalDocs([]);
+      setFileError("");
+      if (legalDocsInput.current) {
+        legalDocsInput.current.value = "";
+      }
     } catch (err) {
       showErrorMessage(getValue(err, "message"));
     }
@@ -142,7 +177,6 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
                         name="companyType"
                         placeHolder="Company Type"
                         options={CompanyTypes}
-                        required={true}
                       />
                     </div>
                     <div className="w-full">
@@ -226,6 +260,42 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
                         defaultValue=""
                       />
                     </div>
+                    <div className="w-full">
+                      <InputTitle title="MOL Establishment ID" />
+                      <CustomInput
+                        type="text"
+                        name="molEstablishmentId"
+                        placeHolder="MOL / MOHRE ID"
+                        defaultValue=""
+                      />
+                    </div>
+                    <div className="w-full">
+                      <InputTitle title="HTA Account Number" />
+                      <CustomInput
+                        type="text"
+                        name="htaAccountNumber"
+                        placeHolder="HTA Account Number"
+                        defaultValue=""
+                      />
+                    </div>
+                    <div className="w-full">
+                      <InputTitle title="Bank Name" />
+                      <CustomInput
+                        type="text"
+                        name="bankName"
+                        placeHolder="Bank Name"
+                        defaultValue=""
+                      />
+                    </div>
+                    <div className="w-full">
+                      <InputTitle title="Bank Routing Code" />
+                      <CustomInput
+                        type="text"
+                        name="bankRoutingCode"
+                        placeHolder="Bank Routing Code"
+                        defaultValue=""
+                      />
+                    </div>
 
                     <div className="w-full">
                       <InputTitle title="Logo" />
@@ -234,13 +304,39 @@ const AddCompanyModal: React.FC<AddCompanyModalProps> = ({
                         setSelectedImage={setSelectedImage}
                       />
                     </div>
+                    <div className="w-full">
+                      <InputTitle title="Legal Docs (Up to 5 files)" />
+                      <input
+                        ref={legalDocsInput}
+                        type="file"
+                        multiple
+                        onChange={handleLegalDocsChange}
+                        className="block w-full text-xs text-gray-600 file:mr-3 file:rounded file:border-0 file:bg-gray-100 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-gray-700 hover:file:bg-gray-200"
+                      />
+                      {legalDocs.length > 0 && (
+                        <p className="mt-1 text-xs text-gray-500">
+                          {legalDocs.length} file(s) selected
+                        </p>
+                      )}
+                      {fileError && (
+                        <p className="mt-1 text-xs text-red-600">{fileError}</p>
+                      )}
+                    </div>
                   </div>
                 </div>
                 <div className="items-center p-6 border-t border-gray-200 rounded-b">
                   <Button
-                    title={title}
-                    styles="bg-indigo-500 hover:bg-indigo-600 w-full text-white"
+                    title={isPending ? "Saving..." : title}
+                    styles="bg-indigo-500 hover:bg-indigo-600 w-full text-white disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
                     disabled={isPending}
+                    component={
+                      isPending ? (
+                        <span
+                          role="status"
+                          className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                        />
+                      ) : undefined
+                    }
                   />
                 </div>
               </form>
